@@ -1,6 +1,12 @@
 --------------------------------------------------------------------------------
 -- Universal QLab Media Controller
 --------------------------------------------------------------------------------
+global EDIT_ONLY
+global USER_APP, USER_MODE, ACTION_TO_PERFORM, FADE_TIME, SPOTIFY_ARG
+global PLAYLIST_NAME, ENABLE_EQ, SHUFFLE_PLAYLIST, REPEAT_PLAYLIST, SET_VOLUME
+global SCRIPT_LANG
+--set EDIT_ONLY to true -- Run only in Edit mode
+
 set USER_APP to "Spotify" -- (Spotify, TIDAL, VLC, iTunes, Music)
 set USER_MODE to "complete" --(simple, complete)
 set ACTION_TO_PERFORM to "Toggle" --(Play, Pause, Toggle, Next, Previous, Increase Volume, Decrease Volume, Shuffle, Repeat)
@@ -17,18 +23,30 @@ set FADE_TIME to 30 -- duração do fade em segundos
 --------------------------------------------------------------------------------
 -- Inicializa as Utilities
 --------------------------------------------------------------------------------
-set utils to getScriptFromLibrary("Applescript Utilities.scpt")
-utils's initGlobals()
-run getScriptFromLibrary("Control:Applications:Media player control.scpt")
+set utils to my loadQLabUtilities()
+utils's runRecall("Control:Applications:Media player control.scpt")
 
-on getScriptFromLibrary(relativeSubPath)
-	return load script file ((path to library folder from user domain as text) & "Script Libraries:Qlab:" & relativeSubPath)
-end getScriptFromLibrary
-
+on loadQLabUtilities()
+	set rel to "Script Libraries:Qlab:Applescript Utilities.scpt"
+	try
+		set p to ((path to library folder from user domain as text) & rel) as alias
+	on error
+		set p to ((path to library folder from local domain as text) & rel) as alias
+	end try
+	set lib to load script p
+	if not (lib's requireLibraryVersion("1.9.0")) then error "Utilities 1.9.0 required"
+	return lib
+end loadQLabUtilities
 
 --------------------------------------------------------------------------------
 -- Script metadata
 --------------------------------------------------------------------------------
-property SCRIPT_DESCRIPTION : "Universal media controller for QLab: Spotify, TIDAL, VLC & Music/iTunes. Includes play, pause, next, previous, shuffle, repeat, fade in/out, target volume, playlist start. Native AppleScript for Spotify/Music/VLC, UI scripting for TIDAL. Returns focus to QLab."
-property SCRIPT_AUTHOR : "Antonio Nunes"
+property SCRIPT_ID : "qlab.recall.universal-qlab-media-controller"
 property SCRIPT_VERSION : "2.6"
+property SCRIPT_DESCRIPTION : "Controls playback in the selected media player."
+property SEPARATE_PROCESS : false
+property SCRIPT_AUTHOR : "Antonio Nunes"
+property URL : "https://github.com/antoniondc/Qlab-Scripts"
+property QLAB_COMPATIBILITY : "4, 5"
+property REQUIRES_PERMISSIONS : "Automation (QLab), Automation (System Events), Accessibility, Automation (selected player)"
+property DEPENDENCIES : "Applescript Utilities.scpt 1.9.0+, Media player control.scpt"

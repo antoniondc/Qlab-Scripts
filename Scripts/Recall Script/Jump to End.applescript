@@ -1,18 +1,35 @@
 --------------------------------------------------------------------------------
 -- Inicializa as Utilities
 --------------------------------------------------------------------------------
---set utils to getScriptFromLibrary("Applescript Utilities.scpt")
---utils's initGlobals()
-run getScriptFromLibrary("View:Jump to End.scpt")
+global EDIT_ONLY
+--set EDIT_ONLY to true -- Run only in Edit mode
 
-on getScriptFromLibrary(relativeSubPath)
-	return load script file ((path to library folder from user domain as text) & "Script Libraries:Qlab:" & relativeSubPath)
-end getScriptFromLibrary
+set utils to my loadQLabUtilities()
 
+
+utils's runRecall("View:Jump to End.scpt")
+
+on loadQLabUtilities()
+	set rel to "Script Libraries:Qlab:Applescript Utilities.scpt"
+	try
+		set p to ((path to library folder from user domain as text) & rel) as alias
+	on error
+		set p to ((path to library folder from local domain as text) & rel) as alias
+	end try
+	set lib to load script p
+	if not (lib's requireLibraryVersion("1.9.0")) then error "Utilities 1.9.0 required"
+	return lib
+end loadQLabUtilities
 
 --------------------------------------------------------------------------------
 -- Script metadata
 --------------------------------------------------------------------------------
-property SCRIPT_DESCRIPTION : "Starts the selected cue after its pre wait or post wait. Automatically calculates based on cue duration and waits."
-property SCRIPT_AUTHOR : "Antonio Nunes"
+property SCRIPT_ID : "qlab.recall.jump-to-end"
 property SCRIPT_VERSION : "1.0"
+property SCRIPT_DESCRIPTION : "Starts the selected cue near its end."
+property SEPARATE_PROCESS : false
+property SCRIPT_AUTHOR : "Antonio Nunes"
+property URL : "https://github.com/antoniondc/Qlab-Scripts"
+property QLAB_COMPATIBILITY : "4, 5"
+property REQUIRES_PERMISSIONS : "Automation (QLab)"
+property DEPENDENCIES : "Applescript Utilities.scpt 1.9.0+, Jump to End.scpt"

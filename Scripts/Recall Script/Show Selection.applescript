@@ -1,0 +1,46 @@
+--------------------------------------------------------------------------------
+-- Global configuration
+--------------------------------------------------------------------------------
+global SHOW_SEL_MODE, RUN_MODE_DEFAULT
+global EDIT_ONLY
+--set EDIT_ONLY to true -- Run only in Edit mode
+
+set SHOW_SEL_MODE to "B" -- A: Cue Lists | B: Character / Cast
+set RUN_MODE_DEFAULT to "AUTO" -- AUTO | MANUAL | ADD | PROMPT
+
+--------------------------------------------------------------------------------
+-- Initialise Utilities and run the installed version
+--------------------------------------------------------------------------------
+set utils to my loadQLabUtilities()
+try
+	utils's runRecall("Tools:Show Selection.scpt")
+on error errMsg number errNum
+	if errNum is not -128 then utils's uiRecallError(errMsg)
+end try
+
+on loadQLabUtilities()
+	set rel to "Script Libraries:Qlab:Applescript Utilities.scpt"
+	try
+		set p to ((path to library folder from user domain as text) & rel) as alias
+	on error
+		set p to ((path to library folder from local domain as text) & rel) as alias
+	end try
+	set lib to load script p
+	if not (lib's requireLibraryVersion("1.11.0")) then error "Utilities 1.11.0 required"
+	return lib
+end loadQLabUtilities
+
+-- Previous macOS annotation: "10.14.6+" -- Compatibility target; not runtime-tested
+-- Previous QLab annotation: "4.7+" -- Compatibility target; not runtime-tested
+--------------------------------------------------------------------------------
+-- Script metadata
+--------------------------------------------------------------------------------
+property SCRIPT_ID : "qlab.recall.show-selection"
+property SCRIPT_VERSION : "1.0.1"
+property SCRIPT_DESCRIPTION : "Runs Show Selection in automatic cast selection mode."
+property SEPARATE_PROCESS : true
+property SCRIPT_AUTHOR : "Antonio Nunes"
+property URL : "https://github.com/antoniondc/Qlab-Scripts"
+property QLAB_COMPATIBILITY : "4, 5"
+property REQUIRES_PERMISSIONS : "Automation (QLab)"
+property DEPENDENCIES : "Applescript Utilities.scpt 1.11.0+, Show Selection.scpt"

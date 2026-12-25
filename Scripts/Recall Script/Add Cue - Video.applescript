@@ -1,45 +1,54 @@
 --------------------------------------------------------------------------------
 -- Global Define - for Add Cue
 --------------------------------------------------------------------------------
+global SHOW_NOTIFICATIONS, SKIP_IF_DISARMED
+--set SHOW_NOTIFICATIONS to true
+--set SKIP_IF_DISARMED to false -- QLab 5
+global EDIT_ONLY
+global TARGET_LIST_NAME, CUE_TYPE, APPEND_TARGET_TO_NAME, ADD_CUE_POPUP
+global CREATE_LIST_IF_MISSING
+global SET_CUE_ARMED
+global SET_CUE_CONTINUE, SET_CUE_AUTOLOAD, SET_CUE_FLAGGED
+set EDIT_ONLY to true -- Run only in Edit mode
+
 set TARGET_LIST_NAME to ""
 set CUE_TYPE to "video" -- "audio", "video", "start", "pause", "stop", "devamp", "fade"....
 --set APPEND_TARGET_TO_NAME to true
---set USE_DIRECT_SELECTION_TARGET to true
---set ADD_CUE_POPUP to false
+--set ADD_CUE_POPUP to true -- Choose destination
 --set CREATE_LIST_IF_MISSING to false
---set LEVEL_POPUP to true
---set LEVEL_DB to 0
---set LEVEL_MATRIX_LIST to {{0,0}} -- {{0,0},{1,0},{2,0}}
---set RELATIVE_MODE to true
---set FADE_DURATION to 6
---set FADE_MODE to "relative" -- "relative", "absolute"
---set FADE_STOP_TARGET to true
---set FADE_POPUP to true
 --set SET_CUE_ARMED to false
 --set SET_CUE_CONTINUE to "continue" -- "continue", "follow", "do not continue"
 --set SET_CUE_AUTOLOAD to true
 --set SET_CUE_FLAGGED to true
---set STORED_SELECTION to ""
---set RESTORE_ORIGINAL_LIST to true
---set SKIP_IF_LIST_EXISTS to true
 
 --------------------------------------------------------------------------------
 -- Inicializa as Utilities
 --------------------------------------------------------------------------------
-set utils to getScriptFromLibrary("Applescript Utilities.scpt")
-utils's initGlobals()
+set utils to my loadQLabUtilities()
 
-run getScriptFromLibrary("Cue:Add Cue.scpt")
+utils's runRecall("Cue:Add Cue.scpt")
 
-on getScriptFromLibrary(relativeSubPath)
-	return load script file ((path to library folder from user domain as text) & "Script Libraries:Qlab:" & relativeSubPath)
-end getScriptFromLibrary
-
+on loadQLabUtilities()
+	set rel to "Script Libraries:Qlab:Applescript Utilities.scpt"
+	try
+		set p to ((path to library folder from user domain as text) & rel) as alias
+	on error
+		set p to ((path to library folder from local domain as text) & rel) as alias
+	end try
+	set lib to load script p
+	if not (lib's requireLibraryVersion("1.16.0")) then error "Utilities 1.16.0 required"
+	return lib
+end loadQLabUtilities
 
 --------------------------------------------------------------------------------
 -- Script metadata
 --------------------------------------------------------------------------------
-property SCRIPT_DESCRIPTION : "Creates specific cue types in QLab and assigns targets intelligently. Can be called via global configuration. Appends target info if desired, creating cues directly in specified list by changing current cue list, avoiding move operations."
+property SCRIPT_ID : "qlab.recall.add-cue-video"
+property SCRIPT_VERSION : "5.0.0"
+property SCRIPT_DESCRIPTION : "Creates a Video cue using the configured settings."
+property SEPARATE_PROCESS : true
 property SCRIPT_AUTHOR : "Antonio Nunes"
-property SCRIPT_VERSION : "4.4.2"
-property SCRIPT_SEPARATE_PROCESS : true
+property URL : "https://github.com/antoniondc/Qlab-Scripts"
+property QLAB_COMPATIBILITY : "4, 5"
+property REQUIRES_PERMISSIONS : "Automation (QLab)"
+property DEPENDENCIES : "Applescript Utilities.scpt 1.16.0+, Add Cue.scpt"

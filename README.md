@@ -5,6 +5,12 @@
 
 [![ko-fi](https://ko-fi.com/img/githubbutton_sm.svg)](https://ko-fi.com/F1F120U9I)
 
+## Local source map
+
+[Inventory and migration review](Inventario.md) · [Bundle Manager](Tools/Bundle%20QLab/LEIA-ME.md) · [QLab Remote](Tools/QLab%20Remote/Leia-me.md)
+
+Open [Manager 0.1.25](Tools/QLab%20Advanced%20Scripts%20Manager%200.1.25.app) or [build from source](Tools/QLab%20Advanced%20Scripts%20Manager%200.1.20/Source). See the [pre-validation log](Docs/Registro-de-testes.md) for reported issues.
+
 ## Introduction
 
 This is a collection of scripts for Figure 53's **Qlab** show control software. I started out working with scripts which have been shared freely online, and evolved into editing these scripts, and more recently creating brand new scripts to automate parts of my workflow.
@@ -13,65 +19,67 @@ In all scripts that I have adapted from publically available versions, I have cr
 
 Some scripts are meant for regular use while programming (such as level bumps, creating fades for cues, and creating mixing desk recall midi cues). Some scripts are intended for one-off use (such as creating line-check cues). A few scripts are very specifically designed for my workflow ("choose desk to program" and "speaker polarity check" specifically), so unless you recreate my qlab template directly, these may not be as useful. However, they could still be useful if you would like to adapt them!
 
-## Installation
+## Utilities 1.16.0 — integration copy
 
-These scripts can either run within Qlab as script cues, though I recommend that instead, the be called from script cues and run externally.
+Use matching versions of the library, installed scripts and embedded Recall sources. A copy of this directory does not change the installed Script Libraries. Test in a separate environment before deploying to a show machine. User-domain scripts take priority over local-domain scripts. A stale user copy may shadow a newer system installation.
 
-To install the scripts as script cues, use the script "~/00 Import scripts to cues.applescript". Run the script from Script Editor with your qlab file open, and it will allow you to select the script or scripts you wish to import. If you import multiple scripts, it will create script cues and write the scripts (with less header information) into the cue. If you import a single script and currently have a script cue selected, it will write the script into that cue.
+### Execution
 
-### Script Library
+The default policy allows both modes. Uncomment `set EDIT_ONLY to true` in a Recall to require Edit mode. Callers can declare `global EXECUTION_POLICY` and set it to `"EDIT_ONLY"`, `"SHOW_ONLY"`, `"ALWAYS"` or `"INHERIT"`. INHERIT uses EDIT_ONLY. Show Mode itself bypasses this restriction to permit a return to Edit mode.
 
-To install the scripts to your user's Library folder, in "Script Libraries", run the script "~/00 Import all to library.applescript" from the script editor. This gives you two options: install from a local folder (if you have downloaded a specific release, to work with a Qlab file you have already set up) or directly from github (if you have an internet connection and want the most up to date versions).
+Utilities captures the front workspace ID at entry and passes the context through runLinked. When an originating ID is known, declare `global ORIGIN_WORKSPACE_ID` and provide that ID before dispatch. Without it, the front workspace is the only known origin. Never hard-code a workspace ID in a reusable template. CSV export uses the captured workspace. AutoSave stops if it cannot obtain a project path.
 
-Within Qlab, call the script (usually from within a `tell application "Qlab" to tell front workspace` block) like so:
+### Configuration
 
-`tell script "Mixing Desk Programming/Choose Desk to program" to run`
+Explicit caller values take precedence, including false, zero and empty text. Typed workspace defaults can be passed as `global WORKSPACE_DEFAULTS` with the value `{wsID, {{"LEVEL_POPUP", false}, {"SCRIPT_LANG", "pt"}}}`. The ID must match the execution context. No Memo scan runs on GO. Use initGlobals() for older callers or the relevant init…Config() handlers for new integrations. SCRIPT_LANG defaults to Portuguese.
 
-## User Defined Variables
+### Rehearsal checks before deployment
 
-Many scripts also contain User Defined Variables. With these, when you call the script within Qlab, you can declare these variables globally and set them from within Qlab. This is particularly useful for using the same script for different purposes: e.g. you could have 2 versions of `Fades/Create fade`, one which creates a fade down and one a fade up. The syntax for this would be as follows:
+Use disposable workspaces. Test two open projects, switching focus and closing the origin, Edit/Show restrictions, cancellation, duplicated list names, note round trips, relative and absolute levels, and Restore from Cut List. Confirm the target application and output levels before testing playback. Spotify terminology is resolved only when Spotify is selected. QLab 4 requires separate validation on a machine with QLab 4 installed.
+
+## Installation and Recalls
+
+Open Manager and select the repository root in Settings. Choose the QLab major version and include Recall sources. In Overview, prepare the installation, inspect the plan and apply the selected package. The shared library and Recalls live under `~/Library/Script Libraries/Qlab/`. Compiled actions live in V4 or V5.
+
+In QLab 5, open a saved rehearsal copy in Edit mode and select a cue list. Choose **Workspace → Review Recalls**. Use **Import preset** for a single addition or **Replace + Update** to replace an existing source. **Ignore** skips the item until the next review. **Protect** excludes it across workspaces. Check custom settings before replacing code. Save in QLab after reviewing the result.
+
+In QLab 4, copy the matching Recall source into a Script Cue and compile it. AutoSave targets QLab 4. Playhead and Devamp Beat Grid target QLab 5.
+
+## Configure a Recall
+
+Uncomment the relevant assignment in the Script Cue and set its value before the Utilities call. For Add Section Heading in QLab 5, `set HEADING_POSITION to "before"` places one Memo above the first selected cue. Use `"after"` below the last cue or `"section"` for both.
+
+## Add Cue 5.0.0 — Fade curves
+
+Add Cue 5.0.0 creates a new Fade for each selected target. In **Add Cue - Fade**, **Fade In** or **Fade Out**, put these settings before the Utilities call. If your Recall predates these options, declare the variables once with the other globals.
 
 ```applescript
-global userLevel, userPrefix
-set userLevel to 6
-set userPrefix to "Fade up: "
+global FADE_CURVE, FADE_DOMAIN, FADE_INTENSITY
+set FADE_CURVE to "Custom Curve"
+set FADE_DOMAIN to "Slider"
 ```
 
-```applescript
-global userLevel, userPrefix
-set userLevel to -6
-set userPrefix to "Fade down: "
-```
+| Setting | Effect |
+|---|---|
+| `FADE_CURVE` | Choose `S-Curve`, `Custom Curve`, `Parametric Curve` or `Linear Curve`. Blank or `normal` leaves the new Fade at its workspace defaults. |
+| `FADE_DOMAIN` | Choose `Slider`, `Decibel` or `Linear` for audio levels. Leave blank to keep the default. |
+| `FADE_INTENSITY` | For `Parametric Curve` only, use a number such as `1.5`. Omit it to keep the default. |
 
-## Variables set within Qlab
+**Custom Curve** selects the native shape in the Curve inspector. Edit its points there. Add Cue leaves the clipboard untouched and skips all preset folders and reserves. Existing groups can stay in the workspace.
 
-Many of these variables will stay the same for your template from show to show - some others depend on the design. These are set from within Qlab, as the notes of a cue.
+**Updating older Recalls** — Replace preset names such as `50% @ 1/5 | Slider` and `template:` references with a supported shape. Unknown names stop creation. A combined value such as `Custom Curve | Slider` still works. An explicit domain overrides the combined value. Remove obsolete `FADE_TEMPLATE_GROUP` settings.
 
-Using the example `Levels/Bump level`, the variables from Qlab are `audioChannelCount` and `minAudioLevel`.
+Use Utilities 1.16.0 or later with the current Recalls. Keep QLab 5 in front with Accessibility enabled for Inspector automation. If the inspector reports an error after creation, inspect the existing Fade before retrying. QLab 4 creates a standard Fade and ignores the three QLab 5 inspector settings.
 
-To set these variables, you must set as a User Defined Variable `variableCueListName`. This is the cue list that you have stored your notes cues in. I recommend using Memo cues. In this instance, you would name one cue `Output channel count` and the other `Min audio level`. You do not need numbers for those cues.
+## Apply Cue Template
 
-The total list of Qlab Note variables required for the entire script library is:
-- Output channel count
-- Min audio level
-- Output channel names [this should simply be a list separated by ", "]
-- Line Checks: output level [my default is -12]
-- Line Checks: sub level [my default is -12]
+Use Utilities 1.9.7 or later. Route cues to template is deprecated. Existing Recalls use the same dispatch key as Apply Cue Template. The V4 alias forwards direct calls. Only Apply Cue Template is offered for new Recalls.
 
-## Template cues
+TARGET_LIST_NAME identifies the settings list with the Output channel count memo. TEMPLATE_LIST_NAME identifies the list containing TEMPLATE_GROUP_NAME. Both lists default to Script Files. Input counts come from each cue. Confirm that the output count matches the actual patch.
 
-The current generation of scripts in `Routing` work using templates. This means you can quickly and easily set levels, crosspoints, etc. to multiple 'defaults' via a quick dialog box.
+Set TEMPLATE_NAME and ROUTING_MODE for unattended use with TEMPLATE_POPUP false. Modes are all, skip_master, skip_outputs, skip_inputs_master and skip_crosspoints. Each exclusion covers both gain and gang. PRESERVE_INPUT_LEVELS protects the input faders. COPY_GANGS false restores the original gangs on changed cells.
 
-To use these, you must set `templateCueListName` and `templateGroupCueName` in User Defined Variables. It will then use every audio file in the group cue as an option, and copy the appropriate routing from there, up to the count of your "Output Channel Count" value.
-
-The options include: 
-- __Route tracks to template__: Sets the faders of the audio cue, ignoring master and crosspoints.
-- __Set crosspoints to template__: Sets the crosspoints of the audio cue, ignoring master and faders.
-  - Append the template name with " - X" where X is the number of inputs of the audio file. e.g. if you run the script on a mono file, send it at 0 to every output; if you run the script on a stereo file, you may have several different options. If there is only one option for the number of tracks on the selected cue, it will set routing automatically.
-- __Set gangs to template__: Sets values of gangs.
-  - If you append the template name with " - X", then it will also set gangs of X rows of crosspoints. If you leave the template name without this, the script will simple set gangs of faders.
-
-`Route tracks to template` also has an option to append the name of the template onto the end of the cue name: this is designed for Click Track routing primarily.
+AUTO_ADAPT_ROUTING defaults to true. Set it to false for strict matching. Stereo templates applied to mono use the higher send per output in dual_mono mode, subtracting 6 dB on each active side of a populated odd/even pair. Single sends are preserved. A native mono template or a stereo template named with the suffix " (Mono)" and a silent second row keeps its own levels on mono targets. When expanding mono to stereo, dual_mono subtracts 6 dB per duplicated input. odd_even splits the sends by parity. Other channel mismatches stop the batch. Inputs are preserved during adaptation.
 
 ## Tags
 
@@ -85,3 +93,9 @@ The options include:
 - `@about` A description of the script
 - `@separateprocess` TRUE or FALSE, whether the script needs to run in a separate process within Qlab
 - `@changelog` Changes for this version of the script
+
+## Managed Show Logger and Cue Expiration dependencies
+
+The Manager stages the two Perl helpers and the Show Logger runtime in the reviewed library plan for QLab 5. It builds the marker helper and URL launcher locally using macOS Command Line Tools; Python 3.9+, clang and Swift are required. Choose the complete repository containing Scripts and Tools. Missing or invalid dependencies stop preparation; existing installations remain unchanged. QLab may stay open during installation. Stop Show Logger recording and avoid running scripts while applying changes. The runtime lives at `V5/Tools/Show Logger Runtime` and is included in the same manifest, upgrade, uninstall and rollback. Existing Show Logger recordings, Sessions and customized exports.json in Application Support are not replaced or removed. Defaults apply if no exports.json exists. The standalone installation remains supported as fallback. Workspace-specific OSC configuration is still manual. The URL launcher is registered after apply/rollback.
+
+Startup Scripts 1.0.2: use TARGET_LIST_NAME to create the configuration Memo (default Script Files). STARTUP_LIST_NAME is accepted for legacy Recalls; the canonical name wins if both are explicitly supplied.

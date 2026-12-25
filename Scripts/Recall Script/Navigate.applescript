@@ -1,6 +1,3 @@
---------------------------------------------------------------------------------
--- Script metadata - Navigate Cues
---------------------------------------------------------------------------------
 --set USER_CUE_MODE to "SHARED" -- "SHARED", "BROKEN", "LOADED", "PAUSED", "RUNNING", "AUDIO", "VIDEO", "OUTPUT"
 --set NAVCUES_POPUP to false -- true = popup selection, false = direct navigation
 --set USER_DIRECTION to "previous" -- "forward" or "previous"
@@ -13,18 +10,35 @@
 --------------------------------------------------------------------------------
 -- Inicializa as Utilities
 --------------------------------------------------------------------------------
-set utils to getScriptFromLibrary("Applescript Utilities.scpt")
-utils's initGlobals()
-run getScriptFromLibrary("View:Navigate Cues.scpt")
+global EDIT_ONLY
+global USER_CUE_MODE, NAVCUES_POPUP, USER_DIRECTION, USER_PRESELECT_CUE, USER_INCLUDE_INDIRECT_MEDIA
+global USER_OUTPUT_COLUMN, USER_THRESH
+set EDIT_ONLY to true -- Run only in Edit mode
 
-on getScriptFromLibrary(relativeSubPath)
-	return load script file ((path to library folder from user domain as text) & "Script Libraries:Qlab:" & relativeSubPath)
-end getScriptFromLibrary
+set utils to my loadQLabUtilities()
+utils's runRecall("View:Navigate Cues.scpt")
 
+on loadQLabUtilities()
+	set rel to "Script Libraries:Qlab:Applescript Utilities.scpt"
+	try
+		set p to ((path to library folder from user domain as text) & rel) as alias
+	on error
+		set p to ((path to library folder from local domain as text) & rel) as alias
+	end try
+	set lib to load script p
+	if not (lib's requireLibraryVersion("1.9.0")) then error "Utilities 1.9.0 required"
+	return lib
+end loadQLabUtilities
 
 --------------------------------------------------------------------------------
 -- Script metadata
 --------------------------------------------------------------------------------
-property SCRIPT_DESCRIPTION : "Navigate and select cues by state, output level, color, shared target, or shared media file."
-property SCRIPT_AUTHOR : "Antonio Nunes"
+property SCRIPT_ID : "qlab.recall.navigate"
 property SCRIPT_VERSION : "3.6"
+property SCRIPT_DESCRIPTION : "Selects cues by state, color, output or shared target."
+property SEPARATE_PROCESS : false
+property SCRIPT_AUTHOR : "Antonio Nunes"
+property URL : "https://github.com/antoniondc/Qlab-Scripts"
+property QLAB_COMPATIBILITY : "4, 5"
+property REQUIRES_PERMISSIONS : "Automation (QLab)"
+property DEPENDENCIES : "Applescript Utilities.scpt 1.9.0+, Navigate Cues.scpt"

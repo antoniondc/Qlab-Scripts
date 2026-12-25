@@ -1,29 +1,52 @@
 --------------------------------------------------------------------------------
 -- Apply Cue Template
 --------------------------------------------------------------------------------
+global EDIT_ONLY
+global TEMPLATE_LIST_NAME, ROUTING_MODE, AUTO_ADAPT_ROUTING, MONO_ROUTING_MODE, PRESERVE_INPUT_LEVELS, COPY_GANGS
+global TARGET_LIST_NAME, TEMPLATE_GROUP_NAME, TEMPLATE_NAME, TEMPLATE_POPUP
+set EDIT_ONLY to true -- Run only in Edit mode
+
 set TARGET_LIST_NAME to "Script Files"
 --set TEMPLATE_GROUP_NAME to "Routing templates"
 --set TEMPLATE_NAME to "Default"
---set TEMPLATE_POPUP to false
+--set TEMPLATE_POPUP to false -- requires TEMPLATE_NAME and ROUTING_MODE
+--set TEMPLATE_LIST_NAME to "Script Files"
+--set ROUTING_MODE to "all" -- all | skip_master | skip_outputs | skip_inputs_master | skip_crosspoints
+--set AUTO_ADAPT_ROUTING to false -- default true, use false for strict matching
+--set MONO_ROUTING_MODE to "dual_mono" -- dual_mono | odd_even
+--set PRESERVE_INPUT_LEVELS to true
+--set COPY_GANGS to false
 
 
 --------------------------------------------------------------------------------
 -- Inicializa as Utilities
 --------------------------------------------------------------------------------
-set utils to getScriptFromLibrary("Applescript Utilities.scpt")
-utils's initGlobals()
-run getScriptFromLibrary("Cue:Inspector:Audio Level:Apply Cue Template.scpt")
+set utils to my loadQLabUtilities()
+utils's runRecall("Cue:Inspector:Audio Level:Apply Cue Template.scpt")
 
-on getScriptFromLibrary(relativeSubPath)
-	return load script file ((path to library folder from user domain as text) & "Script Libraries:Qlab:" & relativeSubPath)
-end getScriptFromLibrary
+on loadQLabUtilities()
+	set rel to "Script Libraries:Qlab:Applescript Utilities.scpt"
+	try
+		set p to ((path to library folder from user domain as text) & rel) as alias
+	on error
+		set p to ((path to library folder from local domain as text) & rel) as alias
+	end try
+	set lib to load script p
+	if not (lib's requireLibraryVersion("1.9.7")) then error "Utilities 1.9.7 required"
+	return lib
+end loadQLabUtilities
 
-
+-- Previous macOS annotation: "10.14.6+"
+-- Previous QLab annotation: "4.7+"
 --------------------------------------------------------------------------------
 -- Script metadata
 --------------------------------------------------------------------------------
-property SCRIPT_DESCRIPTION : "Route selected cues to match a routing template"
+property SCRIPT_ID : "qlab.recall.apply-cue-template"
+property SCRIPT_VERSION : "4.1.0"
+property SCRIPT_DESCRIPTION : "Applies template routing to the selected cues."
+property SEPARATE_PROCESS : false
 property SCRIPT_AUTHOR : "Antonio Nunes"
-property SCRIPT_VERSION : "3.7"
-property TESTED_MACOS : "10.14.6+"
-property TESTED_QLAB : "4.7+"
+property URL : "https://github.com/antoniondc/Qlab-Scripts"
+property QLAB_COMPATIBILITY : "4, 5"
+property REQUIRES_PERMISSIONS : "Automation (QLab)"
+property DEPENDENCIES : "Applescript Utilities.scpt 1.9.7+, Apply Cue Template.scpt"

@@ -1,20 +1,35 @@
 --------------------------------------------------------------------------------
 -- Inicializa as Utilities
 --------------------------------------------------------------------------------
---set utils to getScriptFromLibrary("Applescript Utilities.scpt")
---utils's initGlobals()
-run getScriptFromLibrary("Cue:Inspector:Basics:Skip Disarmed Cues.scpt")
+global EDIT_ONLY
+--set EDIT_ONLY to true -- Run only in Edit mode
 
-on getScriptFromLibrary(relativeSubPath)
-	return load script file ((path to library folder from user domain as text) & "Script Libraries:Qlab:" & relativeSubPath)
-end getScriptFromLibrary
+set utils to my loadQLabUtilities()
 
+
+utils's runRecall("Cue:Inspector:Basics:Skip Disarmed Cues.scpt")
+
+on loadQLabUtilities()
+	set rel to "Script Libraries:Qlab:Applescript Utilities.scpt"
+	try
+		set p to ((path to library folder from user domain as text) & rel) as alias
+	on error
+		set p to ((path to library folder from local domain as text) & rel) as alias
+	end try
+	set lib to load script p
+	if not (lib's requireLibraryVersion("1.9.0")) then error "Utilities 1.9.0 required"
+	return lib
+end loadQLabUtilities
 
 --------------------------------------------------------------------------------
 -- Script metadata
 --------------------------------------------------------------------------------
-property SCRIPT_DESCRIPTION : "Jump to the next cue if the current cue is disarmed. Intended for binding to space bar."
-property SCRIPT_AUTHOR : "Mic Pool / Refactored by Antonio Nunes"
+property SCRIPT_ID : "qlab.recall.skip-disarmed-cues"
 property SCRIPT_VERSION : "1.5"
-property SCRIPT_SEPARATE_PROCESS : true
+property SCRIPT_DESCRIPTION : "Sends GO and advances past disarmed cues."
+property SEPARATE_PROCESS : true
+property SCRIPT_AUTHOR : "Mic Pool / Refactored by Antonio Nunes"
 property URL : "https://qlab.app/cookbook/"
+property QLAB_COMPATIBILITY : "4, 5"
+property REQUIRES_PERMISSIONS : "Automation (QLab)"
+property DEPENDENCIES : "Applescript Utilities.scpt 1.9.0+, Skip Disarmed Cues.scpt"

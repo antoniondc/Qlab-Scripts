@@ -1,4 +1,16 @@
--- This script will attempt to batch adjust properties of the currently selected cues according to your instructions� It won't fire unless you have a cue selected, but once running you can choose to act on ALL CUES."com.figure53.Qlab.5""com.figure53.Qlab.5""com.figure53.Qlab.5""com.figure53.Qlab.5""com.figure53.Qlab.5""com.figure53.Qlab.5""com.figure53.Qlab.5""com.figure53.Qlab.5""com.figure53.Qlab.5""com.figure53.Qlab.5""com.figure53.Qlab.5""com.figure53.Qlab.5""com.figure53.Qlab.5""com.figure53.Qlab.5""com.figure53.Qlab.5""com.figure53.Qlab.5""com.figure53.Qlab.5""com.figure53.Qlab.5""com.figure53.Qlab.5""com.figure53.Qlab.5""com.figure53.Qlab.5""com.figure53.Qlab.5""com.figure53.Qlab.5""com.figure53.Qlab.5""com.figure53.Qlab.5""com.figure53.Qlab.5""com.figure53.Qlab.5""com.figure53.Qlab.5""com.figure53.Qlab.5""com.figure53.Qlab.5""com.figure53.Qlab.5""com.figure53.Qlab.5""com.figure53.Qlab.5""com.figure53.Qlab.5""com.figure53.Qlab.5""com.figure53.Qlab.5""com.figure53.Qlab.5""com.figure53.Qlab.5""com.figure53.Qlab.5""com.figure53.Qlab.5""com.figure53.Qlab.5""com.figure53.Qlab.5""com.figure53.Qlab.5"
+--------------------------------------------------------------------------------
+-- 📄 Script metadata
+--------------------------------------------------------------------------------
+property SCRIPT_VERSION : "1.0.1"
+property SCRIPT_DESCRIPTION : "Adjusts properties of selected cues in a batch."
+property SEPARATE_PROCESS : true
+property SCRIPT_AUTHOR : "Unknown"
+property URL : "https://github.com/antoniondc/Qlab-Scripts"
+property QLAB_COMPATIBILITY : "5"
+property REQUIRES_PERMISSIONS : "Automation (QLab)"
+property DEPENDENCIES : "Applescript Utilities.scpt 1.11.0+"
+
+-- This script will attempt to batch adjust properties of the currently selected cues according to your instructions… It won't fire unless you have a cue selected, but once running you can choose to act on ALL CUES.
 --Shift+Ctrl+J- 
 
 -- ###FIXME### Impact of housing such a large script in the workspace unknown!
@@ -9,13 +21,20 @@
 
 -- Best run as a separate process so it can be happening in the background
 
+global EDIT_ONLY, QS_CONTEXT, QS_WORKSPACE, QS_LIBRARY
+set modeUtils to my loadQLabUtilities()
+set QS_LIBRARY to modeUtils
+set QS_CONTEXT to modeUtils's beginExecution(5, true, false)
+if QS_CONTEXT is missing value then return
+set QS_WORKSPACE to item 3 of QS_CONTEXT
+
 set userEscapeHatchInterval to 50 -- Set the number of cues to process between each progress report / opportunity to cancel
 
 -- Explanations
 
 set theExplanation to "This script will attempt to batch adjust properties of the currently selected cues according to your instructions.
 
-There is some error protection, but it is impossible to make this process completely idiot-proof. You should be warned if something threw an error, " & �
+There is some error protection, but it is impossible to make this process completely idiot-proof. You should be warned if something threw an error, " & ¬
 	"but it's not possible to track exactly what it was."
 
 -- Declarations
@@ -29,27 +48,27 @@ set qLabMaxAudioChannels to 64
 global subChoiceTimesParameter, subChoiceMIDIParameter, subChoiceMIDICommand, subChoiceAutoload, subChoiceArmed, subChoiceContinueMode, subChoiceMode
 (* These lists are also used for lookup within the chosen handlers *)
 
-set processChoices to {"Levels", "File Target", "File Target (keeping times)", "Name", "Number", "Notes", "Times", "MIDI", "MSC Device ID", �
-	"Auto-load", "Armed", "Continue Mode", "Mode", "Patch", "Camera Patch", "Command Text", "�Finished adjusting", "** Set flag to process ALL CUES! **"}
-(* Although batch adjusting of Continue Mode is now built-in, it only operates on selected cues � so keeping it for now as this script can affect ALL cues *)
+set processChoices to {"Levels", "File Target", "File Target (keeping times)", "Name", "Number", "Notes", "Times", "MIDI", "MSC Device ID", ¬
+	"Auto-load", "Armed", "Continue Mode", "Mode", "Patch", "Camera Patch", "Command Text", "…Finished adjusting", "** Set flag to process ALL CUES! **"}
+(* Although batch adjusting of Continue Mode is now built-in, it only operates on selected cues – so keeping it for now as this script can affect ALL cues *)
 
 set subChoiceName to {"Set/reset", "Basic search & replace", "Add prefix", "Add suffix", "Make series"}
 set subChoiceNumber to {"Add prefix", "Add suffix", "Make series"}
 set subChoiceNotes to {"Clear", "Set", "Basic search & replace", "Add prefix", "Add suffix"}
 set subChoiceTimesParameter to {"Pre Wait", "Duration", "Post Wait"} -- These values can be customised as they are never used explicitly
 set subChoiceTimes to {"Set", "Scale", "Add/subtract amount"}
-set subChoiceMIDIParameter to {"Command", "Channel", "Byte One", "Byte Two", "Byte Combo", �
+set subChoiceMIDIParameter to {"Command", "Channel", "Byte One", "Byte Two", "Byte Combo", ¬
 	"End Value"} -- These values can be customised as they are never used explicitly
-set subChoiceMIDICommand to {"Note On", "Note Off", "Program Change", "Control Change", �
+set subChoiceMIDICommand to {"Note On", "Note Off", "Program Change", "Control Change", ¬
 	"Key Pressure", "Channel Pressure", "Pitch Bend"} -- These values can be customised as they are never used explicitly
 set subChoiceMIDI to {"Set", "Scale", "Add/subtract amount", "Make series"}
 set subChoiceAutoload to {"On", "Off"} -- These values can be customised as they are never used explicitly
 set subChoiceArmed to {"Armed", "Disarmed"} -- These values can be customised as they are never used explicitly
 set subChoiceContinueMode to {"Do not continue", "Auto-continue", "Auto-follow"} -- These values can be customised as they are never used explicitly
-set subChoiceMode to {"Timeline - Start all children simultaneously", "Start first child and enter into group", "Start first child and go to next cue", �
+set subChoiceMode to {"Timeline - Start all children simultaneously", "Start first child and enter into group", "Start first child and go to next cue", ¬
 	"Start random child and go to next cue"} -- These values can be customised as they are never used explicitly
 set subChoiceCameraPatch to {1, 2, 3, 4, 5, 6, 7, 8}
-set subChoiceCommandText to {"Basic search & replace (all text)", �
+set subChoiceCommandText to {"Basic search & replace (all text)", ¬
 	"Basic search & replace (Instrument Names only)"} -- These values can be customised as they are never used explicitly
 
 -- NB: use "false " rather than "false" in lists presented to pickFromList()
@@ -58,7 +77,7 @@ set subChoiceCommandText to {"Basic search & replace (all text)", �
 
 set theProcess to ""
 set firstTime to true
-repeat until theProcess is "�Finished adjusting"
+repeat until theProcess is "…Finished adjusting"
 	
 	set ohDear to false -- A simple flag to detect problems
 	set abortAbort to false -- A flag for aborting!
@@ -68,7 +87,7 @@ repeat until theProcess is "�Finished adjusting"
 	if firstTime is true then -- Only need to do this step once
 		
 		tell application id "com.figure53.Qlab.5"
-			set theSelection to (selected of front workspace as list)
+			set theSelection to (selected of QS_WORKSPACE as list)
 		end tell
 		
 		set theSelectionRef to a reference to theSelection
@@ -87,9 +106,9 @@ repeat until theProcess is "�Finished adjusting"
 	
 	-- Choose a process
 	
-	set theProcess to pickFromList(processChoices, theExplanation & return & return & �
-		"So that you can run more than one process, you'll keep coming back to this screen until you hit any \"Cancel\" button, " & �
-		"or choose \"�Finished adjusting\"." & return & return & "Choose a property category:")
+	set theProcess to pickFromList(processChoices, theExplanation & return & return & ¬
+		"So that you can run more than one process, you'll keep coming back to this screen until you hit any \"Cancel\" button, " & ¬
+		"or choose \"…Finished adjusting\"." & return & return & "Choose a property category:")
 	
 	-- Deal with "process ALL CUES" flag
 	
@@ -100,7 +119,7 @@ repeat until theProcess is "�Finished adjusting"
 		if theProcess is "** Set flag to process ALL CUES! **" then
 			
 			tell application id "com.figure53.Qlab.5"
-				set theSelection to (cues of front workspace as list)
+				set theSelection to (cues of QS_WORKSPACE as list)
 			end tell
 			
 			set theExplanation to "WARNING: acting on ALL CUES!" & return & "WARNING: acting on ALL CUES!" & return & "WARNING: acting on ALL CUES!"
@@ -111,7 +130,7 @@ repeat until theProcess is "�Finished adjusting"
 		
 	end if
 	
-	-- Find out more about what we're doing, and then call a subroutine to do it�
+	-- Find out more about what we're doing, and then call a subroutine to do it…
 	
 	if theProcess is "Levels" then
 		
@@ -155,7 +174,7 @@ repeat until theProcess is "�Finished adjusting"
 		
 	else if theProcess is "Notes" then
 		
-		set theChoice to pickFromList(subChoiceNotes, "Choose how you would like to adjust the Notes of the selected cues " & �
+		set theChoice to pickFromList(subChoiceNotes, "Choose how you would like to adjust the Notes of the selected cues " & ¬
 			"(NB: scripting of Notes is plain-text only):")
 		
 		if theChoice is "Clear" then
@@ -187,7 +206,7 @@ repeat until theProcess is "�Finished adjusting"
 		
 		-- subChoiceMIDIParameter = {"Command", "Channel", "Byte One", "Byte Two", "Byte Combo", "End Value"}
 		
-		set parameterChoice to pickFromList(subChoiceMIDIParameter, �
+		set parameterChoice to pickFromList(subChoiceMIDIParameter, ¬
 			"Choose the MIDI parameter to adjust (\"" & item 5 of subChoiceMIDIParameter & "\" will only affect pitch bend commands):")
 		if parameterChoice is item 1 of subChoiceMIDIParameter then
 			set theChoice to item 1 of subChoiceMIDIParameter
@@ -269,8 +288,7 @@ on enterAnInteger(thePrompt, defaultAnswer) -- [Shared subroutine]
 	tell application id "com.figure53.Qlab.5"
 		set theQuestion to ""
 		repeat until theQuestion is not ""
-			set theQuestion to text returned of (display dialog thePrompt with title dialogTitle default answer defaultAnswer buttons {"Cancel", "OK"} �
-				default button "OK" cancel button "Cancel")
+			set theQuestion to text returned of (QS_LIBRARY's uiAdjustInput(thePrompt, dialogTitle, defaultAnswer))
 			try
 				set theAnswer to theQuestion as integer
 			on error
@@ -285,8 +303,7 @@ on enterANumber(thePrompt, defaultAnswer) -- [Shared subroutine]
 	tell application id "com.figure53.Qlab.5"
 		set theQuestion to ""
 		repeat until theQuestion is not ""
-			set theQuestion to text returned of (display dialog thePrompt with title dialogTitle default answer defaultAnswer buttons {"Cancel", "OK"} �
-				default button "OK" cancel button "Cancel")
+			set theQuestion to text returned of (QS_LIBRARY's uiAdjustInput(thePrompt, dialogTitle, defaultAnswer))
 			try
 				set theAnswer to theQuestion as number
 			on error
@@ -297,13 +314,12 @@ on enterANumber(thePrompt, defaultAnswer) -- [Shared subroutine]
 	end tell
 end enterANumber
 
-on enterANumberWithRangeWithCustomButton(thePrompt, defaultAnswer, �
+on enterANumberWithRangeWithCustomButton(thePrompt, defaultAnswer, ¬
 	lowRange, acceptEqualsLowRange, highRange, acceptEqualsHighRange, integerOnly, customButton, defaultButton) -- [Shared subroutine]
 	tell application id "com.figure53.Qlab.5"
 		set theQuestion to ""
 		repeat until theQuestion is not ""
-			set {theQuestion, theButton} to {text returned, button returned} of (display dialog thePrompt with title dialogTitle �
-				default answer defaultAnswer buttons (customButton as list) & {"Cancel", "OK"} default button defaultButton cancel button "Cancel")
+			set {theQuestion, theButton} to {text returned, button returned} of (QS_LIBRARY's uiAdjustCustomInput(thePrompt, dialogTitle, defaultAnswer, customButton, defaultButton))
 			if theButton is customButton then
 				set theAnswer to theButton
 				exit repeat
@@ -323,7 +339,7 @@ on enterANumberWithRangeWithCustomButton(thePrompt, defaultAnswer, �
 							set theQuestion to ""
 						end if
 					else
-						if theAnswer � lowRange then
+						if theAnswer ≤ lowRange then
 							set theQuestion to ""
 						end if
 					end if
@@ -334,7 +350,7 @@ on enterANumberWithRangeWithCustomButton(thePrompt, defaultAnswer, �
 							set theQuestion to ""
 						end if
 					else
-						if theAnswer � highRange then
+						if theAnswer ≥ highRange then
 							set theQuestion to ""
 						end if
 					end if
@@ -351,11 +367,10 @@ on enterARatio(thePrompt, defaultAnswer) -- [Shared subroutine]
 	tell application id "com.figure53.Qlab.5"
 		set theQuestion to ""
 		repeat until theQuestion is not ""
-			set theQuestion to text returned of (display dialog thePrompt with title dialogTitle default answer defaultAnswer buttons {"Cancel", "OK"} �
-				default button "OK" cancel button "Cancel")
+			set theQuestion to text returned of (QS_LIBRARY's uiAdjustInput(thePrompt, dialogTitle, defaultAnswer))
 			try
 				set theAnswer to theQuestion as number
-				if theAnswer � 0 then
+				if theAnswer ≤ 0 then
 					set theQuestion to ""
 				end if
 			on error
@@ -370,8 +385,7 @@ on enterATimeWithCustomButton(thePrompt, defaultAnswer, customButton) -- [Shared
 	tell application id "com.figure53.Qlab.5"
 		set theQuestion to ""
 		repeat until theQuestion is not ""
-			set {theQuestion, theButton} to {text returned, button returned} of (display dialog thePrompt with title dialogTitle �
-				default answer defaultAnswer buttons (customButton as list) & {"Cancel", "OK"} default button "OK" cancel button "Cancel")
+			set {theQuestion, theButton} to {text returned, button returned} of (QS_LIBRARY's uiAdjustExtraInput(thePrompt, dialogTitle, defaultAnswer, customButton))
 			if theButton is customButton then
 				set theAnswer to theButton
 				exit repeat
@@ -400,8 +414,7 @@ on enterSomeText(thePrompt, defaultAnswer, emptyAllowed) -- [Shared subroutine]
 	tell application id "com.figure53.Qlab.5"
 		set theAnswer to ""
 		repeat until theAnswer is not ""
-			set theAnswer to text returned of (display dialog thePrompt with title dialogTitle default answer defaultAnswer buttons {"Cancel", "OK"} �
-				default button "OK" cancel button "Cancel")
+			set theAnswer to text returned of (QS_LIBRARY's uiAdjustInput(thePrompt, dialogTitle, defaultAnswer))
 			if emptyAllowed is true then exit repeat
 		end repeat
 		return theAnswer
@@ -410,12 +423,7 @@ end enterSomeText
 
 on pickFromList(theChoice, thePrompt) -- [Shared subroutine]
 	tell application id "com.figure53.Qlab.5"
-		choose from list theChoice with prompt thePrompt with title dialogTitle default items item 1 of theChoice
-		if result is not false then
-			return item 1 of result
-		else
-			error number -128
-		end if
+		return item 1 of (QS_LIBRARY's uiAdjustChoice(theChoice, thePrompt, dialogTitle))
 	end tell
 end pickFromList
 
@@ -423,7 +431,7 @@ end pickFromList
 
 on startTheClock() -- [Shared subroutine]
 	tell application id "com.figure53.Qlab.5"
-		display dialog "One moment caller�" with title dialogTitle with icon 1 buttons {"OK"} default button "OK" giving up after 1
+		QS_LIBRARY's uiAdjustWait(dialogTitle)
 	end tell
 	set startTime to current date
 end startTheClock
@@ -433,8 +441,7 @@ on countdownTimer(thisStep, totalSteps, whichCuesString) -- [Shared subroutine]
 	set timeString to my makeMSS(timeTaken)
 	tell application id "com.figure53.Qlab.5"
 		if frontmost then
-			display dialog "Time elapsed: " & timeString & " � " & thisStep & " of " & totalSteps & " " & whichCuesString & �
-				" done�" with title dialogTitle with icon 1 buttons {"Cancel", "OK"} default button "OK" cancel button "Cancel" giving up after 1
+			QS_LIBRARY's uiAdjustProgress(timeString, thisStep, totalSteps, whichCuesString, dialogTitle)
 		end if
 	end tell
 end countdownTimer
@@ -445,7 +452,7 @@ on finishedDialogBespoke()
 	tell application id "com.figure53.Qlab.5"
 		activate
 		if abortAbort is true then
-			display dialog "Process aborted due to errors!" with title dialogTitle with icon 0 buttons {"OK"} default button "OK" giving up after 120
+			QS_LIBRARY's uiAdjustAbort(dialogTitle)
 		else
 			if ohDear is true then
 				set ohDearString to " There were some errors, so you should check the results."
@@ -454,8 +461,7 @@ on finishedDialogBespoke()
 				set ohDearString to ""
 				set ohDearIcon to 1
 			end if
-			display dialog "Done." & ohDearString & return & return & "(That took " & timeString & ".)" with title dialogTitle with icon ohDearIcon �
-				buttons {"OK"} default button "OK" giving up after 60
+			QS_LIBRARY's uiAdjustDone(ohDearString, timeString, dialogTitle, ohDearIcon)
 		end if
 	end tell
 end finishedDialogBespoke
@@ -475,7 +481,7 @@ on adjustLevels(cuesToProcess, whichCuesString)
 			set levelsString to my enterSomeText("Enter the levels you wish to adjust as
 \"row/column/delta\" or \"row/column/@level\"; you can separate multiple entries with spaces.
 
-For example, \"0/0/-10 0/2/@-20\" will take 10dB from the Master level (row 0 column 0) and set the Output 2 level (row 0 column 2) to -20dB.", �
+For example, \"0/0/-10 0/2/@-20\" will take 10dB from the Master level (row 0 column 0) and set the Output 2 level (row 0 column 2) to -20dB.", ¬
 				previousTry, false)
 			set previousTry to levelsString
 			
@@ -526,8 +532,7 @@ For example, \"0/0/-10 0/2/@-20\" will take 10dB from the Master level (row 0 co
 			
 			if validEntry is false then
 				
-				display dialog "\"" & levelsString & "\" is not a valid entry! Try again." with title dialogTitle with icon 0 �
-					buttons {"OK"} default button "OK" giving up after 5
+				QS_LIBRARY's uiAdjustInvalid(levelsString, dialogTitle)
 				
 			else
 				
@@ -562,9 +567,7 @@ For example, \"0/0/-10 0/2/@-20\" will take 10dB from the Master level (row 0 co
 					end if
 				end repeat
 				
-				set goBack to button returned of (display dialog "Please confirm you wish to adjust levels thus for the " & whichCuesString & ":" & �
-					return & return & pleaseConfirm with title dialogTitle with icon 0 buttons {"Cancel", "No, no! Stop! That's not right! Go back!", "OK"} �
-					default button "OK" cancel button "Cancel")
+				set goBack to button returned of (QS_LIBRARY's uiAdjustLevels(whichCuesString, pleaseConfirm, dialogTitle))
 				if goBack is "No, no! Stop! That's not right! Go back!" then
 					set validEntry to false
 				end if
@@ -586,7 +589,7 @@ For example, \"0/0/-10 0/2/@-20\" will take 10dB from the Master level (row 0 co
 					set eachRow to (item j of levelsArray) as number
 					set eachColumn to (item (j + 1) of levelsArray) as number
 					set eachLevel to item (j + 2) of levelsArray
-					set currentLevel to getLevel eachCue row eachRow column eachColumn �
+					set currentLevel to getLevel eachCue row eachRow column eachColumn ¬
 						-- This check will throw an error and exit the j repeat if the cue doesn't take levels
 					if eachLevel does not start with "@" then
 						set eachLevel to currentLevel + eachLevel
@@ -594,7 +597,7 @@ For example, \"0/0/-10 0/2/@-20\" will take 10dB from the Master level (row 0 co
 						set eachLevel to (rest of characters of eachLevel as text) as number
 					end if
 					try -- This try will throw a detectable error if the next line doesn't work
-						setLevel eachCue row eachRow column eachColumn db eachLevel �
+						setLevel eachCue row eachRow column eachColumn db eachLevel ¬
 							-- We're relying on QLab's ability to ignore spurious levels like "-200" or "+50"
 						-- ###FIXME### As of 4.4.1, QLab appears to accept any negative value for Min Volume Limit and hence here too
 					on error
@@ -618,13 +621,12 @@ on adjustFileTarget(cuesToProcess, changeType, whichCuesString)
 	tell application id "com.figure53.Qlab.5"
 		
 		if changeType is "Change" then
-			set promptHeader to "CHANGE File Target: start/end times maintained�"
+			set promptHeader to "CHANGE File Target: start/end times maintained…"
 		else
 			set promptHeader to "SET File Target: this process will not maintain the start/end times!"
 		end if
 		
-		set theTarget to choose file of type "public.audio" with prompt promptHeader & return & return & �
-			"Please select the File Target to set for the " & whichCuesString & ":" without invisibles
+		set theTarget to QS_LIBRARY's uiAdjustFile(promptHeader, whichCuesString)
 		
 		my startTheClock()
 		
@@ -641,7 +643,7 @@ on adjustFileTarget(cuesToProcess, changeType, whichCuesString)
 						set currentEnd to end time of eachCue
 					end if
 					
-					set file target of eachCue to theTarget �
+					set file target of eachCue to theTarget ¬
 						-- QLab doesn't appear to throw any errors even if the cue doesn't take a File Target, so no detection is possible
 					
 					if checkTheFirst is true then -- Check the first one worked (ie: didn't break the cue!) before going any further
@@ -674,7 +676,7 @@ on adjustSetName(cuesToProcess, whichCuesString)
 	
 	tell application id "com.figure53.Qlab.5"
 		
-		set theName to my enterSomeText("Enter the name you wish to set for the " & whichCuesString & �
+		set theName to my enterSomeText("Enter the name you wish to set for the " & whichCuesString & ¬
 			" (return an empty string to reset to default names):", "", true)
 		
 		my startTheClock()
@@ -703,9 +705,9 @@ on adjustSearchReplaceName(cuesToProcess, whichCuesString)
 	
 	tell application id "com.figure53.Qlab.5"
 		
-		set searchFor to my enterSomeText("Enter the search string you wish to replace in the names of the " & whichCuesString & " (not case-sensitive):", �
+		set searchFor to my enterSomeText("Enter the search string you wish to replace in the names of the " & whichCuesString & " (not case-sensitive):", ¬
 			"", false)
-		set replaceWith to my enterSomeText("Enter the string with which you wish to replace all occurrences of \"" & �
+		set replaceWith to my enterSomeText("Enter the string with which you wish to replace all occurrences of \"" & ¬
 			searchFor & "\" in the names of the " & whichCuesString & ":", "", true)
 		
 		my startTheClock()
@@ -741,7 +743,7 @@ on adjustPrefixName(cuesToProcess, whichCuesString)
 	
 	tell application id "com.figure53.Qlab.5"
 		
-		set thePrefix to my enterSomeText("Enter the string you wish to add to the beginning of the names of the " & whichCuesString & �
+		set thePrefix to my enterSomeText("Enter the string you wish to add to the beginning of the names of the " & whichCuesString & ¬
 			" (include a space at the end if you expect one):", "", false)
 		
 		my startTheClock()
@@ -771,7 +773,7 @@ on adjustSuffixName(cuesToProcess, whichCuesString)
 	
 	tell application id "com.figure53.Qlab.5"
 		
-		set theSuffix to my enterSomeText("Enter the string you wish to add to the end of the names of the " & whichCuesString & �
+		set theSuffix to my enterSomeText("Enter the string you wish to add to the end of the names of the " & whichCuesString & ¬
 			" (include a space at the beginning if you expect one):", "", false)
 		
 		my startTheClock()
@@ -807,11 +809,11 @@ on adjustSeriesName(cuesToProcess, whichCuesString)
 		set previousIncrement to ""
 		set previousPadding to ""
 		repeat until validEntry is true
-			set baseName to my enterSomeText("Enter the base of the name series you wish to set for the " & whichCuesString & �
+			set baseName to my enterSomeText("Enter the base of the name series you wish to set for the " & whichCuesString & ¬
 				" (include a space at the end if you expect one):", previousBaseName, false)
 			set startNumber to my enterAnInteger("Enter an integer with which to start the series:", previousStartNumber)
 			set theIncrement to my enterAnInteger("Enter the increment for each step (an integer):", previousIncrement)
-			set thePadding to my enterANumberWithRangeWithCustomButton("Enter the minimum number of digits � an integer between 1 & 10 " & �
+			set thePadding to my enterANumberWithRangeWithCustomButton("Enter the minimum number of digits – an integer between 1 & 10 " & ¬
 				"(eg: entering 2 will result in the series 01, 02, etc):", previousPadding, 1, true, 10, true, true, {}, "OK")
 			set previousBaseName to baseName
 			set previousStartNumber to startNumber
@@ -823,10 +825,8 @@ on adjustSeriesName(cuesToProcess, whichCuesString)
 			set pleaseConfirm2 to "> " & baseName & counterConfirm2
 			set counterConfirm3 to my padNumber(startNumber + 2 * theIncrement, thePadding)
 			set pleaseConfirm3 to "> " & baseName & counterConfirm3
-			set pleaseConfirm to pleaseConfirm1 & return & pleaseConfirm2 & return & pleaseConfirm3 & return & "> �"
-			set goBack to button returned of (display dialog "Please confirm you wish to set the names as a series of this ilk for the " & whichCuesString & �
-				":" & return & return & pleaseConfirm with title dialogTitle with icon 0 buttons {"Cancel", "No, no! Stop! That's not right! Go back!", "OK"} �
-				default button "OK" cancel button "Cancel")
+			set pleaseConfirm to pleaseConfirm1 & return & pleaseConfirm2 & return & pleaseConfirm3 & return & "> …"
+			set goBack to button returned of (QS_LIBRARY's uiAdjustNames(whichCuesString, pleaseConfirm, dialogTitle))
 			if goBack is "OK" then
 				set validEntry to true
 			end if
@@ -861,8 +861,8 @@ on adjustPrefixNumber(cuesToProcess, whichCuesString)
 	
 	tell application id "com.figure53.Qlab.5"
 		
-		set thePrefix to my enterSomeText("Enter the string you wish to add to the beginning of the Cue Numbers of the " & whichCuesString & �
-			" (include a space at the end if you expect one):" & return & return & �
+		set thePrefix to my enterSomeText("Enter the string you wish to add to the beginning of the Cue Numbers of the " & whichCuesString & ¬
+			" (include a space at the end if you expect one):" & return & return & ¬
 			"(NB: if the Cue Number proposed already exists it won't be changed.)", "", false)
 		
 		my startTheClock()
@@ -892,8 +892,8 @@ on adjustSuffixNumber(cuesToProcess, whichCuesString)
 	
 	tell application id "com.figure53.Qlab.5"
 		
-		set theSuffix to my enterSomeText("Enter the string you wish to add to the end of the Cue Numbers of the " & whichCuesString & �
-			" (include a space at the beginning if you expect one):" & return & return & �
+		set theSuffix to my enterSomeText("Enter the string you wish to add to the end of the Cue Numbers of the " & whichCuesString & ¬
+			" (include a space at the beginning if you expect one):" & return & return & ¬
 			"(NB: if the Cue Number proposed already exists it won't be changed.)", "", false)
 		
 		my startTheClock()
@@ -929,11 +929,11 @@ on adjustSeriesNumber(cuesToProcess, whichCuesString)
 		set previousIncrement to ""
 		set previousPadding to ""
 		repeat until validEntry is true
-			set baseName to my enterSomeText("Enter the base of the Cue Number series you wish to set for the " & whichCuesString & �
+			set baseName to my enterSomeText("Enter the base of the Cue Number series you wish to set for the " & whichCuesString & ¬
 				" (include a space at the end if you expect one):", previousBaseName, false)
 			set startNumber to my enterAnInteger("Enter an integer with which to start the series:", previousStartNumber)
 			set theIncrement to my enterAnInteger("Enter the increment for each step (an integer):", previousIncrement)
-			set thePadding to my enterANumberWithRangeWithCustomButton("Enter the minimum number of digits � an integer between 1 & 10 " & �
+			set thePadding to my enterANumberWithRangeWithCustomButton("Enter the minimum number of digits – an integer between 1 & 10 " & ¬
 				"(eg: entering 2 will result in the series 01, 02, etc):", previousPadding, 1, true, 10, true, true, {}, "OK")
 			set previousBaseName to baseName
 			set previousStartNumber to startNumber
@@ -945,11 +945,8 @@ on adjustSeriesNumber(cuesToProcess, whichCuesString)
 			set pleaseConfirm2 to "> " & baseName & counterConfirm2
 			set counterConfirm3 to my padNumber(startNumber + 2 * theIncrement, thePadding)
 			set pleaseConfirm3 to "> " & baseName & counterConfirm3
-			set pleaseConfirm to pleaseConfirm1 & return & pleaseConfirm2 & return & pleaseConfirm3 & return & "> �"
-			set goBack to button returned of (display dialog �
-				"Please confirm you wish to set the Cue Numbers as a series of this ilk for the " & whichCuesString & ":" & return & return & �
-				pleaseConfirm with title dialogTitle with icon 0 buttons {"Cancel", "No, no! Stop! That's not right! Go back!", "OK"} �
-				default button "OK" cancel button "Cancel")
+			set pleaseConfirm to pleaseConfirm1 & return & pleaseConfirm2 & return & pleaseConfirm3 & return & "> …"
+			set goBack to button returned of (QS_LIBRARY's uiAdjustNumbers(whichCuesString, pleaseConfirm, dialogTitle))
 			if goBack is "OK" then
 				set validEntry to true
 			end if
@@ -1050,7 +1047,7 @@ on adjustSearchReplaceNotes(cuesToProcess, whichCuesString)
 	tell application id "com.figure53.Qlab.5"
 		
 		set searchFor to my enterSomeText("Enter the search string you wish to replace in the Notes of the " & whichCuesString & " (not case-sensitive):", "", false)
-		set replaceWith to my enterSomeText("Enter the string with which wish to replace all occurrences of \"" & �
+		set replaceWith to my enterSomeText("Enter the string with which wish to replace all occurrences of \"" & ¬
 			searchFor & "\" in the Notes of the " & whichCuesString & ":", "", true)
 		
 		my startTheClock()
@@ -1086,7 +1083,7 @@ on adjustPrefixNotes(cuesToProcess, whichCuesString)
 	
 	tell application id "com.figure53.Qlab.5"
 		
-		set thePrefix to my enterSomeText("Enter the string you wish to add to the beginning of the Notes of the " & whichCuesString & �
+		set thePrefix to my enterSomeText("Enter the string you wish to add to the beginning of the Notes of the " & whichCuesString & ¬
 			" (include a space at the end if you expect one):", "", false)
 		
 		my startTheClock()
@@ -1116,7 +1113,7 @@ on adjustSuffixNotes(cuesToProcess, whichCuesString)
 	
 	tell application id "com.figure53.Qlab.5"
 		
-		set theSuffix to my enterSomeText("Enter the string you wish to add to the end of the Notes of the " & whichCuesString & �
+		set theSuffix to my enterSomeText("Enter the string you wish to add to the end of the Notes of the " & whichCuesString & ¬
 			" (include a space at the beginning if you expect one):", "", false)
 		
 		my startTheClock()
@@ -1154,7 +1151,7 @@ on adjustSetTime(cuesToProcess, theParameter, whichCuesString)
 			set specialCase to {}
 		end if
 		
-		set theTime to my enterATimeWithCustomButton("Enter the time you wish to set as the " & theParameter & �
+		set theTime to my enterATimeWithCustomButton("Enter the time you wish to set as the " & theParameter & ¬
 			" for the " & whichCuesString & " (seconds or minutes:seconds):", "", specialCase)
 		
 		my startTheClock()
@@ -1196,7 +1193,7 @@ on adjustScaleTime(cuesToProcess, theParameter, whichCuesString)
 	
 	tell application id "com.figure53.Qlab.5"
 		
-		set theMultiplicand to my enterARatio("Enter the ratio with which you wish to scale the " & theParameter & �
+		set theMultiplicand to my enterARatio("Enter the ratio with which you wish to scale the " & theParameter & ¬
 			" for the " & whichCuesString & " (eg: 1.1 will make them 10% longer):", "")
 		
 		my startTheClock()
@@ -1333,7 +1330,7 @@ on adjustSetMIDI(cuesToProcess, theParameter, whichCuesString) -- This is the on
 			set theMax to 127
 		end if
 		
-		set theInteger to my enterANumberWithRangeWithCustomButton("Enter the value to which you wish to set the " & theParameter & �
+		set theInteger to my enterANumberWithRangeWithCustomButton("Enter the value to which you wish to set the " & theParameter & ¬
 			" for the " & whichCuesString & ":", "", theMin, true, theMax, true, true, {}, "OK")
 		
 		my startTheClock()
@@ -1389,7 +1386,7 @@ on adjustScaleMIDI(cuesToProcess, theParameter, whichCuesString)
 	
 	tell application id "com.figure53.Qlab.5"
 		
-		set theMultiplicand to my enterARatio("Enter the ratio with which you wish to scale the " & theParameter & �
+		set theMultiplicand to my enterARatio("Enter the ratio with which you wish to scale the " & theParameter & ¬
 			" for the " & whichCuesString & " (eg: 1.1 will make them 10% larger):", "")
 		
 		my startTheClock()
@@ -1503,7 +1500,7 @@ on adjustSeriesMIDI(cuesToProcess, theParameter, whichCuesString)
 			set theMax to 127
 		end if
 		
-		set startNumber to my enterANumberWithRangeWithCustomButton("Enter the value to which you wish to set the " & theParameter & �
+		set startNumber to my enterANumberWithRangeWithCustomButton("Enter the value to which you wish to set the " & theParameter & ¬
 			" of the first of the " & whichCuesString & ":", "", theMin, true, theMax, true, true, {}, "OK")
 		set theIncrement to my enterAnInteger("Enter the increment for each step:", "")
 		
@@ -1559,7 +1556,7 @@ on adjustDeviceID(cuesToProcess, whichCuesString)
 	
 	tell application id "com.figure53.Qlab.5"
 		
-		set theParameter to my enterANumberWithRangeWithCustomButton("Enter the MSC Device ID you wish to set for the " & whichCuesString & �
+		set theParameter to my enterANumberWithRangeWithCustomButton("Enter the MSC Device ID you wish to set for the " & whichCuesString & ¬
 			" (an integer from 0 to 127):", "", 0, true, 127, true, true, {}, "OK")
 		
 		my startTheClock()
@@ -1729,7 +1726,7 @@ on adjustPatch(cuesToProcess, whichCuesString)
 	
 	tell application id "com.figure53.Qlab.5"
 		
-		set theParameter to my enterANumberWithRangeWithCustomButton("Enter the patch you wish to set for the " & whichCuesString & �
+		set theParameter to my enterANumberWithRangeWithCustomButton("Enter the patch you wish to set for the " & whichCuesString & ¬
 			" (1-8, 1-16 for Network Cues):", "", 1, true, false, false, true, {}, "OK")
 		
 		my startTheClock()
@@ -1791,16 +1788,16 @@ on adjustSearchReplaceCommandText(cuesToProcess, whichCuesString, instrumentName
 	tell application id "com.figure53.Qlab.5"
 		
 		if instrumentNamesONLY is true then
-			set searchFor to my enterSomeText("Enter the search string you wish to replace in the Instrument Names in the Command Text of the " & �
+			set searchFor to my enterSomeText("Enter the search string you wish to replace in the Instrument Names in the Command Text of the " & ¬
 				whichCuesString & " (not case-sensitive):", "", false)
-			set replaceWith to my enterSomeText("Enter the string with which wish to replace all occurrences of \"" & �
+			set replaceWith to my enterSomeText("Enter the string with which wish to replace all occurrences of \"" & ¬
 				searchFor & "\" in Instrument Names in the the Command Text of the " & whichCuesString & ":", "", true)
 			set searchFor to searchFor & " = "
 			set replaceWith to replaceWith & " = "
 		else
-			set searchFor to my enterSomeText("Enter the search string you wish to replace in the Command Text of the " & whichCuesString & �
+			set searchFor to my enterSomeText("Enter the search string you wish to replace in the Command Text of the " & whichCuesString & ¬
 				" (not case-sensitive):", "", false)
-			set replaceWith to my enterSomeText("Enter the string with which wish to replace all occurrences of \"" & �
+			set replaceWith to my enterSomeText("Enter the string with which wish to replace all occurrences of \"" & ¬
 				searchFor & "\" in the Command Text of the " & whichCuesString & ":", "", true)
 		end if
 		
@@ -1910,3 +1907,24 @@ on padNumber(theNumber, minimumDigits) -- [Shared subroutine]
 	end repeat
 	return paddedNumber
 end padNumber
+
+on loadQLabUtilities()
+	global QS_LINK_LIBRARY
+	set linkedLib to missing value
+	try
+		set linkedLib to QS_LINK_LIBRARY
+	end try
+	if linkedLib is not missing value then
+		linkedLib's requireLibraryVersion("1.13.0")
+		return linkedLib
+	end if
+	set rel to "Script Libraries:Qlab:Applescript Utilities.scpt"
+	try
+		set p to ((path to library folder from user domain as text) & rel) as alias
+	on error
+		set p to ((path to library folder from local domain as text) & rel) as alias
+	end try
+	set lib to load script p
+	if not (lib's requireLibraryVersion("1.13.0")) then error "Utilities 1.13.0 required"
+	return lib
+end loadQLabUtilities
