@@ -26,7 +26,7 @@ Choose a color for several cues or the current cue list.
 
 The selected cues share the chosen color. Other cues keep their labels.
 
-![Set Color in use](/Qlab-Scripts/wiki/Imagens/Captura%20de%20Tela%202026-12-31%20a%CC%80s%2000.02.49.png)
+![Set Color in use](/Qlab-Scripts/wiki/Imagens/Captura%20de%20Tela%202026-12-31%20%C3%A0s%2000.02.49.png)
 
 ## How it works
 

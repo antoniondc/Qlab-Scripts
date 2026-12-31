@@ -28,7 +28,7 @@ Convert a copy of a workspace offline between QLab 3 (`.cues`), QLab 4 (`.qlab4`
 
 A separate workspace is written for the chosen version. Open it in the target QLab release and confirm the expected cue list.
 
-![QLab Exchange in use](/Qlab-Scripts/wiki/Imagens/Captura%20de%20Tela%202026-12-30%20a%CC%80s%2023.13.18.png)
+![QLab Exchange in use](/Qlab-Scripts/wiki/Imagens/Captura%20de%20Tela%202026-12-30%20%C3%A0s%2023.13.18.png)
 
 ## How it works
 

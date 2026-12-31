@@ -19,7 +19,7 @@ function link(file,url){
  const suffix=hash?'#'+hash:''
  if(local.startsWith('Imagens/')&&existsSync(join(root,local))){
   media.add(local)
-  return '/Qlab-Scripts/wiki/'+local.split('/').map(encodeURIComponent).join('/')+suffix
+  return '/Qlab-Scripts/wiki/'+local.normalize('NFC').split('/').map(encodeURIComponent).join('/')+suffix
  }
  const slug=pages.get(local)||pages.get('Scripts/'+basename(local))
  if(!slug)throw Error(file+' -> '+url)
@@ -51,7 +51,7 @@ for(const dir of ['src/wiki','public/wiki']){
 }
 for(const [slug,md] of output)writeFileSync('src/wiki/'+slug+'.md',md)
 for(const file of media){
- mkdirSync(dirname('public/wiki/'+file),{recursive:true})
- copyFileSync(join(root,file),'public/wiki/'+file)
+ mkdirSync(dirname('public/wiki/'+file.normalize('NFC')),{recursive:true})
+ copyFileSync(join(root,file),'public/wiki/'+file.normalize('NFC'))
 }
 console.log(output.size+' pages, '+media.size+' assets')
