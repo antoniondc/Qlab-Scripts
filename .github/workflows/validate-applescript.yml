@@ -14,7 +14,7 @@ on:
         default: all
         options: [all, '3', '4', '5']
   push:
-    branches: [ci/validate-qlab-versions]
+    branches: [master]
   pull_request:
     paths:
       - 'Scripts/V[345]/**/*.applescript'
