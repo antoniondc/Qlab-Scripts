@@ -37,9 +37,34 @@ class ReleaseTests(unittest.TestCase):
         assets = [{"name": n} for n in [r.MANIFEST, *r.FILES.values()]]
         blobs = {r.MANIFEST: json.dumps(data), r.FILES["logger"]: b"ok",
                  r.FILES["exchange"]: b"bad", r.FILES["remote"]: b"ok"}
-        with patch.object(r, "download", lambda a: blobs[a["name"]]):
+        with patch.dict(os.environ, GITHUB_STEP_SUMMARY="report"), \
+                patch.object(r, "download", lambda a: blobs[a["name"]]):
             missing = r.reuse({**dict.fromkeys(r.FILES, "v1"), "manager": "v2"}, [{"assets": assets}])
         self.assertEqual(missing, ["exchange", "manager"])
+
+        report = Path("report").read_text()
+        self.assertIn("Exchange | Build | SHA-256 mismatch", report)
+        self.assertIn("Manager | Build | Build inputs changed", report)
+
+    def test_partial_draft(self):
+        os.chdir(self.folder)
+        r.ROOT.mkdir()
+        manager = "QLab-Manager-0.1.28.zip"
+        def source(draft, files):
+            entries = {k: dict(asset=name, source="v1", sha256=r.digest(b"zip"))
+                       for k, name in files.items()}
+            assets = [dict(name=name, raw=b"zip") for name in files.values()]
+            assets.append(dict(name=r.MANIFEST, raw=json.dumps(dict(components=entries))))
+            return dict(draft=draft, assets=assets)
+
+        draft = source(True, {"manager": manager, "remote": r.FILES["remote"]})
+        last = source(False, {"exchange": r.FILES["exchange"]})
+        with patch.dict(os.environ, GITHUB_STEP_SUMMARY="report"), \
+                patch.object(r, "download", lambda a: a["raw"]):
+            self.assertEqual(r.reuse(dict.fromkeys(r.FILES, "v1"), [draft, last]), ["logger"])
+        self.assertEqual((r.ROOT / r.FILES["manager"]).read_bytes(), b"zip")
+        self.assertIn("from draft", Path("report").read_text())
+        self.assertIn("from published release", Path("report").read_text())
 
     def test_script_only(self):
         os.chdir(self.folder)

@@ -97,6 +97,8 @@ def download(asset):
 
 def reuse(wanted, sources):
     missing = set(wanted)
+    decisions = dict.fromkeys(wanted, "No matching release manifest")
+    failures = (KeyError, ValueError, TypeError, subprocess.CalledProcessError)
     for source in sources:
         if not source or not missing:
             continue
@@ -105,22 +107,39 @@ def reuse(wanted, sources):
             continue
         try:
             data = json.loads(download(assets[MANIFEST]))["components"]
-            for key in sorted(missing):
+        except failures:
+            for key in missing:
+                decisions[key] = "Manifest unavailable or invalid"
+            continue
+        for key in sorted(missing):
+            try:
                 entry = data[key]
                 name = entry["asset"]
-                if key == "manager":
-                    if not re.fullmatch(r"QLab-Manager-[0-9.]+\.zip", name):
-                        continue
-                elif name != FILES[key]:
+                if entry["source"] != wanted[key]:
+                    decisions[key] = "Build inputs changed"
                     continue
-                if entry["source"] != wanted[key] or name not in assets:
+                valid = (re.fullmatch(r"QLab-Manager-[0-9.]+\.zip", name)
+                         if key == "manager" else name == FILES[key])
+                if not valid or name not in assets:
+                    decisions[key] = "Expected asset missing"
                     continue
                 raw = download(assets[name])
-                if digest(raw) == entry["sha256"]:
-                    (ROOT / FILES[key]).write_bytes(raw)
-                    missing.remove(key)
-        except (KeyError, ValueError, TypeError, subprocess.CalledProcessError):
-            print("Unavailable release asset. Falling back to build.")
+                if digest(raw) != entry["sha256"]:
+                    decisions[key] = "SHA-256 mismatch"
+                    continue
+                (ROOT / FILES[key]).write_bytes(raw)
+                missing.remove(key)
+                origin = "draft" if source.get("draft") else "published release"
+                decisions[key] = f"Verified SHA-256 from {origin}"
+            except failures:
+                decisions[key] = "Asset or manifest entry unavailable"
+    if os.getenv("GITHUB_STEP_SUMMARY"):
+        with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as stream:
+            print("### Component build plan\n", file=stream)
+            print("| Component | Action | Reason |\n|---|---|---|", file=stream)
+            for key, reason in decisions.items():
+                action = "Build" if key in missing else "Reuse"
+                print(f"| {key.title()} | {action} | {reason} |", file=stream)
     return sorted(missing)
 
 
