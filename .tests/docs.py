@@ -27,3 +27,45 @@ for file in sorted(tracked):
 if errors:
     raise SystemExit("\n".join(errors))
 print("Local Markdown links passed")
+
+
+def script_report():
+    import json
+    metadata = json.loads(Path("site/src/scripts.json").read_text())
+    overrides = {row["script"]: row["description"] for row in
+                 json.loads(Path("site/src/descriptions.json").read_text())}
+    titles = set()
+    issues = []
+    for file in sorted(tracked):
+        if not file.startswith(("Scripts/", "Dev/QLab3/")) or not file.endswith(".applescript"):
+            continue
+        path = Path(file)
+        data = path.read_bytes()
+        source = data.decode("utf-16" if data.startswith((b"\xff\xfe", b"\xfe\xff")) else "utf-8-sig")
+        properties = dict(re.findall(r'(?im)^\s*property\s+SCRIPT_(VERSION|DESCRIPTION)\s*:\s*"([^"]+)"', source))
+        props = {k.upper(): v.strip() for k, v in properties.items()}
+        if not props.get("VERSION"):
+            issues.append(("Missing version", file))
+        catalog = file.startswith(("Scripts/V4/", "Scripts/V5/"))
+        if catalog:
+            titles.add(path.stem)
+        if not props.get("DESCRIPTION") and not (catalog and (overrides.get(path.stem) or "").strip()):
+            issues.append(("Missing description", file))
+    for title in sorted(set(metadata) | set(overrides)):
+        if title not in titles:
+            issues.append(("Catalog entry without a V4/V5 script", title))
+        guide = "Media-Convert" if title == "Audio Convert" else metadata.get(title, {}).get("guide")
+        if guide and f"site/src/wiki/{guide}.md" not in tracked:
+            issues.append(("Missing guide", guide))
+    print(f"Script documentation findings: {len(issues)}")
+    if os.getenv("GITHUB_STEP_SUMMARY"):
+        with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as stream:
+            print(f"### Script documentation ({len(issues)} findings)\n", file=stream)
+            for reason, name in issues:
+                print(f"- {reason} · `{name}`", file=stream)
+    else:
+        for reason, name in issues:
+            print(reason, name)
+
+
+script_report()

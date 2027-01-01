@@ -2,12 +2,15 @@
 import hashlib
 import json
 import os
-import plistlib
+import io
+import struct
 import zipfile
 from pathlib import Path
 import re
 import subprocess
 import sys
+
+import compatibility
 
 ROOT = Path("packages")
 MARK = "<!-- qlab-managed-draft-v1 -->"
@@ -61,25 +64,38 @@ def releases():
 
 
 def notes(version, commits, bootstrap=False):
-    groups = {"Breaking changes": [], "Features": [], "Fixes and updates": []}
-    for sha, subject, body in commits:
+    groups = {name: [] for name in ("Breaking changes", "Features", "Fixes", "Performance",
+              "QLab 5 scripts", "QLab 4 scripts", "QLab 3 scripts", "Tools", "Updates", "Documentation")}
+    for sha, subject, body, *changed in commits:
+        paths = changed[0] if changed else []
+        docs = paths and all(p.endswith(".md") or p.startswith("Docs/") for p in paths)
+        areas = [label for prefix, label in (("Scripts/V5/", "QLab 5 scripts"),
+                 ("Scripts/V4/", "QLab 4 scripts"), ("Scripts/V3/", "QLab 3 scripts"),
+                 ("Dev/QLab3/", "QLab 3 scripts"), ("Tools/", "Tools"))
+                 if any(p.startswith(prefix) for p in paths)]
         kind = subject.split(":", 1)[0].split("(")[0].rstrip("!")
-        if re.match(r"^[\w-]+(?:\([^)]*\))?!:", subject) or re.search(
+        if docs:
+            group = "Documentation"
+        elif re.match(r"^[\w-]+(?:\([^)]*\))?!:", subject) or re.search(
                 r"^BREAKING[ -]CHANGE:", body, re.M):
             group = "Breaking changes"
         elif kind == "feat":
             group = "Features"
-        elif kind in {"ci", "docs", "test", "style", "chore", "build"} and ":" in subject:
+        elif kind in {"fix", "perf", "docs"}:
+            group = {"fix": "Fixes", "perf": "Performance", "docs": "Documentation"}[kind]
+        elif kind in {"ci", "test", "style", "chore", "build"} and ":" in subject:
             continue
         else:
-            group = "Fixes and updates"
-        groups[group].append(f"- {subject} ({sha})")
+            group = areas[0] if areas else "Updates"
+        labels = ", ".join(dict.fromkeys(a for a in areas if a != group))
+        prefix = f"**{labels}** " if labels else ""
+        groups[group].append(f"- {prefix}{subject} ({sha})")
     major, minor, patch = version
     if groups["Breaking changes"]:
         new = (major + 1, 0, 0)
     elif groups["Features"]:
         new = (major, minor + 1, 0)
-    elif groups["Fixes and updates"] or bootstrap:
+    elif bootstrap or any(lines for key, lines in groups.items() if key != "Documentation"):
         new = (major, minor, patch + 1)
     else:
         return None, ""
@@ -98,7 +114,8 @@ def download(asset):
 def reuse(wanted, sources):
     missing = set(wanted)
     decisions = dict.fromkeys(wanted, "No matching release manifest")
-    failures = (KeyError, ValueError, TypeError, subprocess.CalledProcessError)
+    failures = (KeyError, ValueError, TypeError, subprocess.CalledProcessError,
+                struct.error, zipfile.BadZipFile)
     for source in sources:
         if not source or not missing:
             continue
@@ -127,6 +144,13 @@ def reuse(wanted, sources):
                 if digest(raw) != entry["sha256"]:
                     decisions[key] = "SHA-256 mismatch"
                     continue
+                if "compatibility" in entry:
+                    actual = compatibility.inspect(key, io.BytesIO(raw))
+                    if actual != entry["compatibility"] or (
+                        key == "manager" and name != f"QLab-Manager-{actual['version']}.zip"
+                    ):
+                        decisions[key] = "Inconsistent compatibility metadata"
+                        continue
                 (ROOT / FILES[key]).write_bytes(raw)
                 missing.remove(key)
                 origin = "draft" if source.get("draft") else "published release"
@@ -159,10 +183,14 @@ def plan():
     if push:
         base = last["tag_name"] if last else BASE
         git("merge-base", "--is-ancestor", base, "HEAD")
-        history = git("log", "--no-merges", "--format=%h%x00%s%x00%b%x00", base + "..HEAD",
-                      "--", "Scripts", "Templates", "Tools", "Dev/QLab3", ":(exclude)**/*.md")
-        chunks = history.split("\0")
-        commits = [(a.strip(), b, c) for a, b, c in zip(chunks[::3], chunks[1::3], chunks[2::3])]
+        history = git("log", "--no-merges", "--name-only", "--format=%x1e%h%x00%s%x00%b%x00",
+                      base + "..HEAD", "--", "Scripts", "Templates", "Tools", "Dev/QLab3",
+                      "Docs", "README.md", "CHANGELOG.md")
+        commits = []
+        for record in history.split("\x1e"):
+            if record.strip():
+                sha, subject, message, paths = record.split("\0", 3)
+                commits.append((sha.strip(), subject, message, paths.strip().splitlines()))
         tag, body = notes(version, commits, not last)
     before = (draft or {}).get("target_commitish") or os.getenv("BEFORE")
     if push and not draft and last:
@@ -226,15 +254,14 @@ def sync():
     for key, name in FILES.items():
         file = ROOT / name
         subprocess.run(["unzip", "-tq", file], check=True)
+        metadata = compatibility.inspect(key, file)
         if key == "manager":
-            with zipfile.ZipFile(file) as bundle:
-                info = plistlib.loads(bundle.read("QLab Advanced Scripts Manager.app/Contents/Info.plist"))
-            version = info["CFBundleShortVersionString"]
+            version = metadata["version"]
             if not re.fullmatch(r"\d+(?:\.\d+)+", version):
                 raise ValueError("Invalid Manager version")
             name = f"QLab-Manager-{version}.zip"
             file = file.rename(ROOT / name)
-        components[key] = dict(source=plan_data["wanted"][key], asset=name,
+        components[key] = dict(source=plan_data["wanted"][key], asset=name, compatibility=metadata,
                                sha256=digest(file.read_bytes()))
     (ROOT / MANIFEST).write_text(json.dumps(dict(commit=sha, version=tag, components=components),
                                             indent=2) + "\n")

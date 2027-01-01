@@ -4,6 +4,8 @@ on:
     branches: [master]
   pull_request:
   workflow_dispatch:
+  schedule:
+    - cron: "23 7 * * 2"
 permissions:
   contents: read
 jobs:
@@ -14,3 +16,17 @@ jobs:
         with:
           persist-credentials: false
       - run: python3 .tests/docs.py
+  external:
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: lycheeverse/lychee-action@v2
+        with:
+          args: >-
+            --exclude-all-private --scheme https --scheme http
+            --max-concurrency 4 --max-retries 2
+            README.md './Docs/**/*.md' './Tools/**/*.md' './site/src/wiki/**/*.md'
+          fail: true

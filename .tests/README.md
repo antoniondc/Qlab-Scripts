@@ -6,18 +6,21 @@
 - **Code Quality & Tests** checks Python, Bash, ShellCheck and JSON on Linux. On macOS it checks Zsh, property lists and translations and selects Remote, Logger, Exchange, Utilities and Compare suites by changed inputs.
 - **AppleScript Validation** runs through Build & Release when scripts or shared checks change. It supports independent manual runs by QLab version. Logic Pro and VLC scripts are skipped when the apps are unavailable.
 - **Website Deployment** publishes Astro after site, V4 or V5 changes or manual dispatch.
-- **Documentation Validation** checks repository-relative inline Markdown links outside the Astro content tree. It does not resolve web links or page anchors.
-- **Security Analysis** runs CodeQL for Python, JavaScript/TypeScript and Actions on master, pull requests, weekly and on manual dispatch. Enable code scanning in the repository if required. Dependabot checks Actions and the site pnpm project weekly. Runtime downloads pinned in scripts still require manual review.
+- **Documentation Validation** checks repository-relative inline Markdown links outside the Astro content tree. Missing script descriptions, versions and stale catalog mappings appear in the job summary. Lychee checks external HTTP links on Tuesdays and manual runs. Astro checks internal site links and anchors during the Pages build.
+- **Security Analysis** runs CodeQL for Python, JavaScript/TypeScript and Actions on master, pull requests, weekly and on manual dispatch. Enable code scanning in the repository if required. Dependabot checks Actions and the site pnpm project weekly. Gitleaks scans the checked-out tree with redaction. Sensitive filenames are checked separately. Pull requests use dependency review and the site audit blocks high and critical findings. Runtime downloads pinned in scripts still require manual review.
+- **Actions Storage Cleanup** runs on Sundays for master. Manual runs preview by default. The apply input enables deletion. For each known artifact name (release-plan, QLab-packages, script-inventory), it keeps the newest three and only selects older copies over 14 days old. For each verified cache family, OS and architecture it preserves the newest entry and all entries accessed within five days. Native GitHub expiration still applies. The job has no permission to change Releases.
 
 ## Publishing
 
-Use conventional commits for changes in Scripts, Tools, Templates or Dev/QLab3. A breaking marker (! or BREAKING CHANGE) increments major, feat increments minor, and fix or an unclassified change increments patch. Routine ci, docs, test, style, chore and build commits do not increment the version. The highest increment since the latest published stable vX.Y.Z release wins. Without a stable release we start at v2.2.0 and count changes after 9045fa2, with v2.2.1 as the first draft minimum.
+Use conventional commits for changes in Scripts, Tools, Templates or Dev/QLab3. A breaking marker (! or BREAKING CHANGE) increments major, feat increments minor, and fix or an unclassified change increments patch. Routine ci, docs, test, style, chore and build commits do not increment the version. Release notes group performance, fixes, features, breaking changes, tools, script versions and documentation. Documentation accompanies code changes without triggering its own increment. The highest increment since the latest published stable vX.Y.Z release wins. Without a stable release we start at v2.2.0 and count changes after 9045fa2, with v2.2.1 as the first draft minimum.
 
 The workflow owns the draft identified by the qlab-managed-draft-v1 HTML comment. Keep this marker. The draft title, notes, target and proposed tag are regenerated. Review the latest green build, commit and checksums before clicking Publish release in GitHub. Publication creates the tag. Do not push a tag beforehand or publish while an update is running. A failed upload may leave an incomplete draft. Re-run the workflow before publishing. Other drafts and published assets are left untouched.
 
 The release contains Manager (internal version from Info.plist), Remote (Intel), Exchange, Logger, inventory.json, build-manifest.json and SHA256SUMS.txt. GitHub supplies source archives after publication. No separate script ZIPs are built. Signatures are ad hoc without Apple notarization.
 
 Each component is fingerprinted from the Git index including packaging instructions and shared dependencies. A matching ZIP from the draft or latest stable release must pass SHA-256 verification before reuse. Missing or corrupt packages are rebuilt. The QLab-packages artifact contains only newly built ZIPs and is retained for 14 days. The release-plan artifact holds the plan and verified reused ZIPs. For a local incremental build pass component names after the destination, e.g. bash .tests/package.sh /tmp/qlab-build logger exchange.
+
+The release job inspects ZIPs before changing the draft, including reused packages. The manifest records bundle versions and declared macOS minimums when available, plus individual Mach-O deployment targets. Manager and Exchange launchers and native helpers must contain Intel and Apple Silicon slices. Remote targets Intel. ExchangeUI requires macOS 13 and is separate from the fallback launcher. Logger is checked as an installer. These static checks complement signing verification during packaging and cannot establish runtime compatibility on every macOS version.
 
 ## Download cache
 
@@ -40,6 +43,8 @@ Run from the repository root on macOS with command line developer tools, Python,
 ```sh
 python3 .tests/quality.py
 python3 -B .tests/test_release.py
+python3 -B .tests/test_maintenance.py
+python3 .tests/sensitive.py
 python3 .tests/docs.py
 python3 .tests/catalog.py /tmp/qlab-inventory.json
 bash .githooks/pre-commit

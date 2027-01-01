@@ -1,4 +1,5 @@
 import json
+import plistlib
 import os
 from pathlib import Path
 import tempfile
@@ -91,7 +92,7 @@ class ReleaseTests(unittest.TestCase):
                 z.writestr("test", "payload")
                 if name == r.FILES["manager"]:
                     z.writestr("QLab Advanced Scripts Manager.app/Contents/Info.plist",
-                               r.plistlib.dumps({"CFBundleShortVersionString": "0.1.28"}))
+                               plistlib.dumps({"CFBundleShortVersionString": "0.1.28"}))
         (r.ROOT / "inventory.json").write_text("{}")
         draft = {"draft": True, "assets": [], "id": 7, "html_url": "mock"}
         calls = []
@@ -115,7 +116,8 @@ class ReleaseTests(unittest.TestCase):
                 (r.ROOT / "QLab-Manager-0.1.28.zip").rename(r.ROOT / r.FILES["manager"])
             Path("plan.json").write_text(json.dumps(dict(sha="head", last=None, tag="v2.2.1",
                 body=r.MARK, draft=existing and 7, wanted=dict.fromkeys(r.FILES, "v1"))))
-            with patch.dict(os.environ, GITHUB_SHA="head"), patch.object(r, "api", api), \
+            with patch.object(r.compatibility, "inspect", return_value={"version": "0.1.28"}), \
+                    patch.dict(os.environ, GITHUB_SHA="head"), patch.object(r, "api", api), \
                     patch.object(r, "git", return_value=""), patch.object(r, "upload", upload), \
                     patch.object(r, "releases", return_value=((2, 2, 0), None, existing)):
                 r.sync()
