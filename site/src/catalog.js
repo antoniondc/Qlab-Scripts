@@ -2,6 +2,9 @@ import metadata from './scripts.json' with {type:'json'}
 import {readdirSync,readFileSync} from 'node:fs'
 export const repo='https://github.com/antoniondc/Qlab-Scripts'
 export const groups={'Control':'Controle','Cue':'Cues','Files':'Arquivos','SFX Variations':'Variações de efeitos','Tools':'Ferramentas','View':'Visualização'}
+import descriptions from './descriptions.json' with {type:'json'}
+const overrides=new Map(descriptions.map(({script,description})=>[script,description?.trim()]))
+if(overrides.size!==descriptions.length)throw Error('Duplicate script in descriptions.json')
 const items=new Map()
 for(const version of [5,4]){
   const dir='../Scripts/V'+version
@@ -13,7 +16,7 @@ for(const version of [5,4]){
     const info=metadata[title]
     const category=info?.group||path.split('/')[0]
     const item=items.get(path)||{title,category,guide:title==='Audio Convert'?'Media-Convert':info?.guide||'Scripts',pt:info?.pt,links:[]}
-    item.links.push({version,release:prop('VERSION'),dependencies:source.match(/property +DEPENDENCIES *: *"([^"]+)"/i)?.[1],permissions:source.match(/property +REQUIRES_PERMISSIONS *: *"([^"]+)"/i)?.[1],desc:prop('DESCRIPTION')||(title==='Cue Expiration Monitor'?'Monitor the current list position and target for cues with expiration enabled.':title),url:repo+'/blob/master/Scripts/V'+version+'/'+path.split('/').map(encodeURIComponent).join('/')})
+    item.links.push({version,release:prop('VERSION'),dependencies:source.match(/property +DEPENDENCIES *: *"([^"]+)"/i)?.[1],permissions:source.match(/property +REQUIRES_PERMISSIONS *: *"([^"]+)"/i)?.[1],desc:overrides.get(title)||prop('DESCRIPTION')||(title==='Cue Expiration Monitor'?'Monitor the current list position and target for cues with expiration enabled.':title),url:repo+'/blob/master/Scripts/V'+version+'/'+path.split('/').map(encodeURIComponent).join('/')})
     items.set(path,item)
   }
 }

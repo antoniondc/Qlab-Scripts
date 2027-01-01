@@ -1,0 +1,214 @@
+[
+  {
+    "script": "Marker Tools",
+    "description": ""
+  },
+  {
+    "script": "Show Selection",
+    "description": ""
+  },
+  {
+    "script": "Main Volume",
+    "description": ""
+  },
+  {
+    "script": "Add Cue",
+    "description": ""
+  },
+  {
+    "script": "Apply Cue Template",
+    "description": ""
+  },
+  {
+    "script": "Cue Expiration Control",
+    "description": ""
+  },
+  {
+    "script": "Add Section Heading",
+    "description": ""
+  },
+  {
+    "script": "Audio Convert",
+    "description": ""
+  },
+  {
+    "script": "AutoSave",
+    "description": ""
+  },
+  {
+    "script": "AutoSave_Close",
+    "description": ""
+  },
+  {
+    "script": "AutoSave_Open",
+    "description": ""
+  },
+  {
+    "script": "Bundle & organize",
+    "description": ""
+  },
+  {
+    "script": "Clean or Reset Cue Name",
+    "description": ""
+  },
+  {
+    "script": "Create Line Check Cues",
+    "description": ""
+  },
+  {
+    "script": "Cue Adjust Selection",
+    "description": ""
+  },
+  {
+    "script": "Cue Expiration Monitor",
+    "description": ""
+  },
+  {
+    "script": "Devamp Beat Grid",
+    "description": ""
+  },
+  {
+    "script": "Import and export csv",
+    "description": ""
+  },
+  {
+    "script": "Jump to End",
+    "description": ""
+  },
+  {
+    "script": "Label files in use",
+    "description": ""
+  },
+  {
+    "script": "Level Normalize",
+    "description": ""
+  },
+  {
+    "script": "Loop Cue",
+    "description": ""
+  },
+  {
+    "script": "Media Convert",
+    "description": ""
+  },
+  {
+    "script": "Media player control",
+    "description": ""
+  },
+  {
+    "script": "Move to Cut List",
+    "description": ""
+  },
+  {
+    "script": "Navigate Cues",
+    "description": ""
+  },
+  {
+    "script": "Next",
+    "description": ""
+  },
+  {
+    "script": "Previous",
+    "description": ""
+  },
+  {
+    "script": "QLab Multi Toggle",
+    "description": ""
+  },
+  {
+    "script": "QLab Time & Loops Multi Toggle",
+    "description": ""
+  },
+  {
+    "script": "Random Repeat Cue",
+    "description": ""
+  },
+  {
+    "script": "Re-Target Files",
+    "description": ""
+  },
+  {
+    "script": "Record_logic",
+    "description": ""
+  },
+  {
+    "script": "Renumber select cues",
+    "description": ""
+  },
+  {
+    "script": "Reveal target audio file in finder",
+    "description": ""
+  },
+  {
+    "script": "Sanitize Q Name",
+    "description": ""
+  },
+  {
+    "script": "Save New Version",
+    "description": ""
+  },
+  {
+    "script": "Selected Cue",
+    "description": ""
+  },
+  {
+    "script": "Set Color",
+    "description": ""
+  },
+  {
+    "script": "SET COLOR BY TYPE",
+    "description": ""
+  },
+  {
+    "script": "Set Level",
+    "description": ""
+  },
+  {
+    "script": "Show Logger",
+    "description": ""
+  },
+  {
+    "script": "Show Mode",
+    "description": ""
+  },
+  {
+    "script": "Shuffles child cues inside a Group",
+    "description": ""
+  },
+  {
+    "script": "Skip Disarmed Cues",
+    "description": ""
+  },
+  {
+    "script": "Speaker Polarity Check",
+    "description": ""
+  },
+  {
+    "script": "SPLIT selected Audio Cue at waveform cursor",
+    "description": ""
+  },
+  {
+    "script": "Startup Scripts",
+    "description": ""
+  },
+  {
+    "script": "Switch List Cue",
+    "description": ""
+  },
+  {
+    "script": "Trim Audio Silence",
+    "description": ""
+  },
+  {
+    "script": "U- load nest of cues to waveform CURSOR",
+    "description": ""
+  },
+  {
+    "script": "Undo Go",
+    "description": ""
+  },
+  {
+    "script": "Update Cue Expiration",
+    "description": ""
+  }
+]

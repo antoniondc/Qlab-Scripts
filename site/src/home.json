@@ -1,0 +1,8 @@
+{
+  "title": "QLab Advanced Scripts",
+  "lead": "Build cues, adjust levels and prepare shows in QLab 4 and 5 with AppleScript tools you can reuse across projects.",
+  "lesson": "Your first Fade",
+  "intro": "A script performs an action. A Recall is a Script Cue that calls the script with preset options. In this exercise, you’ll create a Fade Out without starting audio playback.",
+  "goals": "What would you like to do?",
+  "warning": "Use a saved rehearsal copy with isolated outputs. Some scripts send GO, stop running cues or change media paths."
+}

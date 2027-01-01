@@ -10,8 +10,10 @@ import '../style.css'
 
 import {groups,repo,scripts} from '../catalog'
 import {ArrowUpRight,Search,ChevronDown,Monitor,Radio,ClipboardList,RefreshCw} from 'lucide-astro'
-const docs=import.meta.env.BASE_URL+'docs/'
-const appText=['Install and update scripts and shared libraries.','Control your workspace in a browser and share individual tabs.','Record shows and export the playback history.','Convert files between supported formats.']
+import appsCopy from '../apps.json'
+import home from '../home.json'
+import settings from '../settings.json'
+const docs=import.meta.env.BASE_URL+"docs/"
 const apps=[
  [Monitor,'Scripts Manager','Manager'],
  [Radio,'QLab Remote','Remote'],
@@ -19,7 +21,7 @@ const apps=[
  [RefreshCw,'QLab Exchange','Exchange']]
 ---
 <!doctype html>
-<html lang="en"><head><Appearance/><meta charset="utf-8"/><meta name="viewport" content="width=device-width"/><title>QLab Advanced Scripts</title></head>
+<html lang="en"><head><Appearance/><meta charset="utf-8"/><meta name="viewport" content="width=device-width"/><title>{home.title}</title></head>
 <body id="inicio">
 <Contents/>
 <header><div class="wrap bar">
@@ -45,13 +47,13 @@ const apps=[
 <p id="empty" hidden>No scripts found. Try a different search or filter.</p>
 <button id="more">Show more scripts <ChevronDown size={17}/></button>
 </section>
-<section class="wrap section" id="apps"><h2>Apps</h2><div class="grid">{apps.map(([Icon,title,path],i)=><a href={docs+path+'/'}><Icon/><h3>{title} →</h3><p>{appText[i]}</p></a>)}</div></section>
+<section class="wrap section" id="apps"><h2>Apps</h2><div class="grid">{apps.map(([Icon,title,path])=><a href={docs+path+'/'}><Icon/><h3>{title} →</h3><p>{appsCopy[path==='Show-Logger'?'Logger':path]}</p></a>)}</div></section>
 <section class="wrap section" id="guia"><h2>How to install</h2><ol>
 <li><a href={repo+'/archive/refs/heads/master.zip'}>Download the full repository (.zip)</a> and unzip it on your Mac. Keep Scripts and Tools together.</li>
 <li>Open QLab Advanced Scripts Manager in Tools and select the root of the extracted repository.</li>
 <li>Choose QLab 4 or 5, select <strong>Install / Update</strong> and review the plan before applying it. Repeat for the other version if needed.</li>
 </ol><a href={docs+'Installation/'}>Check requirements and dependencies ↗</a></section>
-</main><footer class="wrap">QLab Advanced Scripts · Independent project <a href={repo+'/blob/master/CHANGELOG.md'}>Changelog</a><a href="#inicio">Back to top ↑</a></footer>
+</main><footer class="wrap">{settings.footer} <a href={repo+'/blob/master/CHANGELOG.md'}>Changelog</a><a href="#inicio">Back to top ↑</a></footer>
 <script>
 const cards=Array.from(document.querySelectorAll('article'))
 const tabs=document.querySelectorAll<HTMLButtonElement>('.tabs button')

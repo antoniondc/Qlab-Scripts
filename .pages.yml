@@ -1,0 +1,58 @@
+media:
+  input: site/public/wiki/Imagens
+  output: /Qlab-Scripts/wiki/Imagens
+content:
+  - name: home
+    label: Página inicial
+    type: file
+    path: site/src/home.json
+    fields:
+      - {name: title, label: Título, type: string, required: true}
+      - {name: lead, label: Introdução, type: text, required: true}
+      - {name: lesson, label: Primeira aula, type: string, required: true}
+      - {name: intro, label: Exercício, type: text, required: true}
+      - {name: goals, label: Título dos objetivos, type: string, required: true}
+      - {name: warning, label: Aviso de ensaio, type: text, required: true}
+  - name: guides
+    label: Documentação
+    type: collection
+    path: site/src/wiki
+    format: yaml-frontmatter
+    filename: "{primary}.md"
+    operations: false
+    fields:
+      - {name: title, type: string, required: true}
+      - {name: type, type: string}
+      - {name: category, type: string}
+      - {name: status, type: string}
+      - {name: tags, type: string, list: true}
+      - {name: body, label: Conteúdo Markdown, type: text}
+  - name: catalog
+    label: Catálogo de scripts
+    type: file
+    path: site/src/descriptions.json
+    list: true
+    fields:
+      - {name: script, label: Nome exato do script, type: string, required: true}
+      - {name: description, label: Descrição personalizada, type: text}
+  - name: apps
+    label: Aplicativos
+    type: file
+    path: site/src/apps.json
+    fields:
+      - {name: Manager, label: Scripts Manager, type: text, required: true}
+      - {name: Remote, label: QLab Remote, type: text, required: true}
+      - {name: Logger, label: Show Logger, type: text, required: true}
+      - {name: Exchange, label: QLab Exchange, type: text, required: true}
+  - name: settings
+    label: Configurações gerais
+    type: file
+    path: site/src/settings.json
+    fields:
+      - {name: brand, label: Nome no cabeçalho, type: string, required: true}
+      - {name: footer, label: Rodapé, type: string, required: true}
+  - name: changelog
+    label: Histórico
+    type: file
+    path: CHANGELOG.md
+    format: raw

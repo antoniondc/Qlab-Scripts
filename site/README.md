@@ -9,11 +9,15 @@ pnpm dev --host 127.0.0.1
 
 Open [the local site](http://127.0.0.1:4321/Qlab-Scripts/). Run `pnpm build` to generate static HTML and check internal links, fragments and assets. Run `pnpm preview --host 127.0.0.1` to serve the build.
 
-## Refresh the English documentation
+## Editing with Pages CMS
 
-Run `pnpm sync:wiki` with the wiki checked out next to the repository as `Qlab-Scripts.wiki`. For another location use `node tools/sync-wiki.mjs /path/to/wiki`. This reads local edits, including uncommitted files. Review the resulting changes before publishing.
+Open [Pages CMS](https://app.pagescms.org/github/antoniondc/Qlab-Scripts/master) with GitHub access to this repository. The Free plan is sufficient. The root .pages.yml maps the editable files. Saving to master under site/ triggers deployment. The changelog link opens CHANGELOG.md on GitHub directly. Keep CHANGELOG.txt as the historical record.
 
-The importer rebuilds `src/wiki` and `public/wiki`. Edit the original Markdown in the wiki. The importer resolves internal links, copies referenced media and converts simple Mermaid diagrams to text relationships. The old translations in `src/docs` are retained outside the build. Commit the generated snapshot with the site to allow builds without a second checkout.
+Edit existing guides in src/wiki using Markdown. Preserve links, anchors and code fences. Add images under public/wiki/Imagens and use /Qlab-Scripts/wiki/Imagens/ in links. Use simple filenames. Keep script names exact in descriptions.json. Empty descriptions use the AppleScript metadata. The page layout and scripts remain in source control.
+
+## Comparing upstream wiki edits
+
+Run pnpm sync:wiki with Qlab-Scripts.wiki beside the repository or node tools/sync-wiki.mjs /path/to/wiki. Each run writes a new ignored .wiki-import/review-* folder. Compare its src/wiki and public/wiki with the corresponding site folders. Merge individual changes and run pnpm build. Never replace the edited folders wholesale.
 
 ## Script library
 
@@ -21,4 +25,4 @@ The catalog reads the V4 and V5 AppleScript files at build time. Matching paths 
 
 ## Publish
 
-Select GitHub Actions as the Pages source in the repository settings. After pushing the reviewed site and workflow to the default branch, run **Publish QLab Scripts** manually from Actions. It uploads only `site/dist`. The project URL is configured for the `/Qlab-Scripts/` base path. Wiki changes require a new snapshot and deployment.
+Select GitHub Actions as the Pages source. Changes to site/ or .github/workflows/pages.yml on master publish site/dist automatically. Publish QLab Scripts also supports manual runs.

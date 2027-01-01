@@ -1,5 +1,11 @@
 # Histórico de alterações
 
+## 01/01/2027 — Pages CMS e GitHub Actions
+
+- O Pages CMS permite editar textos da página inicial, descrições de scripts e aplicativos, guias em Markdown, imagens, marca, rodapé e CHANGELOG.md.
+- A documentação publicada passa a ser editada em site/src/wiki. A importação da wiki gera uma prévia em site/.wiki-import para comparação, preservando as edições do CMS.
+- O fluxo de publicação usa checkout e setup-node v6, upload-pages-artifact e deploy-pages v5 para substituir as Actions baseadas em Node.js 20.
+
 ## Não publicado
 
 ### Novidades
