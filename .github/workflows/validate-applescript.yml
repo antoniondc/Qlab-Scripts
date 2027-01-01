@@ -1,12 +1,24 @@
 name: Validate AppleScript
 on:
   workflow_dispatch:
+    inputs:
+      runner:
+        description: macOS runner
+        type: choice
+        default: macos-15-intel
+        options: [macos-15-intel, macos-26-intel, macos-15, macos-26, macos-latest]
+      qlab_version:
+        description: QLab version
+        type: choice
+        default: all
+        options: [all, '3', '4', '5']
   push:
     branches: [ci/validate-qlab-versions]
   pull_request:
     paths:
       - 'Scripts/V[345]/**/*.applescript'
       - '.tests/validate_applescript.py'
+      - '.tests/run_qlab_ci.py'
       - '.github/workflows/validate-applescript.yml'
 
 permissions:
@@ -14,34 +26,14 @@ permissions:
 
 jobs:
   compile:
-    name: QLab ${{ matrix.major }}
-    runs-on: macos-latest
-    timeout-minutes: 15
-    strategy:
-      fail-fast: false
-      matrix:
-        include:
-          - major: 3
-            release: '3.2.15'
-            sha: c0354ebd4fc1cb4c6ec3690bd4a6ed712ca5752c21b03d924418793952490af2
-          - major: 4
-            release: '4.7'
-            sha: c6b614236c3488829450de10970782536e1885c852f5fc0898393ce3ef4bbfe3
-          - major: 5
+    name: QLab ${{ inputs.qlab_version || 'all' }}
+    runs-on: ${{ inputs.runner || 'macos-15-intel' }}
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v6
         with:
           persist-credentials: false
-      - name: Extract verified legacy dictionary bundle
-        if: matrix.major != 5
-        working-directory: ${{ runner.temp }}
-        run: |
-          curl -fsSL --retry 3 "https://downloads.qlab.app/downloads/archive/QLab-${{ matrix.release }}.zip" -o qlab.zip
-          echo "${{ matrix.sha }}  qlab.zip" | shasum -a 256 -c -
-          ditto -xk qlab.zip legacy
-          echo "QLAB_APP=$RUNNER_TEMP/legacy/QLab.app" >> "$GITHUB_ENV"
-      - name: Install QLab 5
-        if: matrix.major == 5
-        run: brew install --cask qlab
-      - name: Check dictionary and compile scripts
-        run: python3 .tests/validate_applescript.py --version ${{ matrix.major }} --app "${QLAB_APP:-/Applications/QLab.app}"
+      - name: Prepare dictionaries and compile AppleScripts
+        env:
+          QLAB_VERSION: ${{ inputs.qlab_version || 'all' }}
+        run: python3 -B .tests/run_qlab_ci.py "$QLAB_VERSION"

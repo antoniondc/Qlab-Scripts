@@ -14,13 +14,13 @@ EXTERNAL = re.compile(r'\bapplication\s+"(Logic Pro X|VLC)"', re.I)
 def readonly_pattern(contents, version):
     info = plistlib.loads((contents / "Info.plist").read_bytes())
     if info["CFBundleIdentifier"].lower() != f"com.figure53.qlab.{version}":
-        raise SystemExit(f"Expected QLab {version} at {contents.parent}")
+        raise ValueError(f"Expected QLab {version} at {contents.parent}")
     print("QLab", info["CFBundleShortVersionString"], flush=True)
     dictionary = ET.parse(contents / "Resources/QLab.sdef")
     names = [p.attrib["name"] for p in dictionary.iter("property")
              if p.get("access") == "r" and p.get("name", "").startswith("q ")]
     if not names:
-        raise SystemExit("No read-only q properties found in QLab.sdef")
+        raise ValueError("No read-only q properties found in QLab.sdef")
     terms = "|".join(map(re.escape, names))
     return re.compile(rf"^\s*set\s+({terms})\s+of\s+.+?\s+to\s+", re.I)
 
@@ -30,15 +30,19 @@ def main():
     parser.add_argument("--version", choices="345", default="5")
     parser.add_argument("--app", type=Path, default=Path("/Applications/QLab.app"))
     args = parser.parse_args()
-    version = args.version
-    app = args.app.resolve(strict=True)
+    passed, failed, skipped, _ = validate(args.version, args.app)
+    return int(bool(failed) or (not passed and bool(skipped)))
+
+
+def validate(version, app):
+    app = app.resolve(strict=True)
     readonly = readonly_pattern(app / "Contents", version)
     # Bind legacy references in temporary copies to avoid picking another installed QLab.
     target = re.compile(rf'\bapplication\s+(?:id\s+"com\.figure53\.qlab\.{version}"|"QLab")', re.I)
     probe = f'using terms from application "{app}"\nget q name of first cue of front workspace\nend using terms from'
     files = sorted(Path(f"Scripts/V{version}").rglob("*.applescript"))
     if not files and version != "3":
-        raise SystemExit(f"No V{version} scripts found")
+        raise ValueError(f"No V{version} scripts found")
     failed = skipped = warnings = 0
     with tempfile.TemporaryDirectory() as folder:
         subprocess.run(["osacompile", "-o", f"{folder}/probe.scpt", "-e", probe],
@@ -46,7 +50,7 @@ def main():
         print(f"QLab {version} dictionary probe passed")
         if not files:
             print("::notice::No V3 scripts found. Only the dictionary probe ran.")
-            return 0
+            return 0, 0, 0, 0
         for index, path in enumerate(files):
             source = path.read_text(encoding="utf-8-sig")
             dependency = EXTERNAL.search(source)
@@ -75,7 +79,7 @@ def main():
                 failed += 1
     passed = len(files) - failed - skipped
     print(f"{passed} compiled, {failed} failed, {skipped} skipped, {warnings} warnings")
-    return int(bool(failed) or not passed)
+    return passed, failed, skipped, warnings
 
 
 if __name__ == "__main__":
