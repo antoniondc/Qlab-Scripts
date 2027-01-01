@@ -2,7 +2,11 @@ name: Publish QLab Scripts
 on:
   push:
     branches: [master]
-    paths: ["site/**", ".github/workflows/pages.yml"]
+    paths:
+      - 'site/**'
+      - 'Scripts/V4/**'
+      - 'Scripts/V5/**'
+      - '.github/workflows/pages.yml'
   workflow_dispatch:
 permissions:
   contents: read
