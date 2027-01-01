@@ -7,6 +7,7 @@ import time
 import traceback
 from pathlib import Path
 
+from dependencies import download
 from validate_applescript import validate
 
 ARCHIVES = {
@@ -18,11 +19,7 @@ ARCHIVES = {
 
 def prepare(folder, archive, sha):
     url = f"https://downloads.qlab.app/downloads/archive/QLab-{archive}"
-    package = folder / archive
-    subprocess.run(["curl", "-fsSL", "--retry", "2", "--max-time", "120",
-                    url, "-o", package], check=True)
-    subprocess.run(["shasum", "-a", "256", "-c", "-"], cwd=folder,
-                   input=f"{sha}  {archive}\n", text=True, check=True)
+    package = download(url, sha, "qlab" + archive.split(".")[0], folder)
     app = folder / "QLab.app"
     if package.suffix == ".zip":
         subprocess.run(["ditto", "-xk", package, folder], check=True)

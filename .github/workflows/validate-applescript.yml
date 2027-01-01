@@ -20,6 +20,7 @@ on:
       - 'Scripts/V[345]/**/*.applescript'
       - '.tests/validate_applescript.py'
       - '.tests/run_qlab_ci.py'
+      - '.tests/dependencies.py'
       - '.github/workflows/validate-applescript.yml'
 
 permissions:
@@ -34,6 +35,24 @@ jobs:
       - uses: actions/checkout@v6
         with:
           persist-credentials: false
+      - name: Cache qlab3 archives
+        if: inputs.qlab_version == '' || inputs.qlab_version == 'all' || inputs.qlab_version == '3'
+        uses: actions/cache@v5
+        with:
+          path: ${{ runner.temp }}/archives/qlab3
+          key: qlab3-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('.tests/run_qlab_ci.py') }}
+      - name: Cache qlab4 archives
+        if: inputs.qlab_version == '' || inputs.qlab_version == 'all' || inputs.qlab_version == '4'
+        uses: actions/cache@v5
+        with:
+          path: ${{ runner.temp }}/archives/qlab4
+          key: qlab4-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('.tests/run_qlab_ci.py') }}
+      - name: Cache qlab5 archives
+        if: inputs.qlab_version == '' || inputs.qlab_version == 'all' || inputs.qlab_version == '5'
+        uses: actions/cache@v5
+        with:
+          path: ${{ runner.temp }}/archives/qlab5
+          key: qlab5-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('.tests/run_qlab_ci.py') }}
       - name: Prepare dictionaries and compile AppleScripts
         env:
           QLAB_VERSION: ${{ inputs.qlab_version || 'all' }}

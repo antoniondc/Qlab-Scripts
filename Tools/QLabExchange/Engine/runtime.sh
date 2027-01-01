@@ -5,12 +5,17 @@ out="$1/runtime"
 temp=$(mktemp -d)
 package() {
     local version=$1 url=$2 hash=$3 pkg="$temp/$1.pkg"
-    if [[ -f "${PYTHON_PKG_DIR:-$temp}/${url##*/}" ]]; then
-        pkg="${PYTHON_PKG_DIR:-$temp}/${url##*/}"
+    local source_dir="${PYTHON_PKG_DIR:-${QLAB_PYTHON_CACHE:-$temp}}"
+    if [[ -f "$source_dir/${url##*/}" ]]; then
+        pkg="$source_dir/${url##*/}"
     else
-        curl -fsSL "$url" -o "$pkg"
+        curl -fsSL --retry 2 --max-time 180 "$url" -o "$pkg"
     fi
     echo "$hash  $pkg" | shasum -a 256 -c -
+    if [[ -n "${QLAB_PYTHON_CACHE:-}" && "$pkg" == "$temp/$version.pkg" ]]; then
+        mkdir -p "$QLAB_PYTHON_CACHE"
+        cp "$pkg" "$QLAB_PYTHON_CACHE/${url##*/}"
+    fi
     pkgutil --expand-full "$pkg" "$temp/$version"
     local src="$temp/$version/Python_Framework.pkg/Payload/Versions/$version"
     local dest="$out/$version" lib="lib/python$version"
