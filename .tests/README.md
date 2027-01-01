@@ -1,6 +1,6 @@
 # QLab CI
 
-**Build and distribution** runs for pushes to master and ci/validate-qlab-versions, relevant pull requests, version tags matching `v[0-9]*` and manual runs. The two reusable checks can also be run independently from Actions once on the default branch.
+**Build and distribution** runs for pushes to master, relevant pull requests, version tags matching `v[0-9]*` and manual runs. The two reusable checks can also be run independently from Actions once on the default branch.
 
 - **QLab project integrity** inspects the committed templates, checks Recall targets for each declared major version, checks script identifiers within each source collection and compares minimum Utilities requirements. Download the JSON catalog from the script-inventory artifact.
 - **Code quality and tests** runs two independent jobs with a 20-minute limit each. Ubuntu checks Python, Bash, ShellCheck errors and JSON. macOS checks Zsh, property lists and localization keys and runs the Python and JavaScript suites. The Waveform helper is rebuilt for Intel in the disposable checkout.
