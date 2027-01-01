@@ -3,6 +3,13 @@
 set -eu
 out="$1/runtime"
 temp=$(mktemp -d)
+trap 'rm -rf "$temp"' EXIT
+download_only=false
+if [[ "$1" == --download-only ]]; then
+    : "${QLAB_PYTHON_CACHE:?Provide the CI archive directory}"
+    unset PYTHON_PKG_DIR
+    download_only=true
+fi
 package() {
     local version=$1 url=$2 hash=$3 pkg="$temp/$1.pkg"
     local source_dir="${PYTHON_PKG_DIR:-${QLAB_PYTHON_CACHE:-$temp}}"
@@ -16,6 +23,7 @@ package() {
         mkdir -p "$QLAB_PYTHON_CACHE"
         cp "$pkg" "$QLAB_PYTHON_CACHE/${url##*/}"
     fi
+    if [[ "$download_only" == true ]]; then return 0; fi
     pkgutil --expand-full "$pkg" "$temp/$version"
     local src="$temp/$version/Python_Framework.pkg/Payload/Versions/$version"
     local dest="$out/$version" lib="lib/python$version"
@@ -58,5 +66,6 @@ PY
 }
 package 3.11 https://www.python.org/ftp/python/3.11.9/python-3.11.9-macos11.pkg b6cfdee2571ca56ee895043ca1e7110fb78a878cee3eb0c21accb2de34d24b55
 package 3.7 https://www.python.org/ftp/python/3.7.3/python-3.7.3-macosx10.6.pkg a2e4383ff879011fdad68491d9cce8fd22b1f4e813872b5a7368c576e6d019dd
+if [[ "$download_only" == true ]]; then exit 0; fi
 # plistlib.UID is required by NSKeyedArchiver, including on Mountain Lion.
 cp "$out/3.11/lib/python3.11/plistlib.py" "$out/3.7/lib/python3.7/"

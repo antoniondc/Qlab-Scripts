@@ -21,6 +21,8 @@ on:
       - '.tests/validate_applescript.py'
       - '.tests/run_qlab_ci.py'
       - '.tests/dependencies.py'
+      - '.tests/prefetch.py'
+      - '.github/actions/verified-cache/**'
       - '.github/workflows/validate-applescript.yml'
 
 permissions:
@@ -35,23 +37,27 @@ jobs:
       - uses: actions/checkout@v6
         with:
           persist-credentials: false
-      - name: Cache qlab3 archives
+      # The validator retries downloads and reports errors per version.
+      - name: Cache QLab 3 archives
         if: inputs.qlab_version == '' || inputs.qlab_version == 'all' || inputs.qlab_version == '3'
-        uses: actions/cache@v5
+        continue-on-error: true
+        uses: ./.github/actions/verified-cache
         with:
-          path: ${{ runner.temp }}/archives/qlab3
+          group: qlab3
           key: qlab3-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('.tests/run_qlab_ci.py') }}
-      - name: Cache qlab4 archives
+      - name: Cache QLab 4 archives
         if: inputs.qlab_version == '' || inputs.qlab_version == 'all' || inputs.qlab_version == '4'
-        uses: actions/cache@v5
+        continue-on-error: true
+        uses: ./.github/actions/verified-cache
         with:
-          path: ${{ runner.temp }}/archives/qlab4
+          group: qlab4
           key: qlab4-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('.tests/run_qlab_ci.py') }}
-      - name: Cache qlab5 archives
+      - name: Cache QLab 5 archives
         if: inputs.qlab_version == '' || inputs.qlab_version == 'all' || inputs.qlab_version == '5'
-        uses: actions/cache@v5
+        continue-on-error: true
+        uses: ./.github/actions/verified-cache
         with:
-          path: ${{ runner.temp }}/archives/qlab5
+          group: qlab5
           key: qlab5-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('.tests/run_qlab_ci.py') }}
       - name: Prepare dictionaries and compile AppleScripts
         env:

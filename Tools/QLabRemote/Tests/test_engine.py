@@ -23,6 +23,14 @@ class Lifecycle(unittest.TestCase):
             shutil.copy(Path(__file__).resolve().parents[1]/name,p)
             p.write_text(p.read_text().replace('8795','58795'))
         (folder/'Engine/consulta.py').write_text("def ask(path):return dict(status='ok',data=[dict(uniqueID='test',displayName='Test'),dict(uniqueID='second',displayName='Other')] if path=='/workspaces' else [dict(type='Cue List')])")
+        # A numeric loopback listener must start even if reverse DNS is unavailable.
+        with (folder/'Engine/consulta.py').open('a') as fake:
+            fake.write("""
+import socket
+def unavailable(*args):
+    raise AssertionError('Unexpected reverse DNS lookup during Remote startup')
+socket.getfqdn = unavailable
+""")
         def cmd(action):
             return subprocess.check_output([str(folder/'remote'),action,'--no-open'],env=dict(os.environ,HOME=tmp),text=True).strip()
         try:

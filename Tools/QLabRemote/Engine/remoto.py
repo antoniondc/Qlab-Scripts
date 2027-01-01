@@ -14,10 +14,12 @@ sys.path.insert(0,str(Path(__file__).resolve().parents[2]/'Shared'))
 import ShowControl as sc
 if __name__=='__main__':
     import engine
+    print('Startup: acquiring engine lock')
     if os.getenv('QLAB_MANAGED')!='1':
         os.execv(str(engine.base.parent/'remote'),['remote','start'])
     guard=engine.lock('engine.lock')
     if not guard:sys.exit('Engine running.')
+    print('Startup: querying workspaces')
 projects=ask('/workspaces')['data']
 if not projects:sys.exit('Open the workspace in QLab.')
 ws=projects[0]
@@ -557,7 +559,16 @@ if __name__=='__main__':
             except Exception as exc:
                 result=dict(error=str(exc))
             self.wfile.write(json.dumps(result).encode())
-    server=HTTPServer((host,port),Handler)
+    class RemoteHTTPServer(HTTPServer):
+        def server_bind(self):
+            # Engine settings already require a numeric IPv4 address. Avoid
+            # HTTPServer's blocking reverse DNS lookup before session.json.
+            socketserver.TCPServer.server_bind(self)
+            self.server_name, self.server_port = self.server_address[:2]
+
+    print('Startup: binding HTTP listener')
+    server=RemoteHTTPServer((host,port),Handler)
+    print('Startup: opening local sockets')
     endpoint=engine.root/'rede.sock'
     endpoint.unlink(missing_ok=True)
     local_server=socketserver.UnixStreamServer(str(endpoint),LocalPermissions)
@@ -571,10 +582,12 @@ if __name__=='__main__':
         beacon=subprocess.Popen(['/usr/bin/dns-sd','-R',identity.read_text(),'_qlabremote._tcp','local',str(port)],stdout=subprocess.DEVNULL)
     access=engine.root/'active-access.json'
     access.unlink(missing_ok=True)
+    print('Startup: restoring permissions')
     policy=engine.root/'access.json'
     auth=Access(json.loads(policy.read_text()) if policy.exists() else {})
     restore_permissions()
     try:
+        print('Startup: publishing session')
         engine.save(access,auth.codes)
         engine.save(engine.state,dict(url=f'http://{host}:{port}/',pid=os.getpid(),started=time.time(),workspace=ws["uniqueID"]))
         server.timeout=.3

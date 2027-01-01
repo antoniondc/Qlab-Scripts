@@ -1,0 +1,33 @@
+name: Verified download cache
+description: Store verified archives before running tests or building apps
+inputs:
+  group:
+    description: Archive group under the runner temporary directory
+    required: true
+  key:
+    description: Cache key for this OS, architecture and dependency manifest
+    required: true
+runs:
+  using: composite
+  steps:
+    - uses: actions/cache/restore@v5
+      id: restore
+      with:
+        path: ${{ runner.temp }}/archives/${{ inputs.group }}
+        key: ${{ inputs.key }}
+    - name: Download and verify missing archives
+      if: steps.restore.outputs.cache-hit != 'true'
+      shell: bash
+      env:
+        GROUP: ${{ inputs.group }}
+      run: |
+        if [[ "$GROUP" == python ]]; then
+          QLAB_PYTHON_CACHE="$RUNNER_TEMP/archives/python" bash Tools/QLabExchange/Engine/runtime.sh --download-only
+        else
+          python3 -B .tests/prefetch.py "$GROUP"
+        fi
+    - uses: actions/cache/save@v5
+      if: steps.restore.outputs.cache-hit != 'true'
+      with:
+        path: ${{ runner.temp }}/archives/${{ inputs.group }}
+        key: ${{ inputs.key }}

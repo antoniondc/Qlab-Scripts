@@ -82,7 +82,39 @@ def stop():
         time.sleep(.1)
     sys.exit('Shutdown pending. Wait for the current query.')
 
+def startup_timeout():
+    seconds=int(os.environ.get('QLAB_REMOTE_START_TIMEOUT','15'))
+    if not 1 <= seconds <= 120:
+        raise ValueError('QLAB_REMOTE_START_TIMEOUT must be 1 to 120 seconds')
+    return seconds
+
+def wait_for_session(proc, seconds):
+    deadline=time.monotonic()+seconds
+    while True:
+        status=proc.poll()
+        if status is not None:
+            reason=f'Failed to start (exit {status})'
+            break
+        if state.exists():
+            return
+        remaining=deadline-time.monotonic()
+        if remaining<=0:
+            reason=f'Still starting after {seconds}s. Check ./remote status.'
+            break
+        time.sleep(min(.1,remaining))
+    lines=log.read_text(errors='replace').splitlines() if log.exists() else []
+    # Only include startup milestones, never workspace IDs or access data.
+    stages=[line for line in lines if line.startswith('Startup: ')]
+    if stages:
+        print('\n'.join(stages[-6:]),file=sys.stderr)
+    # Traceback frames identify the failing code without copying exception data.
+    if status is not None:
+        for line in [s for s in lines if s.startswith('  File "')][-4:]:
+            print(line,file=sys.stderr)
+    sys.exit(f'{reason} See {log}')
+
 def launch(args):
+    seconds=startup_timeout()
     if args.action=='restart':stop()
     if not active():
         if legacy():sys.exit('Previous instance running. Choose Quit previous instance or ./remote stop-legacy.')
@@ -121,11 +153,7 @@ def launch(args):
             proc=subprocess.Popen([sys.executable,'-u','-B','remoto.py',c['host']],cwd=base,start_new_session=True,
                 stdin=subprocess.DEVNULL,stdout=output,stderr=output,
                 env=dict(os.environ,QLAB_WORKSPACE=c['workspace'],QLAB_BACKUP=c['backup'],QLAB_HTTP_PORT=str(c['port']),QLAB_MANAGED='1'))
-        for _ in range(150):
-            if proc.poll()!=None:sys.exit('Failed to start • '+log.read_text().strip().split('\n')[-1])
-            if state.exists():break
-            time.sleep(.1)
-        else:sys.exit('Still starting. Check ./remote status.')
+        wait_for_session(proc,seconds)
     if not state.exists():sys.exit('Engine changing state.')
     url=json.loads(state.read_text())['url']
     if '#' in url:sys.exit('Restart the engine to remove the admin key.')

@@ -1,3 +1,4 @@
+import io
 import json
 import tempfile
 import unittest
@@ -8,6 +9,34 @@ import engine
 from access import Access
 
 class Network(unittest.TestCase):
+    def test_startup_timeout(self):
+        with patch.dict(engine.os.environ, clear=True):
+            self.assertEqual(engine.startup_timeout(), 15)
+            engine.os.environ['QLAB_REMOTE_START_TIMEOUT'] = '45'
+            self.assertEqual(engine.startup_timeout(), 45)
+            for invalid in ('0', '-1', '121', 'not-a-number'):
+                engine.os.environ['QLAB_REMOTE_START_TIMEOUT'] = invalid
+                with self.assertRaises(ValueError):
+                    engine.startup_timeout()
+
+    def test_slow_start_and_timeout_diagnostics(self):
+        with tempfile.TemporaryDirectory() as tmp, patch.object(engine, 'log', Path(tmp)/'engine.log'), \
+                patch.object(engine, 'state') as state, patch.object(engine.time, 'sleep'), \
+                patch.object(engine.time, 'monotonic', side_effect=[0, 16, 0, 15]), \
+                patch('sys.stderr', new_callable=io.StringIO) as errors:
+            engine.log.write_text('Workspace ID private-id\nStartup: binding HTTP listener\nsecret\n')
+            state.exists.side_effect = [False, True, False]
+            running = SimpleNamespace(poll=lambda: None)
+            engine.wait_for_session(running, 45)
+            with self.assertRaisesRegex(SystemExit, 'Still starting after 15s'):
+                engine.wait_for_session(running, 15)
+            self.assertIn('Startup: binding HTTP listener', errors.getvalue())
+            with self.assertRaisesRegex(SystemExit, 'exit 1') as failed:
+                with patch.object(engine.time, 'monotonic', return_value=0):
+                    engine.wait_for_session(SimpleNamespace(poll=lambda: 1), 45)
+            for private in ('private-id', 'secret'):
+                self.assertNotIn(private, errors.getvalue()+str(failed.exception))
+
     def test_private_interface(self):
         values=['interface: en1','lo0 en0 en1','192.168.0.69']
         with patch.object(engine.subprocess,'run',side_effect=lambda *a,**k:SimpleNamespace(stdout=values.pop(0))):
