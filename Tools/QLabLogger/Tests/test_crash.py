@@ -76,6 +76,8 @@ class CrashTests(unittest.TestCase):
                         break
                     except BlockingIOError:
                         time.sleep(.02)
+                else:
+                    self.fail(f'Writer did not release {lock}')
 
     def wait_for(self,path):
         for _ in range(150):
@@ -86,8 +88,16 @@ class CrashTests(unittest.TestCase):
 
     def verify(self,path,count):
         html=self.folder/(path.stem+'.recuperado.html')
-        self.wait_for(html)
-        self.wait_for(html.with_suffix('.csv'))
+        # HTML and CSV appear before the history catalog is committed.
+        # recovery.finish removes this session's marker only after export returns.
+        pending = path.with_suffix('.pending')
+        deadline = time.monotonic() + 15
+        while pending.exists():
+            if time.monotonic() >= deadline:
+                self.fail(f'Recovery did not finish for {pending.name}')
+            time.sleep(.02)
+        catalog = self.root / 'Documents' / 'QLab Logs' / 'historico-geral.html'
+        self.assertIn(html.name, catalog.read_text())
         self.assertIn('Session interrupted',html.read_text())
         with html.with_suffix('.csv').open(encoding='utf-8-sig') as f:
             rows=list(csv.DictReader(f))

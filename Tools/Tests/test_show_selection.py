@@ -1,6 +1,7 @@
 """Isolated handlers and a synthetic AppKit table. No QLab workspace commands."""
 import subprocess
 import tempfile
+import time
 import unittest
 from pathlib import Path
 
@@ -143,4 +144,15 @@ assert(!picker.accept.isEnabled)
         with tempfile.TemporaryDirectory() as d:
             script=Path(d)/'main.swift'
             script.write_text(src)
-            subprocess.run(['swift',str(script)],check=True,timeout=25)
+            # A cold AppKit module cache can take longer than the UI test.
+            # Keep Swift assertions enabled and time the two phases separately.
+            binary = Path(d) / 'test-picker'
+            for phase, command, limit in (
+                ('compile', ['swiftc', '-Onone', script, '-o', binary], 180),
+                ('run', [binary], 25),
+            ):
+                start = time.monotonic()
+                try:
+                    subprocess.run(command, check=True, timeout=limit)
+                finally:
+                    print(f'Swift Picker {phase}: {time.monotonic() - start:.2f}s', flush=True)
