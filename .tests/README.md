@@ -1,14 +1,23 @@
 # QLab CI
 
-**Build and distribution** runs for pushes to master, relevant pull requests, version tags matching `v[0-9]*` and manual runs. The two reusable checks can also be run independently from Actions once on the default branch.
+**Build & Release** runs on relevant master pushes, matching pull requests and manual previews. Manual previews build all four components. Pull requests select components using the merge diff. Only pushes to master can modify the managed draft. No workflow sets a custom job timeout.
 
-- **QLab project integrity** inspects the committed templates, checks Recall targets for each declared major version, checks script identifiers within each source collection and compares minimum Utilities requirements. Download the JSON catalog from the script-inventory artifact.
-- **Code quality and tests** runs two independent jobs with a 20-minute limit each. Ubuntu checks Python, Bash, ShellCheck errors and JSON. macOS checks Zsh, property lists and localization keys and runs the Python and JavaScript suites. The Waveform helper is rebuilt for Intel in the disposable checkout.
-- **Validate AppleScript** runs independently on every push to master and on matching pull requests. Tag builds require this check before creating a release. Logic Pro and VLC scripts are skipped when those apps are unavailable.
+- **Repository Integrity** verifies templates, Recall targets, script IDs and Utilities requirements. Download the script-inventory artifact for all versions.
+- **Code Quality & Tests** checks Python, Bash, ShellCheck and JSON on Linux. On macOS it checks Zsh, property lists and translations and selects Remote, Logger, Exchange, Utilities and Compare suites by changed inputs.
+- **AppleScript Validation** runs through Build & Release when scripts or shared checks change. It supports independent manual runs by QLab version. Logic Pro and VLC scripts are skipped when the apps are unavailable.
+- **Website Deployment** publishes Astro after site, V4 or V5 changes or manual dispatch.
+- **Documentation Validation** checks repository-relative inline Markdown links outside the Astro content tree. It does not resolve web links or page anchors.
+- **Security Analysis** runs CodeQL for Python, JavaScript/TypeScript and Actions on master, pull requests, weekly and on manual dispatch. Enable code scanning in the repository if required. Dependabot checks Actions and the site pnpm project weekly. Runtime downloads pinned in scripts still require manual review.
 
-After quality and integrity checks pass, the build produces the QLab-packages artifact for 14 days. It contains a full distribution, Manager, Remote, Logger, Exchange, V4 and V5 script archives, a separate experimental V3 archive, inventory.json and SHA256SUMS.txt. The inventory covers all versions. The full package excludes V3. Remote targets the build machine architecture. Logger ships with its installer. App signatures are ad hoc, without notarization.
+## Publishing
 
-A version tag push additionally creates a **draft** GitHub Release with generated notes and verified assets. Review the assets and publish manually. No release is created for a branch push, pull request or manual run. Test on a rehearsal Mac before deployment.
+Use conventional commits for changes in Scripts, Tools, Templates or Dev/QLab3. A breaking marker (! or BREAKING CHANGE) increments major, feat increments minor, and fix or an unclassified change increments patch. Routine ci, docs, test, style, chore and build commits do not increment the version. The highest increment since the latest published stable vX.Y.Z release wins. Without a stable release we start at v2.2.0 and count changes after 9045fa2, with v2.2.1 as the first draft minimum.
+
+The workflow owns the draft identified by the qlab-managed-draft-v1 HTML comment. Keep this marker. The draft title, notes, target and proposed tag are regenerated. Review the latest green build, commit and checksums before clicking Publish release in GitHub. Publication creates the tag. Do not push a tag beforehand or publish while an update is running. A failed upload may leave an incomplete draft. Re-run the workflow before publishing. Other drafts and published assets are left untouched.
+
+The release contains Manager (internal version from Info.plist), Remote (Intel), Exchange, Logger, inventory.json, build-manifest.json and SHA256SUMS.txt. GitHub supplies source archives after publication. No separate script ZIPs are built. Signatures are ad hoc without Apple notarization.
+
+Each component is fingerprinted from the Git index including packaging instructions and shared dependencies. A matching ZIP from the draft or latest stable release must pass SHA-256 verification before reuse. Missing or corrupt packages are rebuilt. The QLab-packages artifact contains only newly built ZIPs and is retained for 14 days. The release-plan artifact holds the plan and verified reused ZIPs. For a local incremental build pass component names after the destination, e.g. bash .tests/package.sh /tmp/qlab-build logger exchange.
 
 ## Download cache
 
@@ -18,7 +27,7 @@ The local verified-cache action restores each group and saves newly downloaded a
 
 ## Remote startup and test failures
 
-The Remote listener binds a numeric IPv4 address without waiting for reverse DNS. The supervisor waits up to 15 seconds locally. The Remote test step sets QLAB_REMOTE_START_TIMEOUT to 45 seconds. The accepted range is 1–120 seconds. The 20-minute job limit is unchanged.
+The Remote listener binds a numeric IPv4 address without waiting for reverse DNS. The supervisor waits up to 15 seconds locally. The Remote test step sets QLAB_REMOTE_START_TIMEOUT to 45 seconds. The accepted range is 1–120 seconds.
 
 On startup failure the supervisor reports the startup stages and traceback locations from engine.log to stderr. This keeps diagnostics visible after the tests delete their temporary homes. Workspace details and access files are not uploaded.
 
@@ -30,6 +39,8 @@ Run from the repository root on macOS with command line developer tools, Python,
 
 ```sh
 python3 .tests/quality.py
+python3 -B .tests/test_release.py
+python3 .tests/docs.py
 python3 .tests/catalog.py /tmp/qlab-inventory.json
 bash .githooks/pre-commit
 bash .tests/test_tools.sh

@@ -3,26 +3,19 @@
 set -euo pipefail
 out="${1:?Provide a new absolute output directory}"
 [[ "$out" == /* ]] || exit 2
-mkdir "$out"
+mkdir -p "$out"
+shift
+if (( $# == 0 )); then set -- manager remote exchange logger; fi
 stage=$(mktemp -d)
 trap 'rm -rf "$stage"' EXIT
 root="$stage/QLab-Scripts"
 mkdir "$root"
-git ls-files -z -- Scripts Templates Tools README.md CHANGELOG.md Docs/QLab3 \
-  'Dev/QLab3/Applescript Utilities.applescript' 'Dev/QLab3/Recall Script' \
+git ls-files -z -- Templates Tools \
   ':(exclude)Tools/QLab Advanced Scripts Manager /*.app/**' \
   ':(exclude)Tools/QLabRemote/QLab Remote.app/**' | tar -cf - --null -T - | tar -xf - -C "$root"
-python3 .tests/catalog.py "$out/inventory.json"
 cd "$root"
 manager='Tools/QLab Advanced Scripts Manager '
 app='QLab Advanced Scripts Manager.app'
-bash "$manager/Source/Build.sh" "$root/$manager/$app"
-zsh Tools/QLabRemote/Build.command
-bash Tools/QLabExchange/build.command
-for bundle in "$manager/$app" 'Tools/QLabRemote/QLab Remote.app' 'Tools/QLabExchange/QLab Exchange.app'; do
-  codesign --verify --strict "$bundle"
-done
-
 # Preserve Unix modes, including the executable bits of applets and helpers.
 export COPYFILE_DISABLE=1
 archive() {
@@ -31,20 +24,28 @@ archive() {
   zip -qry "$out/$name.zip" "$@" -x '*/.DS_Store' '*/__pycache__/*' '*.pyc'
   unzip -tq "$out/$name.zip"
 }
-arch=$(uname -m)
-archive QLab-Manager "$manager/$app"
-archive "QLab-Remote-$arch" Tools/QLabRemote
-archive QLab-Exchange 'Tools/QLabExchange/QLab Exchange.app' Tools/QLabExchange/README.md
-archive QLab-Logger Tools/QLabLogger
-for v in 4 5; do
-  archive "QLab-Scripts-V$v" "Scripts/V$v" 'Scripts/Recall Script' 'Scripts/Applescript Utilities.applescript' Tools/Shared
+for component in "$@"; do
+  case "$component" in
+    manager)
+      bash "$manager/Source/Build.sh" "$root/$manager/$app"
+      codesign --verify --deep --strict "$manager/$app"
+      cd "$manager"
+      archive QLab-Manager "$app"
+      cd "$root"
+      ;;
+    remote)
+      zsh Tools/QLabRemote/Build.command
+      codesign --verify --strict 'Tools/QLabRemote/QLab Remote.app'
+      archive "QLab-Remote-$(uname -m)" Tools/QLabRemote
+      ;;
+    exchange)
+      bash Tools/QLabExchange/build.command
+      cd Tools/QLabExchange
+      codesign --verify --strict 'QLab Exchange.app'
+      archive QLab-Exchange 'QLab Exchange.app' README.md
+      cd "$root"
+      ;;
+    logger) archive QLab-Logger Tools/QLabLogger ;;
+    *) exit 2 ;;
+  esac
 done
-archive QLab-Scripts-V3-Alpha Scripts/V3 Dev/QLab3 Docs/QLab3
-mv Scripts/V3 "$stage/V3"
-mv Dev "$stage/Dev"
-mv Docs/QLab3 "$stage/QLab3"
-cd "$stage"
-archive "QLab-Scripts-$arch" QLab-Scripts
-cd "$out"
-shasum -a 256 *.zip inventory.json > SHA256SUMS.txt
-shasum -a 256 -c SHA256SUMS.txt

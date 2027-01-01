@@ -1,4 +1,4 @@
-name: QLab project integrity
+name: Repository Integrity
 on:
   workflow_call:
   workflow_dispatch:
@@ -9,7 +9,6 @@ permissions:
 jobs:
   catalog:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
     steps:
       - uses: actions/checkout@v6
         with:

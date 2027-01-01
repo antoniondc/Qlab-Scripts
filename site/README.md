@@ -25,4 +25,4 @@ The catalog reads the V4 and V5 AppleScript files at build time. Matching paths 
 
 ## Publish
 
-Select GitHub Actions as the Pages source. Changes to site/ or .github/workflows/pages.yml on master publish site/dist automatically. Publish QLab Scripts also supports manual runs.
+Select GitHub Actions as the Pages source. Changes to site/, Scripts/V4/, Scripts/V5/ or .github/workflows/pages.yml on master publish site/dist automatically. Website Deployment also supports manual runs.

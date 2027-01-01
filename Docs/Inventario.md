@@ -4,7 +4,7 @@ Comparação textual com Git 605254e, Qlab-Scripts 2 e Archive/Scripts_BACKUP pe
 
 ## Resultado da revisão estática de 25/12/2026
 
-190 fontes AppleScript em Scripts. São 43 da V4, 44 da V5, 102 Recalls e Utilities 1.16.0. MediaTools.py é um recurso compartilhado do Manager. Consulte o [registro técnico](Docs/Registro-de-testes.md).
+190 fontes AppleScript em Scripts. São 43 da V4, 44 da V5, 102 Recalls e Utilities 1.16.0. MediaTools.py é um recurso compartilhado do Manager. Consulte o [registro técnico](Registro-de-testes.md).
 
 | Área | Evidência e decisão |
 |---|---|

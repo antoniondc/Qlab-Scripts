@@ -1,0 +1,102 @@
+import json
+import os
+from pathlib import Path
+import tempfile
+import unittest
+from unittest.mock import patch
+import zipfile
+
+import release as r
+
+
+class ReleaseTests(unittest.TestCase):
+    def test_versions(self):
+        for messages, expected in [
+            (["docs: help", "ci: checks"], None),
+            (["fix(logger): timeout", "fix: typo"], "v2.2.2"),
+            (["feat(remote): OSC", "fix: typo"], "v2.3.0"),
+            (["feat!: protocol"], "v3.0.0"),
+            (["legacy commit"], "v2.2.2"),
+        ]:
+            self.assertEqual(r.notes((2, 2, 1), [("a", s, "") for s in messages])[0], expected)
+        self.assertEqual(r.notes((2, 2, 1), [("a", "fix: api", "BREAKING CHANGE: x")])[0], "v3.0.0")
+
+    def test_inputs(self):
+        self.assertEqual(len({r.fingerprint(k) for k in r.INPUTS}), 4)
+
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.folder = Path(tmp.name)
+        self.addCleanup(os.chdir, Path.cwd())
+
+    def test_reuse(self):
+        os.chdir(self.folder)
+        r.ROOT.mkdir()
+        data = {"components": {k: {"asset": r.FILES[k], "source": "v1", "sha256": r.digest(b"ok")} for k in r.FILES}}
+        assets = [{"name": n} for n in [r.MANIFEST, *r.FILES.values()]]
+        blobs = {r.MANIFEST: json.dumps(data), r.FILES["logger"]: b"ok",
+                 r.FILES["exchange"]: b"bad", r.FILES["remote"]: b"ok"}
+        with patch.object(r, "download", lambda a: blobs[a["name"]]):
+            missing = r.reuse({**dict.fromkeys(r.FILES, "v1"), "manager": "v2"}, [{"assets": assets}])
+        self.assertEqual(missing, ["exchange", "manager"])
+
+    def test_script_only(self):
+        os.chdir(self.folder)
+        def git(command, *args):
+            return {"log": "abc\0fix: script\0\0", "diff": "Scripts/V5/Files/test.applescript",
+                    "merge-base": "", "rev-parse": "b" * 40}[command]
+        last = {"id": 1, "tag_name": "v2.2.1"}
+        with patch.dict(os.environ, GITHUB_EVENT_NAME="push", GITHUB_OUTPUT="outputs"), \
+                patch.object(r, "git", git), patch.object(r, "fingerprint", return_value="verified"), \
+                patch.object(r, "releases", return_value=((2, 2, 1), last, None)), \
+                patch.object(r, "reuse", return_value=[]):
+            r.plan()
+        values = dict(line.split("=", 1) for line in Path("outputs").read_text().splitlines())
+        self.assertEqual(values["build"], "[]")
+        self.assertEqual(values["apple"], "true")
+        self.assertEqual(json.loads(values["suites"]), ["utilities", "compare"])
+        self.assertEqual(json.loads(Path("plan.json").read_text())["tag"], "v2.2.2")
+
+    def test_create_then_refresh(self):
+        os.chdir(self.folder)
+        r.ROOT.mkdir()
+        for name in r.FILES.values():
+            with zipfile.ZipFile(r.ROOT / name, "w") as z:
+                z.writestr("test", "payload")
+                if name == r.FILES["manager"]:
+                    z.writestr("QLab Advanced Scripts Manager.app/Contents/Info.plist",
+                               r.plistlib.dumps({"CFBundleShortVersionString": "0.1.28"}))
+        (r.ROOT / "inventory.json").write_text("{}")
+        draft = {"draft": True, "assets": [], "id": 7, "html_url": "mock"}
+        calls = []
+
+        def api(path, method="GET", **data):
+            if method != "GET":
+                if method == "POST":
+                    self.assertTrue(data["draft"])
+                else:
+                    self.assertNotIn("draft", data)
+                calls.append(method)
+            return {"object": {"sha": "head"}} if path.startswith("git/") else draft
+
+        def upload(_, path):
+            asset = {"name": path.name, "digest": "sha256:" + r.digest(path.read_bytes())}
+            draft["assets"].append(asset)
+            return asset
+
+        for existing in [None, draft]:
+            if existing:
+                (r.ROOT / "QLab-Manager-0.1.28.zip").rename(r.ROOT / r.FILES["manager"])
+            Path("plan.json").write_text(json.dumps(dict(sha="head", last=None, tag="v2.2.1",
+                body=r.MARK, draft=existing and 7, wanted=dict.fromkeys(r.FILES, "v1"))))
+            with patch.dict(os.environ, GITHUB_SHA="head"), patch.object(r, "api", api), \
+                    patch.object(r, "git", return_value=""), patch.object(r, "upload", upload), \
+                    patch.object(r, "releases", return_value=((2, 2, 0), None, existing)):
+                r.sync()
+        self.assertEqual(calls, ["POST", "PATCH", "PATCH"])
+        self.assertEqual(len(draft["assets"]), 7)
+
+
+if __name__ == "__main__":
+    unittest.main()

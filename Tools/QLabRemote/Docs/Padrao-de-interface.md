@@ -1,6 +1,6 @@
 # QLab Remote · proposta de padrão de interface
 
-Documento de projeto para a próxima versão. A referência é a vista Workspace do [Show Logger](../Show%20Logger/report.html). As regras de operação ao vivo abaixo são propostas para o Remote.
+Documento de projeto para a próxima versão. A referência é a vista Workspace do [Show Logger](../../QLabLogger/Web/report.html). As regras de operação ao vivo abaixo são propostas para o Remote.
 
 ## Hierarquia da tela
 

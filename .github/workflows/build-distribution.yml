@@ -1,9 +1,19 @@
-name: Build and distribution
+name: Build & Release
 on:
   workflow_dispatch:
   push:
     branches: [master]
-    tags: ['v[0-9]*']
+    paths:
+      - 'Scripts/**'
+      - 'Dev/QLab3/**'
+      - 'Tools/**'
+      - 'Templates/**'
+      - '.githooks/**'
+      - '.tests/**'
+      - '.github/actions/**'
+      - '.github/workflows/**'
+      - 'site/**/*.json'
+      - '!**/*.md'
   pull_request:
     paths:
       - 'Scripts/**'
@@ -12,47 +22,128 @@ on:
       - 'Templates/**'
       - '.githooks/**'
       - '.tests/**'
-      - '.github/actions/verified-cache/**'
+      - '.github/actions/**'
       - '.github/workflows/**'
       - 'site/**/*.json'
+      - '!**/*.md'
 
 permissions:
   contents: read
 
+concurrency:
+  group: distribution-${{ github.ref }}
+  cancel-in-progress: false
+
 jobs:
+  preview:
+    if: github.event_name != 'push'
+    runs-on: ubuntu-latest
+    outputs:
+      build: ${{ steps.plan.outputs.build }}
+      suites: ${{ steps.plan.outputs.suites }}
+      apple: ${{ steps.plan.outputs.apple }}
+      release: ${{ steps.plan.outputs.release }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - id: plan
+        name: Select checks for this preview
+        run: python3 .tests/release.py plan
+  distribution:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/master'
+    # GitHub requires push access to list unpublished releases.
+    permissions:
+      contents: write
+    runs-on: ubuntu-latest
+    outputs:
+      build: ${{ steps.plan.outputs.build }}
+      suites: ${{ steps.plan.outputs.suites }}
+      apple: ${{ steps.plan.outputs.apple }}
+      release: ${{ steps.plan.outputs.release }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - id: plan
+        name: Calculate version and verify reusable assets
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BEFORE: ${{ github.event.before }}
+        run: python3 .tests/release.py plan
+      - uses: actions/upload-artifact@v6
+        if: steps.plan.outputs.release == 'true'
+        with:
+          name: release-plan
+          path: |
+            plan.json
+            packages/*.zip
+          compression-level: 0
+          retention-days: 14
+          overwrite: true
+  plan:
+    needs: [preview, distribution]
+    if: >-
+      !cancelled() && (needs.preview.result == 'success' || needs.distribution.result == 'success')
+    runs-on: ubuntu-latest
+    outputs:
+      build: ${{ needs.distribution.outputs.build || needs.preview.outputs.build }}
+      suites: ${{ needs.distribution.outputs.suites || needs.preview.outputs.suites }}
+      apple: ${{ needs.distribution.outputs.apple || needs.preview.outputs.apple }}
+      release: ${{ needs.distribution.outputs.release || needs.preview.outputs.release }}
+    steps:
+      - name: Summarize selected builds
+        env:
+          COMPONENTS: ${{ needs.distribution.outputs.build || needs.preview.outputs.build }}
+        run: echo "Build $COMPONENTS" >> "$GITHUB_STEP_SUMMARY"
   integrity:
     uses: ./.github/workflows/project-integrity.yml
   quality:
+    if: "!cancelled() && needs.plan.result == 'success'"
+    needs: plan
     uses: ./.github/workflows/code-quality.yml
+    with:
+      suites: ${{ needs.plan.outputs.suites }}
   apple:
-    if: github.event_name == 'push' && github.ref_type == 'tag'
+    needs: plan
+    if: "!cancelled() && needs.plan.result == 'success' && needs.plan.outputs.apple == 'true'"
     uses: ./.github/workflows/validate-applescript.yml
   build:
-    needs: [integrity, quality]
+    needs: [plan, integrity, quality]
+    if: >-
+      !cancelled() && needs.plan.result == 'success' && needs.integrity.result == 'success' &&
+      needs.quality.result == 'success' && needs.plan.outputs.build != '[]'
     runs-on: macos-15-intel
-    timeout-minutes: 35
     steps:
       - uses: actions/checkout@v6
         with:
           persist-credentials: false
       - name: Cache QLab 5 archives
+        if: contains(needs.plan.outputs.build, 'manager')
         uses: ./.github/actions/verified-cache
         with:
           group: qlab5
           key: qlab5-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('.tests/run_qlab_ci.py') }}
       - name: Cache python archives
+        if: contains(needs.plan.outputs.build, 'exchange')
         uses: ./.github/actions/verified-cache
         with:
           group: python
           key: python-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('Tools/QLabExchange/Engine/runtime.sh') }}
       - name: Prepare verified QLab 5
+        if: contains(needs.plan.outputs.build, 'manager')
         env:
           QLAB_RUNNER: ${{ runner.environment }}
         run: python3 -B .tests/prepare_qlab5.py
-      - name: Build Manager, Remote and Exchange and package scripts and Logger
+      - name: Build changed components
         env:
+          COMPONENTS: ${{ join(fromJSON(needs.plan.outputs.build), ' ') }}
           QLAB_PYTHON_CACHE: ${{ runner.temp }}/archives/python
-        run: bash .tests/package.sh "$RUNNER_TEMP/packages"
+        run: |
+          read -ra parts <<< "$COMPONENTS"
+          bash .tests/package.sh "$RUNNER_TEMP/packages" "${parts[@]}"
       - uses: actions/upload-artifact@v6
         with:
           name: QLab-packages
@@ -60,25 +151,36 @@ jobs:
           if-no-files-found: error
           compression-level: 0
           retention-days: 14
-
+          overwrite: true
   release:
-    if: github.event_name == 'push' && github.ref_type == 'tag'
-    needs: [build, apple]
+    needs: [plan, integrity, quality, apple, build]
+    if: >-
+      !cancelled() && github.event_name == 'push' && github.ref == 'refs/heads/master' &&
+      needs.plan.outputs.release == 'true' && needs.integrity.result == 'success' &&
+      needs.quality.result == 'success' &&
+      (needs.plan.outputs.apple == 'false' || needs.apple.result == 'success') &&
+      (needs.plan.outputs.build == '[]' || needs.build.result == 'success')
     runs-on: ubuntu-latest
     permissions:
       contents: write
     steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+          persist-credentials: false
       - uses: actions/download-artifact@v7
+        with:
+          name: release-plan
+      - uses: actions/download-artifact@v7
+        if: needs.build.result == 'success'
         with:
           name: QLab-packages
           path: packages
-      - name: Verify packages and create draft release
-        working-directory: packages
+      - uses: actions/download-artifact@v7
+        with:
+          name: script-inventory
+          path: packages
+      - name: Verify checksums and update managed draft
         env:
           GH_TOKEN: ${{ github.token }}
-        run: |
-          shasum -a 256 -c SHA256SUMS.txt
-          gh release create "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" \
-            --verify-tag --draft --generate-notes \
-            --notes "Ad-hoc signed builds, without Apple notarization. QLab 3 is experimental. Remote targets Intel Macs." \
-            ./*.zip inventory.json SHA256SUMS.txt
+        run: python3 .tests/release.py sync
