@@ -2,7 +2,7 @@
 -- Global Define - Toggle Skip if Disarmed
 --------------------------------------------------------------------------------
 global SHOW_NOTIFICATIONS, EDIT_ONLY
-EDIT_ONLY to true -- Run only in Edit mode
+set EDIT_ONLY to true -- Run only in Edit mode
 --set SHOW_NOTIFICATIONS to false
 
 global CUE_PROPERTY, RELATIVE_MODE, MULTITOGGLE_POPUP, MULTITOGGLE_EXACT_MATCH, MULTITOGGLE_SCOPE_SELECTED_ONLY

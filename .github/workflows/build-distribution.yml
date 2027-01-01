@@ -1,0 +1,71 @@
+name: Build and distribution
+on:
+  workflow_dispatch:
+  push:
+    branches: [master, ci/validate-qlab-versions]
+    tags: ['v[0-9]*']
+  pull_request:
+    paths:
+      - 'Scripts/**'
+      - 'Dev/QLab3/**'
+      - 'Tools/**'
+      - 'Templates/**'
+      - '.githooks/**'
+      - '.tests/**'
+      - '.github/workflows/**'
+      - 'site/**/*.json'
+
+permissions:
+  contents: read
+
+jobs:
+  integrity:
+    uses: ./.github/workflows/project-integrity.yml
+  quality:
+    uses: ./.github/workflows/code-quality.yml
+  apple:
+    if: github.event_name == 'push' && github.ref_type == 'tag'
+    uses: ./.github/workflows/validate-applescript.yml
+  build:
+    needs: [integrity, quality]
+    runs-on: macos-15-intel
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Prepare verified QLab 5
+        env:
+          QLAB_RUNNER: ${{ runner.environment }}
+        run: python3 -B .tests/prepare_qlab5.py
+      - name: Build Manager, Remote and Exchange and package scripts and Logger
+        run: bash .tests/package.sh "$RUNNER_TEMP/packages"
+      - uses: actions/upload-artifact@v6
+        with:
+          name: QLab-packages
+          path: ${{ runner.temp }}/packages/
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 14
+
+  release:
+    if: github.event_name == 'push' && github.ref_type == 'tag'
+    needs: [build, apple]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v7
+        with:
+          name: QLab-packages
+          path: packages
+      - name: Verify packages and create draft release
+        working-directory: packages
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          shasum -a 256 -c SHA256SUMS.txt
+          gh release create "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" \
+            --verify-tag --draft --generate-notes \
+            --notes "Ad-hoc signed builds, without Apple notarization. QLab 3 is experimental. Remote targets Intel Macs." \
+            ./*.zip inventory.json SHA256SUMS.txt

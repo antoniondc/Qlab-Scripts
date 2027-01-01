@@ -11,11 +11,12 @@ class RecallDispatch(unittest.TestCase):
         for op in ("Start", "Stop", "Marker", "Status", "Report", "Create Marks"):
             src = (SCRIPTS / "Recall Script" / f"Show Logger - {op}.applescript").read_text()
             self.assertEqual(src.count('set loggerWorkspaceID to ""'), 1)
-            self.assertIn('runRecallForWorkspace("Tools:Show Logger.scpt", 5, loggerWorkspaceID)', src)
+            self.assertIn("set loggerMajor to last character of (utils's qlabIdentifier(missing value))", src)
+            self.assertIn('runRecallForWorkspace("Tools:Show Logger.scpt", loggerMajor, loggerWorkspaceID)', src)
             self.assertIn('set LOG_ACTION to "' + op.lower().replace(" ", "_") + '"', src)
 
     def test_dispatch(self):
-        src = (SCRIPTS / "Applescript Utilities.applescript").read_text()
+        src = (SCRIPTS / "Applescript Utilities.applescript").read_text(encoding="utf-16")
         wrappers = src[src.index("on runRecallForWorkspace("):src.index("on runRecall(relativeSubPath)")]
         checks = """
 on qlabIdentifier(v)

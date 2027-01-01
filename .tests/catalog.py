@@ -1,0 +1,77 @@
+"""Validate Utilities requirements and export the supported script inventory."""
+import json
+import os
+import re
+import sys
+from pathlib import Path
+
+
+def read(path):
+    raw = path.read_bytes()
+    return raw.decode("utf-16" if raw.startswith((b"\xff\xfe", b"\xfe\xff")) else "utf-8-sig")
+
+
+def prop(source, key):
+    match = re.search(rf'(?im)^[ \t]*property\s+{key}\s*:\s*"([^"]+)"', source)
+    return match[1] if match else ""
+
+
+def version(value):
+    return tuple(map(int, value.split(".")))
+
+
+def check_targets(path, source, compatibility, majors):
+    versions = {value.strip() for value in compatibility.split(",")}
+    if not versions <= set(majors):
+        raise ValueError(f"{path}: unsupported QLab versions {compatibility}")
+    targets = re.findall(
+        r'(?im)^[ \t]*(?!--)[^\n]*?runRecall(?:ForWorkspace|ForVersion|WithAlert)?\("([^"]+)"',
+        source,
+    )
+    if not targets:
+        raise ValueError(f"No Recall target in {path}")
+    for major in versions:
+        for target in targets:
+            relative = Path(*target.split(":")).with_suffix(".applescript")
+            if major != "3" and target in ("Tools:Update Cue Expiration.scpt",
+                                            "Tools:Cue Expiration Control.scpt"):
+                relative = Path("Tools/Cue Expiration") / relative.name
+            script = Path("Scripts") / f"V{major}" / relative
+            if not script.is_file():
+                raise ValueError(f"{path}: missing {script}")
+
+
+inventory = []
+for root, majors in [(Path("Dev/QLab3"), "3"), (Path("Scripts"), "45")]:
+    library = root / "Applescript Utilities.applescript"
+    available = prop(read(library), "SCRIPT_VERSION")
+    version(available)
+    for folder in [root / "Recall Script", *(Path("Scripts") / f"V{m}" for m in majors)]:
+        seen = {}
+        paths = sorted(folder.rglob("*.applescript"))
+        if not paths:
+            raise ValueError(f"Missing scripts: {folder}")
+        for path in paths:
+            source = read(path)
+            ident = prop(source, "SCRIPT_ID")
+            compatibility = prop(source, "QLAB_COMPATIBILITY")
+            if folder.name == "Recall Script":
+                if not ident:
+                    raise ValueError(f"Missing SCRIPT_ID: {path}")
+                check_targets(path, source, compatibility, majors)
+            if ident and ident in seen:
+                raise ValueError(f"Duplicate {ident}: {path} and {seen[ident]}")
+            seen[ident] = path
+            if compatibility and folder.name.startswith("V") and not compatibility.startswith(folder.name[1]):
+                raise ValueError(f"Invalid QLab version: {path}")
+            requirements = re.findall(r'requireLibraryVersion\("([\d.]+)"\)', source, re.I)
+            if any(version(v) > version(available) for v in requirements):
+                raise ValueError(f"{path} needs newer Utilities than {available}")
+            inventory.append(dict(path=str(path), id=ident, qlab=compatibility,
+                                  version=prop(source, "SCRIPT_VERSION"), utilities=available))
+        line = f"- {folder}: {len(paths)} scripts (Utilities {available})"
+        print(line)
+        if os.getenv("GITHUB_STEP_SUMMARY"):
+            with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as summary:
+                print(line, file=summary)
+Path(sys.argv[1]).write_text(json.dumps(inventory, indent=2, ensure_ascii=False) + "\n")

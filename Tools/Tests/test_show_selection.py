@@ -15,7 +15,7 @@ class ShowSelection(unittest.TestCase):
             helper = folder / "Mock Picker"
             helper.write_text('#!/bin/sh\nprintf "%s\\n" "$1" > "$0.path"\ncat "$1"\n')
             helper.chmod(0o700)
-            source = (ROOT / "Scripts/Applescript Utilities.applescript").read_text()
+            source = (ROOT / "Scripts/Applescript Utilities.applescript").read_text(encoding="utf-16")
             start = source.index("set helper to missing value", source.index("on pickShowCues("))
             end = source.index("set tempName to do shell script", start)
             source = source[:start] + f'set helper to (POSIX file "{helper}") as alias\n' + source[end:]

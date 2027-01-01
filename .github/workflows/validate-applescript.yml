@@ -1,5 +1,6 @@
 name: Validate AppleScript
 on:
+  workflow_call:
   workflow_dispatch:
     inputs:
       runner:

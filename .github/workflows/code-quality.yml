@@ -1,0 +1,37 @@
+name: Code quality and tests
+on:
+  workflow_call:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: macos-15-intel
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.13'
+      - name: Check Python, shell scripts, JSON, plists and translations
+        run: |
+          command -v shellcheck || brew install shellcheck
+          python3 .tests/quality.py
+      - name: Prepare QLab 5 dictionary and media tests
+        env:
+          QLAB_RUNNER: ${{ runner.environment }}
+        run: |
+          python3 -B .tests/prepare_qlab5.py
+          command -v ffmpeg || brew install ffmpeg
+      - name: Build Waveform for the runner architecture
+        working-directory: Tools/QLabRemote
+        run: |
+          helper="QLab Remote.app/Contents/Helpers/Waveform"
+          swiftc -O -target "$(uname -m)-apple-macosx13.0" Native/Waveform.swift -o "$helper"
+          codesign --force -s - "$helper"
+      - name: Test Utilities, Recalls, Logger, Remote and Exchange
+        run: bash .tests/test_tools.sh
