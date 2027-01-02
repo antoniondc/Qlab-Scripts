@@ -11,9 +11,9 @@ A partir das Utilities 1.24.0, as três versões usam a mesma [biblioteca](../..
 
 ## Instalação e migração
 
-Use o Manager reconstruído com o backend deste repositório ou prepare os arquivos manualmente. A versão empacotada anteriormente não inclui o novo destino da V3. Em `~/Library/Script Libraries/Qlab/`, use `Applescript Utilities.scpt` e `Recall Script/` na raiz. Compile as [44 ações da V3](../../../Scripts/V3) em `V3/`, preservando as subpastas. V4 e V5 mantêm seus diretórios. A V3 não usa a instalação antiga sem subpastas.
+Use o Manager 0.1.29 ou prepare os arquivos manualmente. A versão empacotada anteriormente não inclui o novo destino da V3. Em `~/Library/Script Libraries/Qlab/`, use `Applescript Utilities.scpt` e `Recall Script/` na raiz. Compile as [44 ações da V3](../../../Scripts/V3) em `V3/`, preservando as subpastas. V4 e V5 mantêm seus diretórios. A V3 não usa a instalação antiga sem subpastas.
 
-Nos Script Cues da Alpha 1 que ainda apontam para `Qlab3`, copie o código do Recall compartilhado correspondente e preserve as opções locais. A atualização dos fontes não modifica os workspaces existentes. O Manager continua limitado a QLab 4.7 e 5 para operações em workspaces. O runtime do Show Logger não é instalado para V3.
+Nos Script Cues da Alpha 1 que ainda apontam para `Qlab3`, copie o código do Recall compartilhado correspondente e preserve as opções locais. A atualização dos fontes não modifica os workspaces existentes. O Manager 0.1.29 inclui suporte experimental ao workspace 3.2.15 com backup .cues. O filtro de compatibilidade foi testado com os 106 Recalls. Ainda falta o ensaio em um workspace real. O runtime do Show Logger não é instalado para V3.
 
 ## Validação offline
 

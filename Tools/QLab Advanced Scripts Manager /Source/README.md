@@ -1,4 +1,10 @@
-## Manager 0.1.28 — instalação no macOS Sequoia
+## Manager 0.1.29 — instalação no macOS Sequoia
+
+### QLab 3.2.15 em teste
+
+Use Utilities 1.24.0 e o repositório completo em Local Folder. Se houver várias versões abertas, desative Auto Detect e selecione QLab 3 em Settings. Prepare o plano com Recall Scripts e confirme os destinos em V3 antes de aplicar.
+
+Em uma cópia salva do projeto, confira o Scan em Edit Mode sem cues ativas. O Manager filtra os Recalls pela propriedade QLAB_COMPATIBILITY. Os backups de workspace da V3 usam a extensão .cues. A sincronização do Inspector continua exclusiva da V5. O runtime do Show Logger para V3 ainda não acompanha a instalação.
 
 Com o QLab instalado, use **Overview → Install / Update**. A primeira preparação requer internet mesmo com **Local Folder**. O Manager verifica os arquivos com SHA-256 antes de extrair [Python 3.12](https://github.com/astral-sh/python-build-standalone/releases/tag/20261215), [FFmpeg e FFprobe](https://github.com/eugeneware/ffmpeg-static/releases/tag/b6.1.1) em `~/Library/Application Support/QLab Advanced Scripts Manager/runtime/`. No Apple Silicon são cerca de 57 MB de download e 151 MB em disco. As próximas preparações reutilizam esses arquivos. Preserve essa pasta para os scripts e backups que dependem dela, inclusive após desinstalar a biblioteca.
 
@@ -12,7 +18,7 @@ The Manager stages the two Perl helpers and the Show Logger runtime in the revie
 
 ## Installing QLab 3, 4 and 5 together
 
-Build the Manager with this backend and select a repository with Utilities 1.24.0 or newer for experimental QLab 3 support. Prepare and apply each major version separately. Review shared Utilities and Recall changes before applying. Workspace import and scan require QLab 4.7 or 5. Uninstall All affects all versions. Rollback restores the last transaction only.
+Build the Manager with this backend and select a repository with Utilities 1.24.0 or newer for experimental QLab 3 support. Prepare and apply each major version separately. Review shared Utilities and Recall changes before applying. Workspace import and scan support QLab 3.2.15 experimentally, plus 4.7 and 5. Uninstall All affects all versions. Rollback restores the last transaction only.
 
 V3/, V4/ and V5/ contain version-specific actions. V3 always requires its own folder. Legacy flat installations of V4 and V5 remain usable until a V4 or V5 folder exists. Recalls share one Utilities path. When multiple apps are running and the runner cannot identify the originating QLab process, execution stops. Run the Recall in-process or close the other versions. The QLab 3 package does not install the Show Logger runtime.
 
@@ -49,13 +55,13 @@ Mantenha as workspaces editáveis .qlab5 diretamente em Templates. O Manager ver
 
 ## Importar na aba Workspace
 
-Abra uma workspace de teste salva no QLab 4.7 ou 5, em Edit Mode e sem cues ativas. Escolha a lista e a posição de inserção. As Script Cues exigem licença.
+Abra uma workspace de teste salva no QLab 3.2.15, 4.7 ou 5, em Edit Mode e sem cues ativas. Escolha a lista e a posição de inserção. As Script Cues exigem licença.
 
 - **Import Recalls…** lê os fontes .applescript da pasta Recall Script instalada no usuário.
 - **Import Files…** permite seleção múltipla. O código de um .applescript é incorporado. Um .scpt fica vinculado, mesmo se houver um Recall de nome igual. Dentro da biblioteca o caminho é relativo ao usuário. Fora da biblioteca o caminho é absoluto. Mover o arquivo pode quebrar o vínculo.
 - Revise os nomes e confirme a criação apenas para scripts confiáveis. O Manager ignora Script Cues de mesmo nome e usa a Utilities instalada para gerar as notas quando disponível. Um campo SEPARATE_PROCESS nas notas não altera a configuração do Inspector.
 - Quando há um arquivo em disco, o Manager copia a última versão salva da workspace para Application Support. Alterações pendentes em memória não fazem parte dessa cópia. Se a criação falhar, verifique as cues já criadas e a última cue antes de salvar. O aplicativo não envia GO e não salva a workspace.
-- A atualização exige QLab 4.7 ou 5 em Edit Mode, sem cues ativas. Preserve as anotações pessoais fora do bloco de metadados que começa por SCRIPT_VERSION. O Manager mantém ID, número, nome e triggers e não salva automaticamente.
+- A atualização exige QLab 3.2.15, 4.7 ou 5 em Edit Mode, sem cues ativas. Preserve as anotações pessoais fora do bloco de metadados que começa por SCRIPT_VERSION. O Manager mantém ID, número, nome e triggers e não salva automaticamente.
 
 ## Histórico da versão 0.1.4
 
@@ -68,7 +74,7 @@ Abra uma workspace de teste salva no QLab 4.7 ou 5, em Edit Mode e sem cues ativ
 ## Funcionalidades mantidas da versão 0.1.3
 
 - Overview: cartões de biblioteca instalada, versão do QLab e quantidade de alterações encontradas; origem, destino, relatório e último backup. Install / Update reúne download (ou snapshot local) e preparação; o mesmo botão passa a Apply Reviewed Update quando existe uma revisão disponível.
-- Workspace: permite importar, inspecionar e atualizar Script Cues do QLab 4.7 ou 5.
+- Workspace: permite importar, inspecionar e atualizar Script Cues do QLab 3.2.15, 4.7 ou 5.
 - Settings: origem GitHub ou Local Folder, campos condicionais, seleção de branches e tags reais (com Refresh), versão de pacote automática ou manual, Include Recall Scripts e Show Log tab. As preferências são salvas no domínio NSUserDefaults do Manager. Por padrão: GitHub, https://github.com/antoniondc/Qlab-Scripts.git, master, versão automática, Recall Scripts incluídos e Log oculto.
 - Log: console opcional com saída das operações ao longo da execução, incluindo compilação, falhas e backups. Arquivos de log ficam em ~/Library/Application Support/QLab Advanced Scripts Manager/operation.* mesmo quando a aba estiver oculta. Open Logs Folder abre essa pasta. O console exibe a sessão atual; arquivos anteriores podem ser consultados na pasta.
 - Recovery: restauração do último backup e Uninstall em vermelho. A desinstalação apresenta uma lista de remoção e exige confirmação. Arquivos locais, modificados, não gerenciados e workspaces não são removidos.
@@ -102,7 +108,7 @@ O comportamento de 0.1.2 foi preservado: o executável é copiado para seu camin
 - .tests/apps/manager/source-and-templates.sh verifica a seleção da origem e os templates por versão.
 - .tests/apps/manager/partial-compilation.sh: compila após falhas, preserva versões gerenciadas e legadas e instala somente scripts válidos.
 - .tests/apps/manager/settings-and-git.sh: respostas HTTPS simuladas com arquivos ZIP locais, distingue branch/tag com mesmo nome, filtra tag anotada, testa Recall opcional, recusa plano obsoleto, desinstala e restaura. O acesso ao GitHub real não foi validado neste ambiente.
-- Workspace: QLab 4.7 ou 5. Com as duas versões abertas, selecione a versão manualmente em Settings. Na V4, o Manager preserva Run in separate process. O recurso continua experimental e não foi validado em uma workspace real. Bloqueia Show Mode e cues ativas, revalida identidade e código antes de escrever.
+- Workspace: QLab 3.2.15, 4.7 ou 5. Com várias versões abertas, selecione a versão manualmente em Settings. Na V3 e na V4, o Manager preserva Run in separate process. O recurso continua experimental e não foi validado em uma workspace real. Bloqueia Show Mode e cues ativas, revalida identidade e código antes de escrever.
 - O instalador não atualiza automaticamente uma workspace ativa. A biblioteca compartilhada requer todas as versões de QLab fechadas para Uninstall ou Restore.
 - O manifesto registra caminho relativo e hashes da origem e do item instalado. Gerencia scripts compilados, fontes Recall, .app e r128x-cli. Templates e áudio auxiliar são copiados à parte e preservados em desinstalações.
 - Não há merge de valores de globais, migração por SCRIPT_ID, remoção de cues ou version lock por espetáculo nesta versão. Não há contagem remota antes de preparar uma origem.

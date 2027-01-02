@@ -4,6 +4,8 @@ set -eu
 cd "$(dirname "$0")/../../../Tools/QLab Advanced Scripts Manager /Source"
 {
 cat <<'AS'
+use framework "Foundation"
+use scripting additions
 property autoDetect : true
 property pendingWorkspaceID : ""
 property workspaceAppID : ""
@@ -16,7 +18,7 @@ on workspaceRunning(appID)
  return appID is in availableApps
 end workspaceRunning
 AS
-iconv -f UTF-16 -t UTF-8 "QLab Advanced Scripts Manager.applescript" | sed -n '/^on bindWorkspaceApp()/,/^end workspaceBackupName/p; /^on desiredProcess(/,/^end desiredProcess/p'
+iconv -f UTF-16 -t UTF-8 "QLab Advanced Scripts Manager.applescript" | sed -n '/^on bindWorkspaceApp()/,/^end workspaceBackupName/p; /^on supportsWorkspace(/,/^end supportsWorkspace/p; /^on desiredProcess(/,/^end desiredProcess/p'
 cat <<'AS'
 my bindWorkspaceApp()
 if workspaceAppID is not "com.figure53.QLab.4" or my workspaceBackupName() is not "/workspace-before.qlab4" then error "QLab 4"
@@ -39,6 +41,23 @@ end try
 set pendingWorkspaceID to ""
 my bindWorkspaceApp()
 if workspaceAppID is not "com.figure53.QLab.5" or my workspaceBackupName() is not "/workspace-before.qlab5" then error "QLab 5"
+set autoDetect to true
+set availableApps to {"com.figure53.QLab.3", "com.figure53.QLab.5"}
+try
+ my bindWorkspaceApp()
+ error "Ambiguous V3 selection"
+on error msg
+ if msg does not start with "Multiple QLab" then error msg
+end try
+set availableApps to {"com.figure53.QLab.3"}
+my bindWorkspaceApp()
+if workspaceAppID is not "com.figure53.QLab.3" or my workspaceBackupName() is not "/workspace-before.cues" then error "QLab 3"
+if my desiredProcess("", "", true) is not missing value then error "V3 Inspector"
+set src to "property QLAB_COMPATIBILITY : " & quote & "3, 4" & quote
+if not my supportsWorkspace(src, "AutoSave") then error "Missing AutoSave"
+if my supportsWorkspace("property QLAB_COMPATIBILITY : " & quote & "4, 5" & quote, "Set Color") then error "V3 color"
+set workspaceAppID to "com.figure53.QLab.5"
+if my supportsWorkspace(src, "AutoSave") then error "AutoSave on V5"
 return "Workspace binding OK"
 AS
 } | osascript -
