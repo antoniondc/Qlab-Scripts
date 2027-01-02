@@ -31,7 +31,7 @@ elif len(projects)>1:
     if not 1<=index<=len(projects):sys.exit('Invalid selection')
     ws=projects[index-1]
 peer=os.getenv('QLAB_BACKUP')
-from access import Access,PAGES
+from access import Access,PAGES,media_target
 auth=Access({})
 if peer:
     remote=ipaddress.IPv4Address(peer)
@@ -144,8 +144,7 @@ def edit_cue(d,rows):
     if field in ('name','number','notes','fileTarget','cueTargetNumber','patchTargetID'):
         if not isinstance(value,str) or len(value)>(8192 if field=='notes' else 1024) or chr(0) in value:
             raise ValueError('Invalid or overly long text.')
-        if field=='fileTarget' and (not Path(value).is_absolute() or not Path(value).is_file()):
-            raise ValueError('Enter the full path of a file on this Mac.')
+        if field=='fileTarget':value=media_target(old,value)
     elif field=='flagged':
         if type(value)!=bool:raise ValueError('Invalid flag.')
     elif field=='targetMode':
@@ -538,7 +537,7 @@ class Handler(BaseHTTPRequestHandler):
         except Exception as e:result={'error':str(e) or 'Check the list and workspace'}
         self.reply(json.dumps(result).encode(),'application/json')
 if __name__=='__main__':
-    host=sys.argv[1] if len(sys.argv)>1 else '127.0.0.1'
+    host=engine.private_address(sys.argv[1] if len(sys.argv)>1 else '127.0.0.1')
     port=int(os.environ.get('QLAB_HTTP_PORT','8795'))
     import socketserver,select
     class LocalPermissions(socketserver.StreamRequestHandler):

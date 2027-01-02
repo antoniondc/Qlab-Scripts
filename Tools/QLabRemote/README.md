@@ -2,6 +2,10 @@
 
 Keep **QLab Remote.app** in this directory. Open a workspace in QLab, select it in **Engine**, and choose **Start / Open**.
 
+## Change a media target
+
+When editing an Audio, Video or MIDI File cue, enter the full path of a regular file in the same folder as the current target. Remote rejects symbolic links and paths to other folders. Select the first target or switch folders directly in QLab, then reopen the cue editor in Remote.
+
 ## Share a single tab
 
 Under **Access**, choose **View** or **Edit** for Projection or Volume, then use **Copy link**. Anyone with the complete edit link can change the selected output or mix without a Control password. Share only on a trusted network. Choose **View** or **Blocked** to revoke editing. Restarting the engine also invalidates invitations. The on-screen lock prevents accidental changes.

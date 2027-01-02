@@ -2231,7 +2231,7 @@ async function editCue(c,field){
   const input=field==='notes'?$('editNotes'):$('editInput')
   $('editNotes').hidden=field!=='notes'
   $('editInput').hidden=field==='notes'
-  $('editTitle').textContent=({number:'Number',notes:'Notes',fileTarget:'Full file path',patchTargetID:'Patch ID',cueTargetNumber:'Target cue number',name:'Name',preWait:'Pre',duration:'Duration',postWait:'Post'})[targetField||field]+' · '+c.name
+  $('editTitle').textContent=({number:'Number',notes:'Notes',fileTarget:'Full path in current media folder',patchTargetID:'Patch ID',cueTargetNumber:'Target cue number',name:'Name',preWait:'Pre',duration:'Duration',postWait:'Post'})[targetField||field]+' · '+c.name
   input.value=previous??''
   $('editError').textContent=''
   $('editForm').onsubmit=async e=>{

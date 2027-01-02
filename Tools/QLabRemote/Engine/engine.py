@@ -130,7 +130,7 @@ def launch(args):
         validate(c)
         with socket.socket() as s:
             s.setsockopt(socket.SOL_SOCKET,socket.SO_REUSEADDR,1)
-            try:s.bind((c['host'],c['port']))
+            try:s.bind((private_address(c['host']),c['port']))
             except OSError:sys.exit(f"Address {c['host']}:{c['port']} unavailable. Check the IP and port.")
         from consulta import ask
         items=ask('/workspaces')['data']
@@ -160,11 +160,20 @@ def launch(args):
     print(url)
     if args.action=='start' and not args.no_open:subprocess.run(['/usr/bin/open',url.rstrip('/')+'/login'],check=True)
 
+def private_address(value):
+    if not isinstance(value,str):
+        raise ValueError('Use a private IPv4 address.')
+    ip=ipaddress.IPv4Address(value)
+    if ip.is_unspecified or ip.is_reserved or not ip.is_private:
+        raise ValueError('Use a private IPv4 address.')
+    return str(ip)
+
 def validate(c):
     for k in ('host','backup'):
         if k=='backup' and not c[k]:continue
-        ip=ipaddress.IPv4Address(c[k])
-        if not ip.is_private or ip.is_unspecified or ip.is_reserved or (k=='backup' and (ip.is_loopback or c[k]==c['host'])):raise ValueError('Check the private IP addresses of A and B')
+        c[k]=private_address(c[k])
+        if k=='backup' and (ipaddress.IPv4Address(c[k]).is_loopback or c[k]==c['host']):
+            raise ValueError('Check the private IP addresses of A and B')
     for k in ('port','backup_port'):
         if not str(c[k]).isascii() or not str(c[k]).isdigit() or not 1024<=int(c[k])<=65535:
             raise ValueError('Choose a port from 1024 to 65535.')

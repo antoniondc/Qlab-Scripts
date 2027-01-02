@@ -334,7 +334,15 @@ body.compact #wsList{display:none}
 <script>
 const el=id=>document.getElementById(id),rows=JSON.parse(el('data').textContent);
 el('workspace').textContent=rows[0]?.workspace||'—';
-if(/^[a-zA-Z0-9-]+$/.test(rows[0]?.workspace||''))el('workspace').href='qlabshowlogger://open/'+rows[0].workspace;
+function loggerLink(workspace,recording){
+ if(typeof workspace!=='string'||!/^[a-zA-Z0-9-]{1,100}$/.test(workspace))return '';
+ const id=encodeURIComponent(workspace);
+ if(arguments.length===1)return 'qlabshowlogger://open/'+id;
+ if(typeof recording!=='string'||!/^\d{8}-\d{6}-\d{6}-[a-zA-Z0-9-]{1,8}$/.test(recording))return '';
+ return 'qlabshowlogger://note/'+id+'/'+encodeURIComponent(recording);
+}
+const workspaceLink=loggerLink(rows[0]?.workspace);
+if(workspaceLink)el('workspace').href=workspaceLink;
 el('duration').textContent=el('duration').textContent.replace(' · ',': ');
 
 const failure=r=>/^(gap|.*failed|.*denied|error|offline|overflow|media_skipped|media_timeout|media_pending)$/i.test(r.event);
@@ -1565,7 +1573,8 @@ const sessionNote=cfg.sessionNote||'';
 let legacyDraft='';
 try{legacyDraft=localStorage.getItem(noteKey)||''}catch{}
 const sessionID=cfg.recording||decodeURIComponent(location.pathname.split('/').pop()).split('.')[0];
-const canEdit=/^[a-zA-Z0-9-]{1,100}$/.test(rows[0]?.workspace)&&/^\d{8}-\d{6}-\d{6}-[a-zA-Z0-9-]{1,8}$/.test(sessionID)&&rows.at(-1)?.event==='session_end';
+const noteLink=loggerLink(rows[0]?.workspace,sessionID);
+const canEdit=Boolean(noteLink)&&rows.at(-1)?.event==='session_end';
 function noteState(){
  el('noteButton').classList.toggle('filled',!!(sessionNote||legacyDraft));
  el('noteButton').title=sessionNote?'View or edit session notes':'Add session notes';
@@ -1587,7 +1596,7 @@ function openNotes(){
 el('noteButton').onclick=el('editNote').onclick=openNotes;
 el('cancelNote').onclick=()=>el('notes').close();
 el('saveNote').onclick=()=>{
- if(canEdit)location.href='qlabshowlogger://note/'+rows[0].workspace+'/'+sessionID;
+ if(canEdit)location.href=noteLink;
 };
 noteState();
 loadView();filter();tab(false,true);

@@ -2,6 +2,25 @@
 PAGES=('show','notes','time','projection','volume','ab')
 import secrets,time
 from collections import deque
+from pathlib import Path
+
+
+def media_target(current, requested):
+    # Use only the directory reported by QLab, never a client-supplied directory.
+    message='Choose a regular file in the current media folder. Set other folders in QLab.'
+    if not isinstance(current,str) or not isinstance(requested,str):
+        raise ValueError(message)
+    parent=Path(current).parent
+    if not parent.is_absolute() or parent==parent.parent or '..' in parent.parts:
+        raise ValueError(message)
+    try:
+        for entry in parent.iterdir():
+            if str(entry)==requested and not entry.is_symlink() and entry.is_file():
+                return str(entry)
+    except OSError:
+        pass
+    raise ValueError(message)
+
 
 class Access:
     def __init__(self,prefs):
