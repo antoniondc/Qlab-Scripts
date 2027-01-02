@@ -1,15 +1,21 @@
-[Início](Home)  ›  [Índice](Contents)
+[Início](/Qlab-Scripts/pt/docs/Home/) › [Sumário](/Qlab-Scripts/pt/) › Desenvolvimento
 
-# ⚙️ Ordem de prioridade das configurações
+# ⚙️ Prioridade das configurações
 
-Quando uma opção usa um inicializador compartilhado, o primeiro valor aplicável tem prioridade.
+Para chaves usando um inicializador compartilhado, o primeiro valor aplicável ganha.
 
-1. Valor explícito no Recall, inclusive `false`, `0` e `""`.
-2. Entrada de `WORKSPACE_DEFAULTS` com tipo compatível e o ID do workspace atual.
-3. Valor padrão da biblioteca em [Valores padrão](Defaults).
+1. Atribuições de chamadas explícitas, incluindo `false`, `0` e `""`.
+2. Um item `WORKSPACE_DEFAULTS` digitado com o ID workspace.
+3. O retorno da biblioteca em [Applescript Utilities](/Qlab-Scripts/pt/docs/Utilities/).
 
-O Add Cue herda `TARGET_LIST_NAME` do workspace. O padrão `""` mantém a lista atual. Os Recalls Switch List Cue 1 a 7 definem `""` explicitamente para usar o índice.
+Veja [Criar um Recall](/Qlab-Scripts/pt/docs/Creating-a-Recall/) para um exemplo preset.
 
-O perfil opcional de desenvolvimento segue o formato `{wsID, {{"LEVEL_POPUP", false}}}`. Use o ID real capturado. Um valor incompatível pode causar erro. Há um editor para usuários [previsto no roteiro](Roadmap). A biblioteca não percorre todas as cues Memo a cada GO.
+## Como o Add Cue escolhe um destino
 
-Mantenha as Notas de configuração distintas dos metadados do script e do estado, como os campos de restauração usados pelo [Move to Cut List](Move-to-Cut-List).
+Em **Add Cue - Audio**, `--set TARGET_LIST_NAME to ""` é comentado. O Recall deixa o destino desativado, por isso o Utilities verifica o perfil workspace e volta para `""` (a lista atual).
+
+Se o workspace definir `TARGET_LIST_NAME` para `"Show"`, o Recall inalterado usa **Show**. Descomentário `set TARGET_LIST_NAME to ""` para forçar a lista atual. Sem um cancelamento workspace, ambos os casos usam a lista atual.
+
+O perfil opcional do desenvolvedor tem o formulário `{wsID, {{"LEVEL_POPUP", false}}}`. Forneça o ID capturado real. Um valor incompatível pode levantar um erro. Não há nenhuma verificação geral do Memo em cada GO.
+
+Mantenha as Notas de configuração distintas dos metadados do script e do estado, tais como os campos de restauração usados pelo [Move to Cut List](/Qlab-Scripts/pt/docs/Move-to-Cut-List/).

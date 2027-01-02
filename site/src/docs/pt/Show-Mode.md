@@ -1,58 +1,66 @@
-[Início](Home)  ›  [Scripts](Scripts)
+[Início](/Qlab-Scripts/pt/docs/Home/) › [Scripts](/Qlab-Scripts/pt/docs/Scripts/) › [Visualização](/Qlab-Scripts/pt/docs/Scripts/#visualização)
 
 # 👁️ Show Mode
 
-## Verificação antes do espetáculo no QLab 5
-
-Return confirma Enter Show Mode. Escape cancela. Ao sair, o script pula a verificação e envia a configuração do playhead em segundo plano.
-
-Antes de entrar em Show Mode, confira quantas cues estão com erro ou desarmadas. Compare os níveis atuais e salvos dos patches, confira os mutes e verifique se o roteamento de saída corresponde à cue Memo Output channel count. Confirme o áudio na mesa de som. Para pular essa verificação, defina `SHOW_MODE_CHECK` como false.
-
-Requer Utilities 1.18.0 ou posterior, ShowControl.py, Python 3 e acesso OSC local pela porta TCP 53000.
-
-Alterna o workspace ativo entre Show Mode e Edit Mode.
-
-`QLab 5` · `v1.2.1` · [Sem classificação](Compatibility)
-
-| Antes de executar | Configuração |
-| --- | --- |
-| 🎯 Escopo | Workspace em primeiro plano no QLab 5 |
-| ▶️ Acionamento | [Show Mode](Recalls) |
-| ⚙️ Run in separate process | true |
-| 📦 Requisitos | Consulte a tabela de implementação de cada versão do QLab abaixo. |
+Alternar entre Edit Mode e Show Mode com uma revisão opcional pré-voo.
 
 ## 🚀 Início rápido
 
-1. Pare a reprodução do ensaio e confirme que o workspace desejado está em primeiro plano.
-2. Execute o Recall para alternar os modos. Execute-o novamente para retornar à edição.
+**Seleção** — O workspace em primeiro plano. Não é preciso selecionar cues.
 
-> ⚠️ A troca de modo ignora a política de execução habitual para permitir o retorno ao Edit Mode.
+> [!WARNING]
+> A troca de modo ignora a regra normal de execução para permitir o retorno ao Edit Mode.
 
+1. Reprodução de ensaio Stop.
+2. A partir da execução do Edit Mode **Show Mode**, rever os controlos e confirmar a entrada.
+3. Execute novamente para retornar à edição.
+
+**Resultado esperado**
+
+O workspace entra em Show Mode após a confirmação e retorna para Edit Mode sem outro pré-voo.
+
+## Como funciona
+
+O interruptor de modo ignora a política de execução normal para que você possa retornar à edição. Ambas as versões podem relatar as cues quebrado e desarmado. O QLab 5 adiciona informações do patch quando disponíveis.
+
+## 🧪 Exemplos e configuração
+
+### Rever a apresentação antes da entrada
+
+Em um workspace de ensaio, [duplique o Recall](/Qlab-Scripts/pt/docs/Recalls/#personalizar-um-preset) **Show Mode**. **Script** aba, edite estas configurações acima da chamada da biblioteca. Remova o `--` principal das atribuições comentadas e compile a cópia.
+
+```applescript
+set SHOW_MODE_CHECK to true
+```
+
+Na janela de pré- voo, prima Escape para cancelar ou Voltar para confirmar. No QLab 5, compare os níveis ao vivo e salvos, mude e roteie com o **Output channel count** Memo. Verifique o som na secretária. Ajustar a bandeira para falso pula o pré- voo.
+
+## 🔗 Recall
+
+[Show Mode](https://github.com/antoniondc/Qlab-Scripts/blob/master/Scripts/Recall%20Script/Show%20Mode.applescript) pode voltar para Edit Mode enquanto o workspace está em Show Mode.
+
+## Solução de problemas
+
+**Os níveis QLab 5 não estão disponíveis.** Verifique ShowControl.py, Python 3 e porta local OSC TCP 53000. Verifique os níveis manualmente. O comando playhead separado usa a porta UDP local 53535.
+
+## 🛠️ Arquivos de origem e créditos
 
 <details>
-<summary><strong>🔗 Configurações do Recall · 1</strong></summary>
+<summary><strong>Ver arquivos de origem, créditos e caminhos de instalação</strong></summary>
 
-| Código | Política | Valores explícitos |
-| --- | --- | --- |
-| [Show Mode](https://github.com/antoniondc/Qlab-Scripts/blob/master/Scripts/Recall%20Script/Show%20Mode.applescript) | Herdado | Por omissão da biblioteca ou script |
-
-</details>
-
-<details>
-<summary><strong>🛠️ Implementação e requisitos</strong></summary>
-
-| Código | Versão | Processo separado | Permissões | Dependências |
-| --- | --- | --- | --- | --- |
-| [QLab 5](https://github.com/antoniondc/Qlab-Scripts/blob/master/Scripts/V5/View/Show%20Mode.applescript) | 1.2.1 | true | Automação (QLab), controle local do OSC | Applescript Utilities.scpt 1.18.0+ |
+| Origem | Plataforma | Arquivo instalado |
+|---|---|---|
+| [Show Mode](https://github.com/antoniondc/Qlab-Scripts/blob/master/Scripts/V4/View/Show%20Mode.applescript) | QLab 4.7+ | `View/Show Mode.scpt` |
+| [Show Mode](https://github.com/antoniondc/Qlab-Scripts/blob/master/Scripts/V5/View/Show%20Mode.applescript) | QLab 5 | `View/Show Mode.scpt` |
 
 Créditos · Antonio Nunes
 
-Arquivo instalado · `View/Show Mode.scpt`
-
 </details>
 
-## 🔗 Veja também
+## Scripts relacionados
 
-[Jump to End](Jump-to-End) · [Navigate Cues](Navigate-Cues) · [Switch List Cue](Switch-List-Cue) · [Undo Go](Undo-Go)
+[Jump to End](/Qlab-Scripts/pt/docs/Jump-to-End/) · [Navigate Cues](/Qlab-Scripts/pt/docs/Navigate-Cues/) · [Switch List Cue](/Qlab-Scripts/pt/docs/Switch-List-Cue/) · [Undo Go](/Qlab-Scripts/pt/docs/Undo-Go/)
 
-[Executar scripts](Running-Scripts) · [Configuração](Configuration) · [Solução de problemas](Troubleshooting) · [Contribuir](Contributing)
+---
+
+[Referência de scripts](/Qlab-Scripts/pt/docs/Scripts/) · [Personalizar um preset](/Qlab-Scripts/pt/docs/Recalls/#personalizar-um-preset) · [Solução de problemas](/Qlab-Scripts/pt/docs/Recovery/) · [Compatibilidade](/Qlab-Scripts/pt/docs/Compatibility/)

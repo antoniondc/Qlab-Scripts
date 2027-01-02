@@ -1,67 +1,71 @@
-[Início](Home)  ›  [Scripts](Scripts)
+[Início](/Qlab-Scripts/pt/docs/Home/) › [Scripts](/Qlab-Scripts/pt/docs/Scripts/) › [Ferramentas](/Qlab-Scripts/pt/docs/Scripts/#ferramentas)
 
 # 🛠️ Sanitize Q Name
 
-Remova extensões de arquivo dos nomes das cues e, se quiser, renumere as cues.
-
-`QLab 4` `QLab 5` · `v2.4.1` · [Sem classificação](Compatibility)
-
-| Antes de executar | Configuração |
-| --- | --- |
-| 🎯 Escopo | Nomes derivados de arquivos |
-| ▶️ Acionamento | [Sanitize Q Name](Recalls) · Somente em Edit Mode |
-| ⚙️ Run in separate process | true |
-| 📦 Requisitos | Consulte a tabela de implementação de cada versão do QLab abaixo. |
+Transforme as etiquetas cue derivadas de arquivos em nomes legíveis.
 
 ## 🚀 Início rápido
 
-1. Selecione uma amostra como `01_Rain.wav`. Verifique a lista de extensões e os interruptores de normalização.
-2. Execute a limpeza e compare espaçamento, case e numeração com o original.
+**Seleção** — Cues com nome de exibição. Comece com uma cópia chamada **01_RAIN__LOOP.wav**.
 
-> ⚠️ Deixe a renumeração opcional desativada se outro sistema depender dos números das cues.
+> [!WARNING]
+> Não ative a renumeração opcional se outro sistema depender dos números das cues.
 
+1. Aplicar as configurações abaixo e executar **Sanitize Q Name**.
+2. Verifique o nome e o número resultantes.
+
+**Resultado esperado**
+
+O exemplo torna-se **Rain Loop** e mantém o seu número cue.
+
+## Como funciona
+
+O programa remove as extensões que seguem reconhecidas e substitui os sublinhados por espaços. A passagem de formatação opcional capitaliza cada palavra. Uma etapa de renumeração separada pode adicionar prefixos e sufixos.
+
+## 🧪 Exemplos e configuração
+
+### Limpar os nomes sem renumeração
+
+Em um workspace de ensaio, [duplique o Recall](/Qlab-Scripts/pt/docs/Recalls/#personalizar-um-preset) **Sanitize Q Name**. **Script** aba, edite estas configurações acima da chamada da biblioteca. Remova o `--` principal das atribuições comentadas e compile a cópia.
+
+```applescript
+set FORBIDDEN_EXTENSIONS to {".wav", ".mp3", ".mp4"}
+set REMOVE_DOUBLE_SPACES to true
+set REMOVE_LEADING_NUMBERS to true
+set NORMALIZE_TO_LOWER to true
+set ADD_PREFIX_SUFFIX to false
+```
+
+Para preservar a capitalização, como **DJ**, defina `NORMALIZE_TO_LOWER` para `false`. Mantenha `ADD_PREFIX_SUFFIX` desligado para pular o passo de renumeração. Se ativado, `APPLY_TO` escolhe `"q name"` ou `"q number"`.
+
+## 🔗 Recall
+
+**Modo de execução** — Apenas Edit Mode.
+
+Fonte do Recall · [Sanitize Q Name](https://github.com/antoniondc/Qlab-Scripts/blob/master/Scripts/Recall%20Script/Sanitize%20Q%20Name.applescript)
+
+## Solução de problemas
+
+**Resta uma extensão.** Verifique se o sufixo inclui seu ponto principal e ocorre no final do nome da exibição.
+
+## 🛠️ Arquivos de origem e créditos
 
 <details>
-<summary><strong>🔗 Configurações do Recall · 1</strong></summary>
+<summary><strong>Ver arquivos de origem, créditos e caminhos de instalação</strong></summary>
 
-| Código | Política | Valores explícitos |
-| --- | --- | --- |
-| [Sanitize Q Name](https://github.com/antoniondc/Qlab-Scripts/blob/master/Scripts/Recall%20Script/Sanitize%20Q%20Name.applescript) | Somente em Edit Mode | Por omissão da biblioteca ou script |
-
-</details>
-
-<details>
-<summary><strong>⚙️ Configuração</strong></summary>
-
-[Padrões da biblioteca](Configuration) para as chaves partilhadas. Um programa ou Recall pode sobrescrevê- las. Verifique a predefinição acima antes de editar.
-
-| Chave | Valor da biblioteca | Objecto |
-| --- | --- | --- |
-| `FORBIDDEN_EXTENSIONS` | `{".aaf", ".mp4", ".mov"}` | Sufixos do nome do arquivo a remover |
-| `NORMALIZE_TO_LOWER` | `true` | Converter nomes para minúsculas |
-| `REMOVE_DOUBLE_SPACES` | `true` | Reduzir espaços consecutivos a um único espaço |
-| `REMOVE_LEADING_NUMBERS` | `true` | Remover prefixos numéricos |
-| `ADD_PREFIX_SUFFIX` | `false` | Aplicar texto de nomeação adicional |
-| `APPLY_TO` | `"q number"` | Campo da cue a modificar |
-
-</details>
-
-<details>
-<summary><strong>🛠️ Implementação e requisitos</strong></summary>
-
-| Código | Versão | Processo separado | Permissões | Dependências |
-| --- | --- | --- | --- | --- |
-| [QLab 4](https://github.com/antoniondc/Qlab-Scripts/blob/master/Scripts/V4/Tools/Sanitize%20Q%20Name.applescript) | 2.4.1 | true | Automação (QLab) | Applescript Utilities.scpt 1.11.0+, Renumber select cues.scpt (optional) |
-| [QLab 5](https://github.com/antoniondc/Qlab-Scripts/blob/master/Scripts/V5/Tools/Sanitize%20Q%20Name.applescript) | 2.4.1 | true | Automação (QLab) | Applescript Utilities.scpt 1.11.0+, Renumber select cues.scpt (optional) |
+| Origem | Plataforma | Arquivo instalado |
+|---|---|---|
+| [Sanitize Q Name](https://github.com/antoniondc/Qlab-Scripts/blob/master/Scripts/V4/Tools/Sanitize%20Q%20Name.applescript) | QLab 4 | `Tools/Sanitize Q Name.scpt` |
+| [Sanitize Q Name](https://github.com/antoniondc/Qlab-Scripts/blob/master/Scripts/V5/Tools/Sanitize%20Q%20Name.applescript) | QLab 5 | `Tools/Sanitize Q Name.scpt` |
 
 Créditos · Antonio Nunes / Baseado no trabalho de Sam Schloegel
 
-Arquivo instalado · `Tools/Sanitize Q Name.scpt`
-
 </details>
 
-## 🔗 Veja também
+## Scripts relacionados
 
-[Add Section Heading](Add-Section-Heading) · [Clean or Reset Cue Name](Clean-or-Reset-Cue-Name) · [Create Line Check Cues](Create-Line-Check-Cues) · [Move to Cut List](Move-to-Cut-List) · [Renumber select cues](Renumber-select-cues) · [SET COLOR BY TYPE](SET-COLOR-BY-TYPE) · [Show Selection](Show-Selection) · [Speaker Polarity Check](Speaker-Polarity-Check)
+[Add Section Heading](/Qlab-Scripts/pt/docs/Add-Section-Heading/) · [Clean or Reset Cue Name](/Qlab-Scripts/pt/docs/Clean-or-Reset-Cue-Name/) · [Create Line Check Cues](/Qlab-Scripts/pt/docs/Create-Line-Check-Cues/) · [Move to Cut List](/Qlab-Scripts/pt/docs/Move-to-Cut-List/) · [Renumber select cues](/Qlab-Scripts/pt/docs/Renumber-select-cues/) · [SET COLOR BY TYPE](/Qlab-Scripts/pt/docs/SET-COLOR-BY-TYPE/) · [Show Selection](/Qlab-Scripts/pt/docs/Show-Selection/) · [Speaker Polarity Check](/Qlab-Scripts/pt/docs/Speaker-Polarity-Check/)
 
-[Executar scripts](Running-Scripts) · [Configuração](Configuration) · [Solução de problemas](Troubleshooting) · [Contribuir](Contributing)
+---
+
+[Referência de scripts](/Qlab-Scripts/pt/docs/Scripts/) · [Personalizar um preset](/Qlab-Scripts/pt/docs/Recalls/#personalizar-um-preset) · [Solução de problemas](/Qlab-Scripts/pt/docs/Recovery/) · [Compatibilidade](/Qlab-Scripts/pt/docs/Compatibility/)

@@ -1,47 +1,63 @@
-[Início](Home)  ›  [Scripts](Scripts)
+[Início](/Qlab-Scripts/pt/docs/Home/) › [Scripts](/Qlab-Scripts/pt/docs/Scripts/) › [Cue](/Qlab-Scripts/pt/docs/Scripts/#cue)
 
 # 🎬 Cue Adjust Selection
 
-Ajuste em lote as propriedades das cues selecionadas.
-
-`QLab 4` `QLab 5` · `v1.0.1` · [Sem classificação](Compatibility)
-
-| Antes de executar | Configuração |
-| --- | --- |
-| 🎯 Escopo | Seleção em lote |
-| ▶️ Acionamento | [Cue Adjust Selection](Recalls) |
-| ⚙️ Run in separate process | true |
-| 📦 Requisitos | Consulte a tabela de implementação de cada versão do QLab abaixo. |
+Altere uma propriedade através de um lote de cues usando o menu de ajuste.
 
 ## 🚀 Início rápido
 
-1. Duplique as cues de teste e selecione as cópias.
-2. Escolha uma propriedade e uma operação. Compare a primeira e a última cue editada.
+**Seleção** — Pelo menos uma cue. As propriedades disponíveis dependem do tipo de cue.
 
-> ⚠️ Substituir texto ou limpar Notes pode apagar metadados. Salve o texto original primeiro.
+> [!WARNING]
+> Substituir texto ou limpar Notes pode apagar metadados. Salve o texto original antes de prosseguir.
 
+1. Selecione dois testes armados cues.
+2. Execute **Cue Adjust Selection**.
+3. Escolha **Armed**, então **Disarmed**.
+4. Terminar a sessão de ajuste.
+
+**Resultado esperado**
+
+Ambos as cues selecionadas estão desarmados. A cues não selecionado mantém o seu estado.
+
+## Como funciona
+
+O menu pode aplicar várias operações em uma sessão. A opção all-cues expande o escopo para além da seleção original. Faça backup das Notas antes de alterar o texto.
+
+## 🧪 Exemplos e configuração
+
+### Restaurar a seleção de teste
+
+Manter os mesmos dois cues selecionadas. Escolha **Armed** e depois... **Armed** novamente na lista de valores. Confirme ambos os estados no Inspector. Use o menu para escolher Carregar automaticamente ou Continuar o Modo para outras edições.
+
+## 🔗 Recall
+
+**Modo de execução** — Conforme a configuração do workspace.
+
+Fonte do Recall · [Cue Adjust Selection](https://github.com/antoniondc/Qlab-Scripts/blob/master/Scripts/Recall%20Script/Cue%20Adjust%20Selection.applescript)
+
+## Solução de problemas
+
+**O cues inesperado foi alterado.** Verifique se o processamento de todos as cues foi ativado. Restaure o teste workspace antes de continuar.
+
+## 🛠️ Arquivos de origem e créditos
 
 <details>
-<summary><strong>🔗 Configurações do Recall · 1</strong></summary>
+<summary><strong>Ver arquivos de origem, créditos e caminhos de instalação</strong></summary>
 
-| Código | Política | Valores explícitos |
-| --- | --- | --- |
-| [Cue Adjust Selection](https://github.com/antoniondc/Qlab-Scripts/blob/master/Scripts/Recall%20Script/Cue%20Adjust%20Selection.applescript) | Herdado | Por omissão da biblioteca ou script |
-
-</details>
-
-<details>
-<summary><strong>🛠️ Implementação e requisitos</strong></summary>
-
-| Código | Versão | Processo separado | Permissões | Dependências |
-| --- | --- | --- | --- | --- |
-| [QLab 4](https://github.com/antoniondc/Qlab-Scripts/blob/master/Scripts/V4/Cue/Inspector/Cue%20Adjust%20Selection.applescript) | 1.0.1 | true | Automação (QLab) | Applescript Utilities.scpt 1.11.0+ |
-| [QLab 5](https://github.com/antoniondc/Qlab-Scripts/blob/master/Scripts/V5/Cue/Inspector/Cue%20Adjust%20Selection.applescript) | 1.0.1 | true | Automação (QLab) | Applescript Utilities.scpt 1.11.0+ |
+| Origem | Plataforma | Arquivo instalado |
+|---|---|---|
+| [Cue Adjust Selection](https://github.com/antoniondc/Qlab-Scripts/blob/master/Scripts/V4/Cue/Inspector/Cue%20Adjust%20Selection.applescript) | QLab 4 | `Cue/Inspector/Cue Adjust Selection.scpt` |
+| [Cue Adjust Selection](https://github.com/antoniondc/Qlab-Scripts/blob/master/Scripts/V5/Cue/Inspector/Cue%20Adjust%20Selection.applescript) | QLab 5 | `Cue/Inspector/Cue Adjust Selection.scpt` |
 
 Créditos · Desconhecido
 
-Arquivo instalado · `Cue/Inspector/Cue Adjust Selection.scpt`
-
 </details>
 
-[Executar scripts](Running-Scripts) · [Configuração](Configuration) · [Solução de problemas](Troubleshooting) · [Contribuir](Contributing)
+## Scripts relacionados
+
+[QLab Multi Toggle](/Qlab-Scripts/pt/docs/QLab-Multi-Toggle/) · [Set Color](/Qlab-Scripts/pt/docs/Set-Color/)
+
+---
+
+[Referência de scripts](/Qlab-Scripts/pt/docs/Scripts/) · [Personalizar um preset](/Qlab-Scripts/pt/docs/Recalls/#personalizar-um-preset) · [Solução de problemas](/Qlab-Scripts/pt/docs/Recovery/) · [Compatibilidade](/Qlab-Scripts/pt/docs/Compatibility/)

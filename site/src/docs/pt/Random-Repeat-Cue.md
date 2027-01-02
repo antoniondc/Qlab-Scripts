@@ -1,51 +1,76 @@
-[Início](Home)  ›  [Scripts](Scripts)
+[Início](/Qlab-Scripts/pt/docs/Home/) › [Scripts](/Qlab-Scripts/pt/docs/Scripts/) › [SFX Variations](/Qlab-Scripts/pt/docs/Scripts/#variações-do-sfx)
 
 # 🎲 Random Repeat Cue
 
-Inicie e pare a cue de destino em intervalos aleatórios.
-
-`QLab 4` `QLab 5` · `v1.0.1` · [Sem classificação](Compatibility)
-
-| Antes de executar | Configuração |
-| --- | --- |
-| 🎯 Escopo | Cue de reprodução numerada |
-| ▶️ Acionamento | [Random Repeat Cue](Recalls) |
-| ⚙️ Run in separate process | true |
-| 📦 Requisitos | Consulte a tabela de implementação de cada versão do QLab abaixo. |
+Start e parar um número cue em intervalos aleatórios.
 
 ## 🚀 Início rápido
 
-1. Defina `TARGET_CUE_NUMBER` e escolha um `LOOP_COUNT` pequeno.
-2. Defina os intervalos mínimos e máximos de reprodução e parada em milissegundos. Teste com o volume baixo.
+**Seleção** — Uma cue de teste com número exclusivo. A seleção atual é ignorada.
 
-> ⚠️ O script inicia e interrompe o alvo. Evite cues compartilhadas com a sequência ao vivo.
+> [!WARNING]
+> O Recall fornecido não limita as repetições. Ajuste-o antes de usá-lo em um alvo durante o show.
 
+1. Preparar um teste mudo cue numerado **AMB999**.
+2. Configurar o teste finito abaixo antes de acionar o Recall.
+3. Tenha uma maneira de parar tanto o script quanto o alvo antes de começar.
+
+**Resultado esperado**
+
+O teste configurado requer dois ciclos de início e paragem. Observe o estado- alvo durante cada atraso.
+
+## Como funciona
+
+Uma contagem loop de zero, por omissão, repete-se indefinidamente. Parar o alvo sozinho poderá deixar o programa de repetição em execução.
+
+## 🧪 Exemplos e configuração
+
+### Limitar um ensaio a dois ciclos
+
+Em um workspace de ensaio, [duplique o Recall](/Qlab-Scripts/pt/docs/Recalls/#personalizar-um-preset) **Random Repeat Cue**. **Script** aba, edite estas configurações acima da chamada da biblioteca. Remova o `--` principal das atribuições comentadas e compile a cópia.
+
+O Recall original declara apenas o alvo para esta ação. Adicione a declaração `global` extra mostrada aqui para que a implementação possa ler os limites.
+
+```applescript
+global LOOP_COUNT, PLAY_DELAY_MIN_MS, PLAY_DELAY_MAX_MS, STOP_DELAY_MIN_MS, STOP_DELAY_MAX_MS
+set TARGET_CUE_NUMBER to "AMB999"
+set LOOP_COUNT to 2
+set PLAY_DELAY_MIN_MS to 500
+set PLAY_DELAY_MAX_MS to 1000
+set STOP_DELAY_MIN_MS to 1000
+set STOP_DELAY_MAX_MS to 1500
+```
+
+O primeiro intervalo define a espera antes de iniciar. O segundo define a espera antes de parar. Mantenha cada mínimo ou abaixo do máximo. Confirme que o script termina após dois ciclos antes de usar um resultado ao vivo.
+
+## 🔗 Recall
+
+**Modo de execução** — Conforme a configuração do workspace.
+
+Fonte do Recall · [Random Repeat Cue](https://github.com/antoniondc/Qlab-Scripts/blob/master/Scripts/Recall%20Script/Random%20Repeat%20Cue.applescript)
+
+## Solução de problemas
+
+**A reprodução reinicia inesperadamente.** Pare o programa em execução, bem como o alvo. Verifique se a contagem loop atinge a implementação instalada. Zero repete indefinidamente.
+
+## 🛠️ Arquivos de origem e créditos
 
 <details>
-<summary><strong>🔗 Configurações do Recall · 1</strong></summary>
+<summary><strong>Ver arquivos de origem, créditos e caminhos de instalação</strong></summary>
 
-| Código | Política | Valores explícitos |
-| --- | --- | --- |
-| [Random Repeat Cue](https://github.com/antoniondc/Qlab-Scripts/blob/master/Scripts/Recall%20Script/Random%20Repeat%20Cue.applescript) | Herdado | Por omissão da biblioteca ou script |
-
-</details>
-
-<details>
-<summary><strong>🛠️ Implementação e requisitos</strong></summary>
-
-| Código | Versão | Processo separado | Permissões | Dependências |
-| --- | --- | --- | --- | --- |
-| [QLab 4](https://github.com/antoniondc/Qlab-Scripts/blob/master/Scripts/V4/SFX%20Variations/Random%20Repeat%20Cue.applescript) | 1.0.1 | true | Automação (QLab) | Applescript Utilities.scpt 1.11.0+ |
-| [QLab 5](https://github.com/antoniondc/Qlab-Scripts/blob/master/Scripts/V5/SFX%20Variations/Random%20Repeat%20Cue.applescript) | 1.0.1 | true | Automação (QLab) | Applescript Utilities.scpt 1.11.0+ |
+| Origem | Plataforma | Arquivo instalado |
+|---|---|---|
+| [Random Repeat Cue](https://github.com/antoniondc/Qlab-Scripts/blob/master/Scripts/V4/SFX%20Variations/Random%20Repeat%20Cue.applescript) | QLab 4 | `SFX Variations/Random Repeat Cue.scpt` |
+| [Random Repeat Cue](https://github.com/antoniondc/Qlab-Scripts/blob/master/Scripts/V5/SFX%20Variations/Random%20Repeat%20Cue.applescript) | QLab 5 | `SFX Variations/Random Repeat Cue.scpt` |
 
 Créditos · Antonio Nunes
 
-Arquivo instalado · `SFX Variations/Random Repeat Cue.scpt`
-
 </details>
 
-## 🔗 Veja também
+## Scripts relacionados
 
-[Loop Cue](Loop-Cue) · [Shuffles child cues inside a Group](Shuffles-child-cues-inside-a-Group)
+[Loop Cue](/Qlab-Scripts/pt/docs/Loop-Cue/) · [Shuffles child cues inside a Group](/Qlab-Scripts/pt/docs/Shuffles-child-cues-inside-a-Group/)
 
-[Executar scripts](Running-Scripts) · [Configuração](Configuration) · [Solução de problemas](Troubleshooting) · [Contribuir](Contributing)
+---
+
+[Referência de scripts](/Qlab-Scripts/pt/docs/Scripts/) · [Personalizar um preset](/Qlab-Scripts/pt/docs/Recalls/#personalizar-um-preset) · [Solução de problemas](/Qlab-Scripts/pt/docs/Recovery/) · [Compatibilidade](/Qlab-Scripts/pt/docs/Compatibility/)

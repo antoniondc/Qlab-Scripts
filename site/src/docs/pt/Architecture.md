@@ -1,21 +1,18 @@
-[Início](Home)  ›  [Índice](Contents)
+[Início](/Qlab-Scripts/pt/docs/Home/) › [Sumário](/Qlab-Scripts/pt/) › Desenvolvimento
 
 # 🧩 Arquitetura
 
-```mermaid
-flowchart TD
- R["Repository · Scripts"] --> M["Manager"]
- M --> U["Utilities.scpt"]
- M --> C["Compiled implementation"]
- M --> P["Recall source"]
- P -->|import| W["Script Cue in a workspace"]
- W -->|runRecall| U
- U -->|runLinked| C
- C --> Q["QLab workspace by ID"]
-```
+- **Repository · Scripts** → Manager
+- **Manager** → Applescript Utilities.scpt
+- **Manager** → Implementação compilação
+- **Manager** → Recall fonte
+- **Recall source** → importar Script Cue em um workspace
+- **Script Cue in a workspace** → runRecall Applescript Utilities.scpt
+- **Applescript Utilities.scpt** → implementação compilada runLinked
+- **Compiled implementation** → QLab workspace por ID
 
-O Manager combina arquivos comuns com os arquivos da versão principal escolhida. Por exemplo, `Scripts/V5/Cue/Add Cue.applescript` é instalado como `Cue/Add Cue.scpt`. O código do Recall continua editável.
+O Manager combina arquivos comuns e uma árvore de versão principal. Uma fonte como o `Scripts/V5/Cue/Add Cue.applescript` é enviada como `Cue:Add Cue.scpt` dentro da versão selecionada. A fonte do Recall permanece editável.
 
-Ao entrar, o Utilities captura um contexto workspace. Uma chamada ligada passa-o para a implementação, que verifica o maior, workspace e [execution policy](Execution-Modes). Use o workspace capturado para as ações subsequentes. Um segundo workspace pode ganhar foco durante uma janela.
+Ao entrar, o Utilities captura um contexto workspace. Uma chamada ligada passa- a para a implementação, que verifica o maior, workspace e [execution policy](/Qlab-Scripts/pt/docs/Recalls/#edit-mode-e-show-mode). Use o workspace capturado para as ações subsequentes. Um segundo workspace pode ganhar foco durante uma janela.
 
-Ver [Utilities](Utilities), [coding standards](Coding-Standards) e [Manager internals](Building).
+Ver [AppleScript Utilities](/Qlab-Scripts/pt/docs/Utilities/), [coding standards](/Qlab-Scripts/pt/docs/Coding-Standards/) e [Manager internals](/Qlab-Scripts/pt/docs/Manager/).

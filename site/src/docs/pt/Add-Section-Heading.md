@@ -1,68 +1,72 @@
-[Início](Home)  ›  [Scripts](Scripts)
+[Início](/Qlab-Scripts/pt/docs/Home/) › [Scripts](/Qlab-Scripts/pt/docs/Scripts/) › [Ferramentas](/Qlab-Scripts/pt/docs/Scripts/#ferramentas)
 
 # 🛠️ Add Section Heading
 
-Insira uma cue Memo como título de seção.
-
-`QLab 4` `QLab 5` · `v2.3.1` `v2.4.2` · [Sem classificação](Compatibility)
-
-| Antes de executar | Configuração |
-| --- | --- |
-| 🎯 Escopo | Seleção contínua |
-| ▶️ Acionamento | [Add Section Heading](Recalls) |
-| ⚙️ Run in separate process | false |
-| 📦 Requisitos | Consulte a tabela de implementação de cada versão do QLab abaixo. |
+Molde uma seção da lista de cues com Memo cues.
 
 ## 🚀 Início rápido
 
-1. Selecione da primeira à última cue da seção.
-2. Digite o título quando solicitado. Confira se as posições das cues Memo correspondem ao Recall.
+**Seleção** — Um intervalo contínuo de cues na mesma cue list.
 
-> ⚠️ Confira os modos de continuação nas duas extremidades da seleção antes de pressionar GO.
+> [!WARNING]
+> Confira os modos de continuação nas duas extremidades da seleção antes de pressionar GO.
 
+1. Selecione três cues adjacentes.
+2. Execute **Add Section Heading** com as configurações abaixo.
+3. Digite **Act II** quando solicitado.
+
+**Resultado esperado**
+
+Uma Memo é inserida em cada extremidade da seleção. O QLab 4 acrescenta **(START)** e **(END)** para **Act II**. O QLab 5 usa **Act II** para ambos.
+
+![Add Section Heading in use](/Qlab-Scripts/wiki/Imagens/QLab%20GIFs/Gravacao-182657.gif)
+
+## Como funciona
+
+O programa grava o primeiro e últimas cues selecionado antes de inserir qualquer um dos cabeçalhos. Verifique o modo de continuação em cada limite.
+
+## 🧪 Exemplos e configuração
+
+### Marcar os dois extremos de uma cena
+
+Em um workspace de ensaio, [duplique o Recall](/Qlab-Scripts/pt/docs/Recalls/#personalizar-um-preset) **Add Section Heading**. **Script** aba, edite estas configurações acima da chamada da biblioteca. Remova o `--` principal das atribuições comentadas e compile a cópia.
+
+```applescript
+set HEADING_POSITION to "section"
+set SECTION_NAME to "Act II"
+set MEMO_AUTO_CONTINUE to false
+```
+
+Utilização **before** ou **after** em substituição de **section** para um único Memo. Confirme que as cues original mantém a sua ordem. Defina `MEMO_AUTO_CONTINUE` para `true` apenas se os cabeçalhos devem avançar automaticamente.
+
+## 🔗 Recall
+
+**Modo de execução** — Conforme a configuração do workspace.
+
+Fonte do Recall · [Add Section Heading](https://github.com/antoniondc/Qlab-Scripts/blob/master/Scripts/Recall%20Script/Add%20Section%20Heading.applescript)
+
+## Solução de problemas
+
+**Só aparece um Memo.** Verifique a configuração da posição e remova quaisquer marcas de comentários principais da atribuição.
+
+## 🛠️ Arquivos de origem e créditos
 
 <details>
-<summary><strong>🔗 Configurações do Recall · 1</strong></summary>
+<summary><strong>Ver arquivos de origem, créditos e caminhos de instalação</strong></summary>
 
-| Código | Política | Valores explícitos |
-| --- | --- | --- |
-| [Add Section Heading](https://github.com/antoniondc/Qlab-Scripts/blob/master/Scripts/Recall%20Script/Add%20Section%20Heading.applescript) | Herdado | — |
-
-</details>
-
-<details>
-<summary><strong>⚙️ Configuração</strong></summary>
-
-[Padrões da biblioteca](Configuration) para as chaves partilhadas. Um programa ou Recall pode sobrescrevê- las. Verifique a predefinição acima antes de editar.
-
-| Chave | Valor da biblioteca | Objecto |
-| --- | --- | --- |
-| `HEADING_POSITION` | `"section"` | Posição do título da seção |
-| `MEMO_AUTO_CONTINUE` | `false` | Continuar a partir do Memo inserido |
-| `SECTION_NAME` | `"==== New Section ===="` | Texto de cabeçalho sugerido |
-
-</details>
-
-<details>
-<summary><strong>🛠️ Implementação e requisitos</strong></summary>
-
-| Código | Versão | Processo separado | Permissões | Dependências |
-| --- | --- | --- | --- | --- |
-| [QLab 4](https://github.com/antoniondc/Qlab-Scripts/blob/master/Scripts/V4/Tools/Add%20Section%20Heading.applescript) | 2.3.1 | false | Automação (QLab) | Applescript Utilities.scpt 1.11.0+ |
-| [QLab 5](https://github.com/antoniondc/Qlab-Scripts/blob/master/Scripts/V5/Tools/Add%20Section%20Heading.applescript) | 2.4.2 | false | Automação (QLab) | Applescript Utilities.scpt 1.11.0+ |
+| Origem | Plataforma | Arquivo instalado |
+|---|---|---|
+| [Add Section Heading](https://github.com/antoniondc/Qlab-Scripts/blob/master/Scripts/V4/Tools/Add%20Section%20Heading.applescript) | QLab 4 | `Tools/Add Section Heading.scpt` |
+| [Add Section Heading](https://github.com/antoniondc/Qlab-Scripts/blob/master/Scripts/V5/Tools/Add%20Section%20Heading.applescript) | QLab 5 | `Tools/Add Section Heading.scpt` |
 
 Créditos · Antonio Nunes
 
-Arquivo instalado · `Tools/Add Section Heading.scpt`
-
 </details>
 
-## Colocação em QLab 5
+## Scripts relacionados
 
-No Recall, defina `HEADING_POSITION` para `"before"` para uma abertura Memo, `"after"` para um fechamento Memo ou `"section"` para ambos. Remova o `--` líder para ativar a atribuição. Sem posição explícita, V5 envolve a seleção. `SECTION_NAME` fornece o texto inicial e `MEMO_AUTO_CONTINUE` controla a continuação.
+[Clean or Reset Cue Name](/Qlab-Scripts/pt/docs/Clean-or-Reset-Cue-Name/) · [Create Line Check Cues](/Qlab-Scripts/pt/docs/Create-Line-Check-Cues/) · [Move to Cut List](/Qlab-Scripts/pt/docs/Move-to-Cut-List/) · [Renumber select cues](/Qlab-Scripts/pt/docs/Renumber-select-cues/) · [SET COLOR BY TYPE](/Qlab-Scripts/pt/docs/SET-COLOR-BY-TYPE/) · [Sanitize Q Name](/Qlab-Scripts/pt/docs/Sanitize-Q-Name/) · [Show Selection](/Qlab-Scripts/pt/docs/Show-Selection/) · [Speaker Polarity Check](/Qlab-Scripts/pt/docs/Speaker-Polarity-Check/)
 
-## 🔗 Veja também
+---
 
-[Clean or Reset Cue Name](Clean-or-Reset-Cue-Name) · [Create Line Check Cues](Create-Line-Check-Cues) · [Move to Cut List](Move-to-Cut-List) · [Renumber select cues](Renumber-select-cues) · [SET COLOR BY TYPE](SET-COLOR-BY-TYPE) · [Sanitize Q Name](Sanitize-Q-Name) · [Show Selection](Show-Selection) · [Speaker Polarity Check](Speaker-Polarity-Check)
-
-[Executar scripts](Running-Scripts) · [Configuração](Configuration) · [Solução de problemas](Troubleshooting) · [Contribuir](Contributing)
+[Referência de scripts](/Qlab-Scripts/pt/docs/Scripts/) · [Personalizar um preset](/Qlab-Scripts/pt/docs/Recalls/#personalizar-um-preset) · [Solução de problemas](/Qlab-Scripts/pt/docs/Recovery/) · [Compatibilidade](/Qlab-Scripts/pt/docs/Compatibility/)

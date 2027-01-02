@@ -1,109 +1,111 @@
-[Início](Home)  ›  [Índice](Contents)
+[Início](/Qlab-Scripts/pt/docs/Home/) › [Todos os guias](/Qlab-Scripts/pt/) › Recall Scripts
 
-# 🔗 Catálogo de Recalls
+# 🔗 Scripts de Recall
 
-102 predefinições em QLab 4 e 5. Verifique [compatibilidade](Compatibility) antes de [importar](Import).
+A **Recall** é um QLab Script Cue que armazena um preset no seu workspace. Quando você aciona, passa essas configurações para um script instalado no Mac. Por exemplo, **Add Cue - Fade In** e **Add Cue - Fade Out** ambos os uso **Add Cue**, com diferentes níveis e configurações de parada.
 
-| Recall | Função | Chamadas |
-| --- | --- | --- |
-| Add Cue - Arm | Crie uma cue Arm com as opções configuradas. | [Add Cue](Add-Cue) |
-| Add Cue - Audio | Crie uma cue Audio com as opções configuradas. | [Add Cue](Add-Cue) |
-| Add Cue - Camera | Crie uma cue Camera com as opções configuradas. | [Add Cue](Add-Cue) |
-| Add Cue - Devamp | Crie uma cue Devamp com as opções configuradas. | [Add Cue](Add-Cue) |
-| Add Cue - Disarm | Crie uma cue Disarm com as opções configuradas. | [Add Cue](Add-Cue) |
-| Add Cue - Fade In | Crie uma cue Fade para aumentar gradualmente o nível do alvo. | [Add Cue](Add-Cue) |
-| Add Cue - Fade Out | Crie uma cue Fade para reduzir gradualmente o nível do alvo. | [Add Cue](Add-Cue) |
-| Add Cue - Fade | Crie uma cue Fade com as opções configuradas. | [Add Cue](Add-Cue) |
-| Add Cue - GoTo | Crie uma cue GoTo com as opções configuradas. | [Add Cue](Add-Cue) |
-| Add Cue - Group | Crie uma cue Group com as opções configuradas. | [Add Cue](Add-Cue) |
-| Add Cue - Light | Crie uma cue Light com as opções configuradas. | [Add Cue](Add-Cue) |
-| Add Cue - Load | Crie uma cue Load com as opções configuradas. | [Add Cue](Add-Cue) |
-| Add Cue - Memo | Crie uma cue Memo com as opções configuradas. | [Add Cue](Add-Cue) |
-| Add Cue - Mic | Crie uma cue Mic com as opções configuradas. | [Add Cue](Add-Cue) |
-| Add Cue - MIDI File | Crie uma cue MIDI File com as opções configuradas. | [Add Cue](Add-Cue) |
-| Add Cue - MIDI | Crie uma cue MIDI com as opções configuradas. | [Add Cue](Add-Cue) |
-| Add Cue - Network | Crie uma cue Network com as opções configuradas. | [Add Cue](Add-Cue) |
-| Add Cue - Pause | Crie uma cue Pause com as opções configuradas. | [Add Cue](Add-Cue) |
-| Add Cue - Reset | Crie uma cue Reset com as opções configuradas. | [Add Cue](Add-Cue) |
-| Add Cue - Start | Crie uma cue Start com as opções configuradas. | [Add Cue](Add-Cue) |
-| Add Cue - Stop | Crie uma cue Stop com as opções configuradas. | [Add Cue](Add-Cue) |
-| Add Cue - Target | Crie uma cue Target com as opções configuradas. | [Add Cue](Add-Cue) |
-| Add Cue - Text | Crie uma cue Text com as opções configuradas. | [Add Cue](Add-Cue) |
-| Add Cue - Timecode | Crie uma cue Timecode com as opções configuradas. | [Add Cue](Add-Cue) |
-| Add Cue - Video | Crie uma cue Video com as opções configuradas. | [Add Cue](Add-Cue) |
-| Add Cue - Wait | Crie uma cue Wait com as opções configuradas. | [Add Cue](Add-Cue) |
-| Add Cue | Crie uma cue com o tipo, o alvo e a lista configurados. | [Referência](Add-Cue) |
-| Add Section Heading | Insira uma cue Memo como título de seção. | [Add Section Heading](Add-Section-Heading) |
-| Apply Cue Template | Aplique o roteamento de um modelo às cues selecionadas. | [Referência](Apply-Cue-Template) |
-| Media Convert | Converta mídias e extraia faixas individuais para o workspace. | [Media Convert](Media-Convert) |
-| AutoSave | Crie uma cópia de segurança do workspace atual. | [Referência](AutoSave) |
-| Bundle & organize | Copie ou mova os arquivos de mídia do workspace para pastas organizadas. | [Bundle & organize](Bundle-organize) |
-| Clean or Reset Cue Name | Limpe os nomes das cues ou restaure os nomes padrão. | [Clean or Reset Cue Name](Clean-or-Reset-Cue-Name) |
-| Create Line Check Cues | Crie um grupo de teste de saídas de áudio na lista de destino. | [Create Line Check Cues](Create-Line-Check-Cues) |
-| Cue Adjust Selection | Ajuste em lote as propriedades das cues selecionadas. | [Cue Adjust Selection](Cue-Adjust-Selection) |
-| Cue Expiration Status | Consulte o estado do monitor. | [Referência](Cue-Expiration) |
-| Cue Expiration Stop | Pare o monitor. | [Referência](Cue-Expiration) |
-| Devamp Beat Grid | Adicione marcadores de corte em intervalos regulares de batidas. | [Referência](Devamp-Beat-Grid) |
-| Import and export csv | Transfira dados de cues entre o QLab e arquivos de texto delimitado. | [Import and export csv](Import-and-export-csv) |
-| Jump to End | Inicie a reprodução da cue selecionada perto do final. | [Jump to End](Jump-to-End) |
-| Level normalization | Meça a sonoridade e ajuste as cues a uma referência em LUFS. | [Level Normalize](Level-Normalize) |
-| Loop Cue | Repita uma cue indefinidamente ou por um número definido de vezes. | [Loop Cue](Loop-Cue) |
-| Move to Cut List | Mova as cues selecionadas para a lista de cortes e desative seus gatilhos. | [Move to Cut List](Move-to-Cut-List) |
-| Navigate Audio Cue | Selecione as cues que correspondem ao filtro Audio. | [Navigate Cues](Navigate-Cues) |
-| Navigate Broken Cue | Selecione as cues que correspondem ao filtro Broken. | [Navigate Cues](Navigate-Cues) |
-| Navigate Color Cue | Selecione as cues que correspondem ao filtro Color. | [Navigate Cues](Navigate-Cues) |
-| Navigate Loaded Cue | Selecione as cues que correspondem ao filtro Loaded. | [Navigate Cues](Navigate-Cues) |
-| Navigate Output Cue | Selecione as cues que correspondem ao filtro Output. | [Navigate Cues](Navigate-Cues) |
-| Navigate Paused Cue | Selecione as cues que correspondem ao filtro Paused. | [Navigate Cues](Navigate-Cues) |
-| Navigate Running Cue | Selecione as cues que correspondem ao filtro Running. | [Navigate Cues](Navigate-Cues) |
-| Navigate Video Cue | Selecione as cues que correspondem ao filtro Video. | [Navigate Cues](Navigate-Cues) |
-| Navigate | Selecione cues por estado, cor, saída ou alvo em comum. | [Navigate Cues](Navigate-Cues) |
-| Playhead - Next | Avance uma posição. | [Referência](Playhead) |
-| Playhead - Previous | Volte uma posição. | [Referência](Playhead) |
-| Playhead - Selected Cue | Mova o playhead até a cue selecionada. | [Referência](Playhead) |
-| QLab Time & Loops Multi Toggle | Ajuste tempos, repetições, velocidade de reprodução e afinação das cues selecionadas. | [QLab Time & Loops Multi Toggle](QLab-Time-Loops-Multi-Toggle) |
-| Random Repeat Cue | Inicie e pare a cue de destino em intervalos aleatórios. | [Random Repeat Cue](Random-Repeat-Cue) |
-| Re-Target Files | Substitua ou reconecte arquivos de mídia, inclusive por seleção indireta. | [Re-Target Files](Re-Target-Files) |
-| Record_logic | Envie o atalho de gravação para o Logic Pro X e retorne ao QLab. | [Record_logic](Record-logic) |
-| Renumber Select Cues | Renumere as cues selecionadas com zeros à esquerda, prefixos e sufixos configuráveis. | [Renumber select cues](Renumber-select-cues) |
-| Reveal target audio file in finder | Mostre o arquivo da cue no Finder, seguindo um alvo intermediário se necessário. | [Reveal target audio file in finder](Reveal-target-audio-file-in-finder) |
-| Sanitize Q Name | Remova extensões de arquivo dos nomes das cues e, se quiser, renumere as cues. | [Sanitize Q Name](Sanitize-Q-Name) |
-| Save New Version | Salve uma nova versão do workspace com numeração incremental. | [Save New Version](Save-New-Version) |
-| SET COLOR BY TYPE | Atribua cores de acordo com o tipo de cue. | [SET COLOR BY TYPE](SET-COLOR-BY-TYPE) |
-| Set color | Aplique uma cor às cues ou às listas de cues. | [Set Color](Set-Color) |
-| Set level +0 Absolute | Defina o nível como 0 dB. | [Set Level](Set-Level) |
-| Set level +1 | Ajuste o nível em +1 dB. | [Set Level](Set-Level) |
-| Set level +10 | Ajuste o nível em +10 dB. | [Set Level](Set-Level) |
-| Set level +2.5 | Ajuste o nível em +2,5 dB. | [Set Level](Set-Level) |
-| Set level -1 | Ajuste o nível em -1 dB. | [Set Level](Set-Level) |
-| Set level -10 | Ajuste o nível em -10 dB. | [Set Level](Set-Level) |
-| Set level -120 | Defina o nível como -120 dB. | [Set Level](Set-Level) |
-| Set level -2.5 | Ajuste o nível em -2,5 dB. | [Set Level](Set-Level) |
-| Set level delta | Solicite um ajuste relativo em dB. | [Set Level](Set-Level) |
-| Show Logger - Create Marks | Crie marcações a partir do registro. | [Referência](Show-Logger) |
-| Show Logger - Marker | Insira um marcador. | [Referência](Show-Logger) |
-| Show Logger - Report | Abra o relatório. | [Referência](Show-Logger) |
-| Show Logger - Start | Inicie a gravação. | [Referência](Show-Logger) |
-| Show Logger - Status | Confira o estado da gravação. | [Referência](Show-Logger) |
-| Show Logger - Stop | Pare a gravação. | [Referência](Show-Logger) |
-| Show Mode | Alterne o workspace ativo entre Show Mode e Edit Mode. | [Show Mode](Show-Mode) |
-| Show Selection | Selecione listas de cues ou integrantes do elenco e atualize os alvos das cues de controle. | [Show Selection](Show-Selection) |
-| Shuffles child cues inside a Group | Embaralhe as cues de um grupo e configure a reprodução em sequência automática. | [Shuffles child cues inside a Group](Shuffles-child-cues-inside-a-Group) |
-| Skip Disarmed Cues | Envie GO e avance pulando as cues desarmadas. | [Skip Disarmed Cues](Skip-Disarmed-Cues) |
-| SPLIT selected Audio Cue at waveform cursor | Divida a cue de áudio selecionada na posição do cursor da forma de onda. | [SPLIT selected Audio Cue at waveform cursor](SPLIT-selected-Audio-Cue-at-waveform-cursor) |
-| Startup Scripts | Inicie os scripts configurados ou mostre o Memo de configuração. | [Referência](Startup-Scripts) |
-| Switch List Cue 1 | Mude para a lista de cues 1. | [Switch List Cue](Switch-List-Cue) |
-| Switch List Cue 2 | Mude para a lista de cues 2. | [Switch List Cue](Switch-List-Cue) |
-| Switch List Cue 3 | Mude para a lista de cues 3. | [Switch List Cue](Switch-List-Cue) |
-| Switch List Cue 4 | Mude para a lista de cues 4. | [Switch List Cue](Switch-List-Cue) |
-| Switch List Cue 5 | Mude para a lista de cues 5. | [Switch List Cue](Switch-List-Cue) |
-| Switch List Cue 6 | Mude para a lista de cues 6. | [Switch List Cue](Switch-List-Cue) |
-| Switch List Cue 7 | Mude para a lista de cues 7. | [Switch List Cue](Switch-List-Cue) |
-| Switch List Cue | Alterne para uma lista de cues pelo nome ou índice. | [Switch List Cue](Switch-List-Cue) |
-| Toggle Arm | Alterne o estado Arm das cues selecionadas. | [QLab Multi Toggle](QLab-Multi-Toggle) |
-| Toggle Autoload | Alterne Auto-load nas cues selecionadas. | [QLab Multi Toggle](QLab-Multi-Toggle) |
-| Toggle Flag | Alterne a marcação Flag das cues selecionadas. | [QLab Multi Toggle](QLab-Multi-Toggle) |
-| Trim Audio Silence | Detecte e corte o silêncio nas cues de áudio e vídeo selecionadas. | [Trim Audio Silence](Trim-Audio-Silence) |
-| Undo Go | Interrompa a sequência do último GO e cancele os tempos de espera iniciais ativos. | [Undo Go](Undo-Go) |
-| Universal QLab Media Controller | Controle a reprodução no player de mídia selecionado. | [Media player control](Media-player-control) |
-| Update Cue Expiration | Indexe no Memo EXP.CONFIG as cues marcadas com EXP:: TRUE e seus alvos. | [Referência](Cue-Expiration) |
+## 🚀 Início rápido
+
+**Seleção** — Para editar as configurações, selecione o Recall. Para executá-lo, selecione a cue de destino.
+
+1. Abra uma cópia de ensaio salva em Edit Mode. [Install the scripts and import a Recall](/Qlab-Scripts/pt/docs/Installation/#recalls-incorporados-no-qlab) se necessário.
+2. Selecione **Add Cue - Fade Out** e abrir o **Script** tab no Inspector. Encontrar o `set FADE_DURATION to 6`.
+3. Atribua um [keyboard trigger](/Qlab-Scripts/pt/docs/Templates/#atalhos-de-teclado-e-gatilhos) ao Recall. Selecione uma cue de áudio com um alvo de arquivo válido.
+4. Pressione o atalho enquanto a cue de áudio está selecionado. Aceite os seis segundos sugeridos e inspecione o novo Fade.
+
+**Resultado esperado**
+
+O novo Fade visa a cue de áudio. Sua duração é de seis segundos, sua configuração master é -120 dB e **Stop target when done** está ativado. Verifique o modo Fade antes da reprodução. A criação do Fade não inicia o áudio.
+
+![A Recall selected in QLab with its source visible in the Script tab](/Qlab-Scripts/wiki/Imagens/DEMO/07-script.png)
+
+## Como funciona
+
+O workspace mantém o Recall incorporado e seu gatilho. O Mac fornece o script instalado e AppleScript Utilities. Ao mover um show para outro Mac, instale a biblioteca correspondente lá e teste o atalho em uma cópia de ensaio.
+
+Encontrar o presets disponível em cada [script reference page](/Qlab-Scripts/pt/docs/Scripts/). **Presets de Recall** A tabela liga cada nome à sua origem. Compare- a com a cópia no seu workspace se um atalho se comportar de forma diferente do esperado.
+
+## Personalizar um preset
+
+### 🧪 Fazer um Fade Out de dez segundos
+
+1. Duplique **Add Cue - Fade Out** no workspace de ensaio. Nomeie a cópia **Fade Out - 10 seconds** e dar-lhe um atalho diferente.
+2. Abra as cópias **Script** tab. Substitua o `set FADE_DURATION to 6` pela primeira linha abaixo. Encontre a linha `FADE_MODE` comentada e substitua-a pela segunda linha para definir um destino absoluto.
+
+```applescript
+set FADE_DURATION to 10
+set FADE_MODE to "absolute"
+```
+
+3. Mantenha as outras tarefas e a chamada da biblioteca intacta. Compile a cópia e salve o workspace.
+4. Selecione o mesmo cue de áudio e ative o novo atalho. Aceite a duração sugerida. Verifique se há um Fade absoluto de dez segundos para - 120 dB com **Stop target when done** ativado.
+
+O Recall original ainda deve sugerir seis segundos. Se você deixar o `FADE_MODE` comentado, o novo Fade mantém o modo do modelo workspace.
+
+![Recall settings above the call to the installed script](/Qlab-Scripts/wiki/Imagens/Guia%20Recall/EN/02-recall-template.png)
+
+### Escolha uma lista de destino
+
+Em uma cópia de **Add Cue - Start**, encontre a configuração de destino comentada. Remova o `--` principal e use o nome exato de uma lista existente.
+
+```applescript
+set TARGET_LIST_NAME to "Show"
+set CREATE_LIST_IF_MISSING to false
+set ADD_CUE_POPUP to false
+```
+
+Compila a cópia e aciona- a com uma mídia cue selecionada em outra lista. O Start cue deve aparecer em **Show** e alvo da mídia selecionada. Um destino em falta para a operação. Use o `set TARGET_LIST_NAME to ""` para forçar a lista atual. Comentando a atribuição permite que um padrão workspace faça efeito.
+
+## Edit Mode e Show Mode
+
+Verifique o modo de execução na página de referência do script antes de atribuir um atalho ao vivo.
+
+| Modo | O que esperar |
+|---|---|
+| Apenas para Edit Mode | Use o Recall enquanto programa. **Add Cue - Fade Out** é um exemplo. |
+| Edit Mode ou Show Mode | O Recall pode ser executado em qualquer um dos modos. Teste o seu efeito antes de usá-lo durante um desempenho. |
+| Conforme a configuração do workspace | O Recall deixa a decisão do modo para as configurações de execução compartilhada. |
+
+Para restringir uma cópia ao Edit Mode, procure o `global SHOW_NOTIFICATIONS, EDIT_ONLY` e habilite o `set EDIT_ONLY to true` abaixo dele. Uma política de execução explícita pode substituir esta opção. Teste a cópia em ambos os modos. O [Show Mode](/Qlab-Scripts/pt/docs/Show-Mode/) tem uma verificação separada para que você possa sempre voltar a editar.
+
+## Matriz de áudio
+
+Use o [Set Level](/Qlab-Scripts/pt/docs/Set-Level/) para alterar o ganho diretamente. Use o [Add Cue](/Qlab-Scripts/pt/docs/Add-Cue/) para criar um Fade que muda o ganho durante a reprodução.
+
+### 🧪 Baixar a cue master em 2,5 dB
+
+Mude as saídas para o teste. Numa cópia de **Set level delta**, substitua as configurações existentes por esses valores.
+
+```applescript
+set LEVEL_MATRIX_LIST to {{0, 0}}
+set LEVEL_DB to -2.5
+set RELATIVE_MODE to true
+set LEVEL_POPUP to false
+```
+
+Compile a cópia. Selecione uma cue de áudio com o seu master a −10 dB e desencadeie a cópia uma vez. O master deve ler −12,5 dB. Reset para −10 dB antes de comparar os dois modos.
+
+| Configuração | Efeito | Resultado |
+|---|---|---|
+| `RELATIVE_MODE` definido para `true` | Subtrair 2,5 dB | −12,5 dB |
+| `RELATIVE_MODE` definido para `false` | Substituir o nível por −2,5 dB | −2,5 dB |
+
+> [!WARNING]
+> Neste exemplo, o ajuste absoluto aumenta o master em 7,5 dB. Confira o resultado antes de liberar as saídas.
+
+`{{0, 0}}` aborda o master. Para alterar os dois primeiros níveis de entrada juntos, use `{{1, 0}, {2, 0}}` em uma cue com ambas as entradas. Verifique as dimensões patch e matriz primeiro. Para um Fade, use `FADE_MODE` em vez de `RELATIVE_MODE`.
+
+## Proteja suas alterações
+
+Mantenha uma cópia do código Recall personalizado antes de substituir o presets. No QLab 5, reveja as diferenças no Manager antes de usar **Update All**. **Protect** aplica-se ao caminho Recall em workspaces. Em QLab 4, compare o código incorporado com o preset instalado e reaplique manualmente suas alterações.
+
+## Solução de problemas
+
+| Sintomas | O que verificar |
+|---|---|
+| O atalho cria uma cue no lugar errado | Verifique a cue, o nome do destino e a janela de destino selecionados. |
+| Uma nova configuração não tem efeito | Verifique se existe um `--` inicial ou uma atribuição posterior para a mesma variável. Compile a cópia correta e verifique seu atalho. |
+| O Recall funciona em outro Mac | Verifique a versão instalada do QLab, biblioteca e helpers necessários neste Mac. |
+| O Recall pára de funcionar no Show Mode | Verifique primeiro o modo do preset. Ensaie quaisquer alterações antes de usar o atalho ao vivo. |
+
+[Referência de scripts](/Qlab-Scripts/pt/docs/Scripts/) · [Atualizar um show](/Qlab-Scripts/pt/docs/Installation/#atualizar-um-show) · [Recuperação e solução de problemas](/Qlab-Scripts/pt/docs/Recovery/)

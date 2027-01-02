@@ -1,51 +1,62 @@
-[Início](Home)  ›  [Scripts](Scripts)
+[Início](/Qlab-Scripts/pt/docs/Home/) › [Scripts](/Qlab-Scripts/pt/docs/Scripts/) › [Cue](/Qlab-Scripts/pt/docs/Scripts/#cue)
 
 # 🎬 Skip Disarmed Cues
 
-Envie GO e avance pulando as cues desarmadas.
-
-`QLab 4` `QLab 5` · `v1.5` `v1.6` · [Sem classificação](Compatibility)
-
-| Antes de executar | Configuração |
-| --- | --- |
-| 🎯 Escopo | Posição de reprodução |
-| ▶️ Acionamento | [Skip Disarmed Cues](Recalls) |
-| ⚙️ Run in separate process | true |
-| 📦 Requisitos | Consulte a tabela de implementação de cada versão do QLab abaixo. |
+Enviar GO e avançar passado desarmadas cues na lista atual.
 
 ## 🚀 Início rápido
 
-1. Em uma lista isolada, coloque uma cue desarmada após um Memo inofensivo e posicione o cursor de reprodução no Memo.
-2. Execute o Recall uma vez e confira a nova posição do cursor.
+**Seleção** — A cue list ativa e a posição do playhead. No primeiro teste, vincule a seleção à reprodução.
 
-> ⚠️ O script envia GO. O cursor de reprodução pode estar em outra posição que a seleção. Evite atribuir ao mesmo atalho outra ação que envie GO.
+> [!WARNING]
+> O script envia GO. A posição do playhead pode diferir da seleção atual. Evite associar o mesmo atalho a outra ação que também envie GO.
 
+1. Coloque um Memo armado, um Memo desarmado e outro Memo armado em uma lista de testes.
+2. Defina o playhead no primeiro.
+3. Execute **Skip Disarmed Cues** Uma vez.
+
+**Resultado esperado**
+
+O primeiro Memo corre. A travessia salta o Memo desarmado e pára na próxima entrada armada.
+
+## Como funciona
+
+O QLab 4 move a seleção após o GO. O QLab 5 lê e move diretamente a posição de reprodução. Com a seleção independente, a cue e o playhead destacados podem diferir.
+
+## 🧪 Exemplos e configuração
+
+### Verifique um playhead independente
+
+Numa cópia de ensaio, desvincule a seleção e reprodução. Repita o teste de três memorandos e compare ambos os indicadores. No QLab 4 restaure a seleção ligada antes de confiar no próximo GO.
+
+## 🔗 Recall
+
+**Modo de execução** — Conforme a configuração do workspace.
+
+Fonte do Recall · [Skip Disarmed Cues](https://github.com/antoniondc/Qlab-Scripts/blob/master/Scripts/Recall%20Script/Skip%20Disarmed%20Cues.applescript)
+
+## Solução de problemas
+
+**Dois cues correr inesperadamente.** Remova qualquer ligação GO duplicada do gatilho e verifique as configurações de auto-continuação e auto-seguimento.
+
+## 🛠️ Arquivos de origem e créditos
 
 <details>
-<summary><strong>🔗 Configurações do Recall · 1</strong></summary>
+<summary><strong>Ver arquivos de origem, créditos e caminhos de instalação</strong></summary>
 
-| Código | Política | Valores explícitos |
-| --- | --- | --- |
-| [Skip Disarmed Cues](https://github.com/antoniondc/Qlab-Scripts/blob/master/Scripts/Recall%20Script/Skip%20Disarmed%20Cues.applescript) | Herdado | Por omissão da biblioteca ou script |
-
-</details>
-
-<details>
-<summary><strong>🛠️ Implementação e requisitos</strong></summary>
-
-| Código | Versão | Processo separado | Permissões | Dependências |
-| --- | --- | --- | --- | --- |
-| [QLab 4](https://github.com/antoniondc/Qlab-Scripts/blob/master/Scripts/V4/Cue/Inspector/Basics/Skip%20Disarmed%20Cues.applescript) | 1.5 | true | Automação (QLab) | Applescript Utilities.scpt 1.9.0+ |
-| [QLab 5](https://github.com/antoniondc/Qlab-Scripts/blob/master/Scripts/V5/Cue/Inspector/Basics/Skip%20Disarmed%20Cues.applescript) | 1.6 | true | Automação (QLab) | Applescript Utilities.scpt 1.9.0+ |
+| Origem | Plataforma | Arquivo instalado |
+|---|---|---|
+| [Skip Disarmed Cues](https://github.com/antoniondc/Qlab-Scripts/blob/master/Scripts/V4/Cue/Inspector/Basics/Skip%20Disarmed%20Cues.applescript) | QLab 4 | `Cue/Inspector/Basics/Skip Disarmed Cues.scpt` |
+| [Skip Disarmed Cues](https://github.com/antoniondc/Qlab-Scripts/blob/master/Scripts/V5/Cue/Inspector/Basics/Skip%20Disarmed%20Cues.applescript) | QLab 5 | `Cue/Inspector/Basics/Skip Disarmed Cues.scpt` |
 
 Créditos · Mic Pool / Refactorado por Antonio Nunes
 
-Arquivo instalado · `Cue/Inspector/Basics/Skip Disarmed Cues.scpt`
-
 </details>
 
-## 🔗 Veja também
+## Scripts relacionados
 
-[QLab Multi Toggle](QLab-Multi-Toggle) · [Re-Target Files](Re-Target-Files) · [Reveal target audio file in finder](Reveal-target-audio-file-in-finder) · [Set Color](Set-Color)
+[QLab Multi Toggle](/Qlab-Scripts/pt/docs/QLab-Multi-Toggle/) · [Re-Target Files](/Qlab-Scripts/pt/docs/Re-Target-Files/) · [Reveal target audio file in finder](/Qlab-Scripts/pt/docs/Reveal-target-audio-file-in-finder/) · [Set Color](/Qlab-Scripts/pt/docs/Set-Color/)
 
-[Executar scripts](Running-Scripts) · [Configuração](Configuration) · [Solução de problemas](Troubleshooting) · [Contribuir](Contributing)
+---
+
+[Referência de scripts](/Qlab-Scripts/pt/docs/Scripts/) · [Personalizar um preset](/Qlab-Scripts/pt/docs/Recalls/#personalizar-um-preset) · [Solução de problemas](/Qlab-Scripts/pt/docs/Recovery/) · [Compatibilidade](/Qlab-Scripts/pt/docs/Compatibility/)

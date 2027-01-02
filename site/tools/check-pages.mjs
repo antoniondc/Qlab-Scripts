@@ -5,6 +5,22 @@ for(const file of readdirSync('dist',{recursive:true}).filter(p=>p.endsWith('ind
  pages.set('/Qlab-Scripts/'+file.slice(0,-10),html)
 }
 const errors=new Set()
+// English guides and their Portuguese counterparts share technical examples.
+for(const name of readdirSync('src/wiki')){
+ if(!name.endsWith('.md')||name==='Contents.md')continue
+ const en=readFileSync('src/wiki/'+name,'utf8').replace(/^---[\s\S]*?\n---\n/,'')
+ const pt=readFileSync('src/docs/pt/'+name,'utf8')
+ for(const [label,pattern] of Object.entries({
+  examples:/```[\s\S]*?```|`[^`\n]+`/g,
+  versions:/\b\d+\.\d+\.\d+\b/g,
+  alerts:/^> \[!\w+\]/gm,
+  sections:/^#{2,6} /gm,
+  media:/!\[[^\]]*\]\([^)]+\)/g
+ })){
+  const values=text=>JSON.stringify((text.match(pattern)||[]).map(v=>v.replace(/^!\[[^\]]*\]/,'')))
+  if(values(en)!==values(pt))errors.add(name+' translation mismatch in '+label)
+ }
+}
 const base='/Qlab-Scripts/'
 const oldIndex=base+'docs/Contents/'
 if(!pages.get(oldIndex)?.includes('content="0;url='+base+'"'))errors.add('Missing Contents redirect')

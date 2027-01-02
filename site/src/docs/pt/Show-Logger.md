@@ -1,154 +1,204 @@
-[Scripts](Scripts) → Ferramentas → Show Logger
+[Início](/Qlab-Scripts/pt/docs/Home/) › [Scripts](/Qlab-Scripts/pt/docs/Scripts/) › [Ferramentas](/Qlab-Scripts/pt/docs/Scripts/#ferramentas)
 
-Use o Show Logger para revisar ensaios, comparar a duração das cenas ou investigar uma cue que não disparou. O gravador acompanha um workspace pelo UUID. O relatório HTML exibe os eventos gravados sem reproduzir áudio nem enviar comandos ao espetáculo.
+# 🛠️ Show Logger
 
-## Gravar uma primeira sessão
+Grave um ensaio, compare os horários da cena e investigue uma cue perdido sem repetir a mídia.
 
-1. Salve o workspace no QLab 5. Ative o acesso OSC View no Mac local. O gravador se conecta a `127.0.0.1` pela porta TCP `53000`. Verifique se o Python 3.9 ou posterior está disponível.
-2. Na pasta `Tools/QLabLogger` da cópia local do projeto, execute `Instalar.command`. Mantenha a pasta Scripts no lugar. Com o workspace em primeiro plano, execute `Configurar Workspace.command` uma vez. O instalador cria uma lista de cues **Show Logger** ou preserva a lista existente com esse nome.
-3. Execute **Show Logger - Start**. Durante o ensaio, dispare uma cue conhecida e execute **Report**. Confira o GO e a atividade esperada da cue. Uma conexão ativa confirma apenas a comunicação.
-4. Execute **Marker** na mudança de cena. Use **Status** para atualizar o resumo da sessão. Execute **Stop** e aguarde os arquivos HTML e CSV de tempos na pasta **Show Logs** ao lado do projeto salvo.
-5. Abra o HTML. Replay começa em pausa. Pressione **K** para reproduzir e clique em **Sequence** para abrir **Timeline** e examinar os eventos.
+## 🚀 Início rápido
 
-### Cues do operador
+**Seleção** — Um workspace salvo no QLab 4.7 ou 5. Instale o runtime correspondente e habilite o acesso local OSC View.
 
-| Cue do Show Logger | Quando usar |
-| --- | --- |
-| Start | Inicie a gravação antes da primeira ação que deseja analisar. |
-| Marker | Registre um ponto com nome. Para reutilizar um nome, defina `LOG_LABEL` em uma cópia do Recall Marker. |
-| Create Marks | Crie cues de marcador numeradas com antecedência. Use a opção de pares para medir seções. |
-| Status | Atualize o grupo Show Log e as cues Memo de cada sessão, inclusive das gravações anteriores. |
-| Report | Gere uma prévia durante a gravação ou exporte a última sessão quando o gravador estiver parado. |
-| Stop | Solicite o encerramento. Aguarde o fim da gravação antes de mover os arquivos. |
+> [!WARNING]
+> Os relatórios podem conter detalhes do workspace e notas privadas da sessão. Revise-os antes de compartilhar.
 
-**Status altera o workspace.** O comando identifica o grupo pelo número de cue `LOG.History`, mesmo que você o mova ou renomeie. Reserve esse número para o grupo. Na ausência dele, Status cria o grupo em **Script Files** e, se necessário, cria a lista. Evite listas duplicadas com esse nome. Atualizações posteriores reutilizam o Memo da sessão e preservam o nome da cue Status. A ferramenta [Show Selection](Show-Selection) usa `CAST.Current` para Current Cast.
+1. Salve o workspace no QLab 4.7 ou QLab 5. Habilite o acesso ao OSC View no Mac local. O gravador se conecta ao `127.0.0.1` sobre a porta TCP `53000`. Verifique se Python 3.9 ou posterior está disponível.
+2. Escolha um método de instalação. Com o [Manager](/Qlab-Scripts/pt/docs/Manager/), instale o tempo de execução da sua versão QLab a partir do repositório completo. Para uma instalação independente do QLab 5, use o `Tools/QLabLogger/Instalar.command`. Mantenha as instalações gerenciadas sob o Manager. Para o auxiliar QLab 5, com o workspace na frente, execute o `Configurar Workspace.command` na pasta Registrador uma vez. Ele cria o **Show Logger** listar e preservar uma lista existente desse nome.
+3. Executar **Show Logger - Start**. Durante o ensaio, desencadeie uma cue conhecido e corra **Report**. Verifique para o GO e a atividade cue esperada. Uma conexão só confirma a comunicação.
+4. Executar **Marker** em uma mudança de cena. Use **Status** para atualizar o resumo da sessão. Executar **Stop** e esperar pelo HTML final e timing CSV em **Show Logs** ao lado do projeto salvo.
+5. Abre o HTML. A repetição começa pausada. Carregue em **K** para jogar, então clique **Sequence** para abrir **Timeline** Inspeccionar os eventos subjacentes.
 
-O título do Memo mostra `YY/MM/DD - HH:MM:SS` e a duração arredondada para cima. As linhas do relatório preservam os milissegundos. Use **SHOW START** e **SHOW END** para medir o espetáculo dentro de uma gravação mais longa. Combine **Act 1 START** e **Act 1 END** para medir esse trecho. Repita os mesmos nomes nas demais sessões para comparar tempos. Sem um marcador de início correspondente, a duração fica indeterminada.
+**Resultado esperado**
 
-### Alternativa terminal
+O relatório HTML e o temporizador CSV aparecem em **Show Logs** ao lado do projeto após a finalização. Verifique um evento gravado, não apenas a conexão.
 
-Executar o `Iniciar.command`, selecione o workspace e digite uma nota seguida do Return para adicionar um marcador. Pressione Control+C para terminar. Para um workspace protegido, execute o seguinte na pasta de ferramentas e digite o código de acesso na linha de comandos oculta.
+## Como funciona
 
-```sh
-python3 logger.py --workspace UUID --passcode
+O gravador segue um workspace por UUID. O replay HTML exibe eventos gravados sem enviar comandos para QLab.
+
+## 🧪 Exemplos e configuração
+
+### Medir a duração de uma cena com dois marcadores
+
+Em um workspace de ensaio, [duplique o Recall](/Qlab-Scripts/pt/docs/Recalls/#personalizar-um-preset) **Show Logger - Marker**. **Script** aba, edite estas configurações acima da chamada da biblioteca. Remova o `--` principal das atribuições comentadas e compile a cópia.
+
+```applescript
+set LOG_ACTION to "marker"
+set LOG_LABEL to "Act 1 START"
 ```
 
-Para captura opcional MIDI, listar entradas com `swift midi.swift` e passar o índice escolhido para o gravador com `--midi 0` para a primeira entrada.
+Utilização **Show Logger - Marker**. Duplique o Recall configurado e alterar o segundo rótulo para `"Act 1 END"`. Ativar o par nos limites da cena e, em seguida, gerar um relatório. Comparar a seção medida entre as corridas.
+
+**Status escreve para o workspace.** Ele localiza o grupo pelo número cue `LOG.History` mesmo que você o mova ou mude o nome. Mantenha esse número único. Se o grupo estiver faltando, o status cria- o em **Script Files**, criando a lista se necessário. Evite listas duplicadas com esse nome. As atualizações repetidas reutilizam o Memo da sessão e deixam o nome do Estado cue intacto. A ferramenta [Show Selection](/Qlab-Scripts/pt/docs/Show-Selection/) separada usa o `CAST.Current` para o elenco atual.
+
+Um título de memorando mostra `YY/MM/DD - HH:MM:SS` com duração arredondada. As linhas de relatório retêm milissegundos. Use **SHOW START** e **SHOW END** para medir o desempenho dentro de uma gravação mais longa. **Act 1 START** com **Act 1 END** para medir essa seção. Reutilizar rótulos entre as execuções para comparar splits. Um início de partida em falta deixa a duração desconhecida.
+
+### Alternativa pelo Terminal
+
+Para uma sessão sem o operador cues, abra o `Tools/QLabLogger/Iniciar.command`, selecione o workspace e digite uma nota seguida do Return para adicionar um marcador. Verifique se um teste cue produz eventos de início e paragem. Pressione Control+C para terminar. Olhe para **Show Logs** ao lado do projeto, ou `~/Documents/QLab Logs` se esse destino não estiver disponível. Para um workspace protegido, execute o seguinte da pasta de ferramentas e digite o código de acesso na linha de comandos oculta.
+
+```sh
+python3 Engine/logger.py --workspace UUID --passcode
+```
+
+Para captura opcional MIDI, listar entradas com `swift Native/midi.swift` e passar o índice escolhido para o gravador com `--midi 0` para a primeira entrada.
 
 ## Reveja a gravação
 
-Clique em **Sequence** no Replay ou em **Events** na Timeline detalhada para alternar as visualizações. A aba **Timeline** mostra a sequência filtrada em ordem cronológica. **Triggers** reúne os comandos gravados, como GO, mensagens de gatilhos e cues de controle compatíveis. O gatilho por si só não identifica quem apertou o botão. **Workspace** exibe a hierarquia salva das cues quando disponível.
+O botão principal é lido **Sequence** em Repetir e **Events** na linha do tempo detalhada. Clique nele para alternar as vistas. **Timeline** tab segue a sequência filtrada em ordem de tempo. **Triggers** isola as ações gravadas, como GO, aciona as mensagens e o controle elegível cues quando disponível. Um gatilho sozinho não pode estabelecer quem carregou em um botão. **Workspace** mostra a hierarquia cue gravada quando disponível.
 
-![Segundo GO e áudio em execução no Replay](/Imagens/Screenshots/show-logger-replay.png)
+![Replay with the second GO and active audio in the example session](/Qlab-Scripts/wiki/Imagens/Screenshots/show-logger-replay.png)
 
-### Linha do Tempo e Eventos
+### Timeline e Events
 
-O título **Timeline** acima de **Events** identifica a tabela detalhada. Leia em conjunto o número do evento, a hora local em formato de 24 horas, o tempo decorrido, a origem, o evento, a cue e os detalhes. Um GO pode iniciar uma cue de controle com uma cue de áudio como alvo. Confira os eventos `cue/start` e `cue/stop` da própria cue de áudio. Uma mudança do cursor só indica onde a próxima cue foi posicionada. As cues esmaecidas estão desarmadas. Em sessões antigas, associações de marcadores classificadas como prováveis são estimativas.
+A **Timeline** a seguir para cima **Events** identifica a tabela detalhada. Leia o número do evento, relógio local de 24 horas, tempo decorrido, fonte, evento, cue e detalhes juntos. A GO pode iniciar um controle cue que tem como alvo uma cue de áudio- Procurem a cue de áudioA própria `cue/start` e `cue/stop` verificar a sua atividade notificada. A playhead A mudança só lhe diz onde se encontra a próxima cue foi posicionado. cues As associações de marcadores mais antigas rotuladas como prováveis são estimativas.
 
-![Timeline com o botão Events e as cues em ordem cronológica](/Imagens/Screenshots/show-logger-timeline.png)
+![Timeline with the Events button and chronological cue activity](/Qlab-Scripts/wiki/Imagens/Screenshots/show-logger-timeline.png)
 
-| Preset | O que verificar |
-| --- | --- |
-| Essential | Marcos do espetáculo, ações principais, início e fim de cues Wait |
-| Media | Atividade e alvos das cues de mídia |
-| Controls | Cues e comandos de operação do espetáculo |
-| Diagnostics | Estado do gravador e eventos de conexão |
-| All | Todos os eventos, inclusive mensagens técnicas |
+| Predefinição | Use-o para inspecionar |
+|---|---|
+| Essencial | Mostrar os marcos, as ações- chave e o Wait inicia e pára |
+| Mídia | Atividade e objectivos dos meios de comunicação social |
+| Controlos | Cues e comandos que operam o show |
+| Diagnósticos | Eventos de saúde e conexão do gravador |
+| Tudo | O fluxo completo de eventos, incluindo mensagens técnicas |
 
-As duas visualizações compartilham os filtros e o modo compacto. Refine cada preset por origem, evento, tipo de cue ou texto. Quando há armazenamento local, o navegador lembra as escolhas por preset. Clique na contagem de **Events** para voltar a All. O total inclui todos os eventos correspondentes, mesmo durante o carregamento em lotes. O modo compacto fixa a altura das linhas e oculta controles extras. Restaure os controles para expandir o texto selecionado ou escolher outra lista do workspace.
+Ambas as visões compartilham filtros e modo compacto. Estreite um preset por fonte, evento, tipo de cue ou texto de pesquisa. O navegador se lembra das opções por preset onde o armazenamento local está disponível. Clique no **Events** contagem para retornar a Tudo. A contagem mostra todos os eventos correspondentes imediatamente, mesmo enquanto a tabela carrega linhas em lotes. O modo compacto mantém linhas em uma altura fixa e esconde controles extras. Restaure controles para expandir o texto selecionado ou escolha uma lista workspace manualmente.
 
 ### Navegação
 
-| Gesto | Timeline detalhada | Replay |
-| --- | --- | --- |
-| ← / → | Marcador anterior ou seguinte, inclusive de PANIC e falhas | GO anterior ou seguinte |
-| ↑ / ↓ | Percorrer as linhas visíveis | Percorrer os registros individuais |
-| Space ou K | — | Reproduzir ou pausar |
-| J / L | — | Voltar ou avançar dois segundos |
-| Shift + ← / → | — | Reduzir ou aumentar a velocidade |
-| Shift + arrastar o controle | Selecionar um intervalo de tempo | Selecionar um intervalo de tempo |
-| Shift + Option + arrastar | Ajustar a seleção aos eventos | Mover devagar para aumentar a precisão |
-| Shift + clique duplo no controle | Limpar o intervalo | Limpar o intervalo |
+| Gestura | Linha de Tempo Detalhada | Repetir |
+|---|---|---|
+| ← / → | Previous ou próximo pino, incluindo pinos de pânico e falha | Previous ou GO seguinte |
+| ↑ / ↓ | Passo através de linhas visíveis | Passo através de entradas individuais |
+| Espaço ou K | — | Reproduzir ou pausar |
+| J / L | — | Para trás ou para a frente dois segundos |
+| Shift + ← / → | — | Diminuir ou aumentar a velocidade |
+| Shift-drag na barra deslizante | Selecione um intervalo de tempo | Selecione um intervalo de tempo |
+| Shift + Opção-drag | Ajustar a seleção para eventos | Mova-se lentamente para posicionamento preciso |
+| Shift-duplo-clique na barra deslizante | Limpar o intervalo | Limpar o intervalo |
 
-Passe o ponteiro sobre marcadores próximos para escolher pelo nome e horário. Clique duas vezes no controle deslizante ou na duração da sessão para digitar o tempo decorrido ou a hora local dentro dos limites exibidos. Ao soltar o controle, Replay retoma a reprodução se ela estava ativa ou permanece em pausa.
+Passe por cima de pinos próximos para escolher um pelo nome e hora. Clique duas vezes na barra deslizante ou duração da sessão para inserir o tempo decorrido ou local dentro dos limites exibidos. Esfregando durante o currículo de reprodução quando você libera a barra. Esfregando enquanto pausada mantém a repetição pausada.
 
-Na tabela detalhada, use Shift + clique ou arraste para selecionar um intervalo. Command + clique alterna linhas individuais. Command + A seleciona as linhas visíveis. Escape limpa a seleção sem mudar a posição. Command + Z desfaz alterações nos filtros e na seleção. Shift + Command + Z refaz essas alterações.
+Na tabela detalhada, clique em Shift ou arraste para selecionar um intervalo e clique em Comando para alternar linhas individuais. Comando+A seleciona linhas visíveis. Escape limpa a seleção mantendo o tempo atual. Comando+Z desfaz o filtro e as alterações de seleção. Shift+Command+Z refaz.
 
-### Ler o workspace
+### Ler o Workspace
 
-Os contadores GO e PANIC refletem as ações gravadas. A barra lateral acompanha o áudio ativo ou interrompido recentemente. **◆ Playhead** indica a última posição informada, **GO** marca o último GO e **▶** indica atividade. Se não houver posição registrada, o playhead pode ser desconhecido. Auto acompanha a lista relevante. Use o menu para inspecionar outra lista.
+Os contadores GO e PANIC seguem as ações gravadas. A barra lateral rastreia o áudio ativo e parou recentemente. **◆ Playhead** identifica a última posição comunicada, **GO** marca o último GO e **▶** mostra a atividade. Se nenhuma posição foi gravada, o playhead pode ser desconhecido. Auto segue a lista de cues. Use o menu lista para inspecionar uma lista diferente.
 
-Leia os campos na ordem das cues, de Number, Type, Cue e Target até Pre Wait, Duration, Post Wait e Continue. O recuo indica o grupo. A cor e o sombreamento das cues desarmadas refletem a versão salva. A seta para baixo indica auto-continue e a seta com bandeira indica auto-follow. O sinal ≈ indica duração aproximada, ∞ indica reprodução infinita e um traço indica valor indisponível.
+Ler o número, tipo, cue, destino, pré- espera, duração, pós- espera e continuar na ordem cue. A indentação mostra o membro do grupo. As cores Cue e o sombreamento desarmado reflectem a versão gravada. Uma seta para baixo significa auto- continuação e uma seta marcada significa seguir automaticamente. Uma duração aproximada carrega o valor . A reprodução infinita usa o valor . E os valores indisponível usam um traço.
 
-### Cues de grupo
+### Cues Group
 
-![Cinco modos de grupo, cues filhas, alvos salvos e playhead no workspace de demonstração](/Imagens/Screenshots/show-logger-workspace.png)
+![Five group modes with their child cues, saved targets and playhead in a demo workspace](/Qlab-Scripts/wiki/Imagens/Screenshots/show-logger-workspace.png)
 
-Clique na linha de um Group para recolher ou expandir as cues filhas. Com a linha em foco, use Return ou Space. O contorno delimita o grupo inteiro. **Continue** mostra o modo salvo junto à seta de continuação. **Target** mostra referências a cues e arquivos. Compare os dois grupos azuis do exemplo.
+Clique em uma linha Group para colapsar ou expandir seus filhos. Com a linha focada, use Return ou Space. O contorno envolve todo o grupo. **Continue** mostra o modo de grupo salvo ao lado de qualquer seta de continuação. **Target** fica disponível para cue e referências de arquivos. Compare os dois grupos azuis no exemplo.
 
-| Modo | Contorno | O que acontece ao pressionar GO |
-| --- | --- | --- |
-| Timeline | Verde, reto | As cues filhas começam juntas, respeitando as esperas. |
-| Playlist | Laranja, reto | As cues filhas seguem a ordem e as configurações da Playlist. |
-| Start first and enter | Azul, arredondado | A primeira cue filha inicia e o playhead entra no grupo. |
-| Start first | Azul, reto | A primeira cue filha inicia e o playhead avança para depois do grupo. |
-| Start random | Roxo, reto | O QLab escolhe uma cue filha ao acaso. |
+| Modo | Contorno | O que acontece em GO |
+|---|---|---|
+| Linha temporal | Verde, quadrado | As cues filhas começam juntas, sujeitas à espera. |
+| Lista de Reprodução | Laranja, quadrada | As cues filhas reproduzem em sequência de acordo com as configurações da lista de reprodução. |
+| Start primeiro e digite | Azul, arredondado | A primeira criança começa e o playhead se move para o grupo. |
+| Start primeiro | Azul, quadrado | O primeiro filho começa e o playhead passa pelo grupo. |
+| Start aleatório | Roxo, quadrado | QLab escolhe uma criança aleatoriamente. |
 
-Replay acompanha os eventos gravados sem executar a lógica de Playlist nem fazer outro sorteio. Consulte a [referência de Group cues do QLab](https://qlab.app/docs/v5/fundamentals/group-cues/).
+Repetir os eventos gravados. Ele não executa a lógica da lista de reprodução ou desenha uma nova escolha aleatória. Veja o [QLab Group cue reference](https://qlab.app/docs/v5/fundamentals/group-cues/).
 
-Relatórios antigos podem não registrar os modos dos grupos. **Mode unknown** indica essa ausência. Em arquivos reconstruídos, **≈** indica que os salvamentos anterior e posterior registram o mesmo modo para o mesmo ID de cue. Ainda pode ter ocorrido uma alteração nesse intervalo.
+Relatos mais antigos podem não ter modos de grupo. **Mode unknown** preserva essa incerteza. Nos arquivos reconstruídos, **≈** antes de um modo indicar os valores correspondentes para o mesmo ID cue nas gravações ao redor. Uma mudança entre essas gravações permanece possível.
 
-**Só há acesso às alterações salvas.** Passe o ponteiro sobre o UUID do workspace para conferir a origem e o horário. Na exportação final, o logger lê os projetos salvos e as cópias compatíveis localmente. Procura o mesmo ID de workspace em **Backups** e na pasta **… backups** do projeto. Usa a versão válida mais recente até o início da sessão e as revisões válidas durante a sessão. A data de modificação aproxima o momento da alteração. Não é possível recuperar edições não salvas nem eventos ausentes do playhead. Por isso, duas gravações do mesmo espetáculo podem mostrar listas diferentes.
+**Apenas as alterações salvas estão disponíveis.** Passe sobre o workspace UUID para verificar a origem e a hora. Na exportação final, o registrador lê projetos salvos compatíveis e backups offline. Ele verifica **Backups** e do projeto **… backups** pasta para os IDs workspace correspondentes. Ele usa a versão mais recente elegível no início ou antes do início da sessão e revisões elegíveis durante a sessão. Tempos de modificação do arquivo aproximados quando as alterações entraram em vigor. Edições não salvas e eventos playhead ausentes não podem ser recuperados. Duas gravações de uma mostra podem, portanto, exibir cue lists diferentes.
 
-A captura ao vivo e a pesquisa automática do projeto usam o QLab 5. Para reconstruir um relatório de uma gravação SQLite arquivada, forneça explicitamente um projeto QLab 3, 4 ou 5. Preservar o relatório original antes de reexportar.
+Use o tempo de execução correspondente QLab 4.7 ou QLab 5 para captura ao vivo. Para reconstruir um relatório de uma gravação SQLite arquivada, forneça um projeto QLab 3, 4 ou 5 gravado explicitamente. Preservar o relatório original antes de reexportar.
 
 ```sh
-python3 logger.py --export "/path/to/session.sqlite" --workspace-file "/path/to/show.qlab5"
+python3 Engine/logger.py --export "/path/to/session.sqlite" --workspace-file "/path/to/show.qlab5"
 ```
 
 ## Investigar uma interrupção
 
-Clique em **Failures** para isolar os registros sinalizados. Passe o ponteiro sobre o contador para ver os tempos de fila, inicialização e escrita. As faixas vermelhas marcam interrupções e não podem ser arrastadas. Enquanto o estado gravado for incerto, Replay escurece e exibe um aviso listrado com um ponto de interrogação.
+Clique **Failures** para isolar entradas marcadas. Passe sobre o balcão para fila, inicialização e gravação de timings. Bandas vermelhas marcam intervalos de interrupção e não podem ser arrastadas. Replay dims e mostra um aviso listrado com um ponto de interrogação enquanto o estado gravado é incerto.
 
-| Indicação | O que verificar em seguida |
-| --- | --- |
-| gap or offline | Localize a última resposta e a próxima conexão. A lacuna, isoladamente, não comprova uma falha do QLab. |
-| overflow | Verifique se houve perda de registros. Considere incompletas as contagens desse intervalo. |
-| denied or failed operation | Leia os detalhes do evento e verifique a permissão ou a operação indicada. |
-| media_skipped, media_timeout or media_pending | Confira a disponibilidade dos metadados do alvo. Confirme a reprodução pelos eventos da cue. |
-| PANIC | Examine a ação e as paradas seguintes. PANIC pode ter sido intencional. |
+| Provas | O que verificar a seguir |
+|---|---|
+| gap ou offline | Localize a última resposta e a próxima conexão. Uma lacuna sozinha não pode estabelecer uma falha QLab. |
+| transbordar | Verifique se há registros perdidos. Trate as contagens de eventos nesse intervalo como incompletas. |
+| operação negada ou falhada | Leia os detalhes do evento e verifique a permissão ou operação aí nomeada. |
+| media_skipped, media_timeout ou media_pending | Verifique se os metadados de destino estavam disponíveis. Confirme a reprodução separadamente usando eventos cue. |
+| PANIC | Inspecione a ação e as paradas seguintes. O PANIC pode ser intencional. |
 
-Para um teste reprodutível, registre as versões QLab e macOS, resultado esperado, sintoma observado, tempo decorrido e marcador mais próximo. Mude para **All** e salve as linhas imediatamente antes e após o incidente. Mantenha a gravação original para comparação.
+Para um teste reprodutível, registrar as versões QLab e macOS, resultado esperado, sintoma observado, tempo decorrido e marcador mais próximo. **All** e salve as linhas imediatamente antes e depois do incidente. Mantenha a gravação original para comparação.
 
-Quando uma paragem tem um início correspondente, a Linha de Tempo detalhada mostra o intervalo decorrido e o número da linha inicial. Este intervalo inclui quaisquer pausas. Use os Controlos ou Tudo para inspeccionar cues não- média. Uma paragem isolada não distingue um fim natural de uma interrupção manual.
+Quando uma paragem tem um início correspondente, a Linha de Tempo detalhada mostra o intervalo decorrido e o número da linha inicial. Este intervalo inclui quaisquer pausas. Use os Controlos ou Tudo para inspecionar cues não- média. Uma paragem isolada não distingue um fim natural de uma interrupção manual.
 
 ## Histórico e exportações
 
-Clique em **QLab Show Logger** no breadcrumb para o histórico local agrupado por projeto. Clique no nome do projeto para as gravações do show. O histórico mostra uma contagem de falhas apenas quando positivo. A ligação UUID pode abrir o projeto através do lançador instalado. **Opening a workspace may automatically trigger cues.** Verifique o caminho antes de confirmar ou pressione Escape para cancelar.
+Clique **QLab Show Logger** no breadcrumb para o histórico local agrupado por projeto. Clique no nome do projeto para as gravações do show. O histórico mostra uma contagem de falhas somente quando positivo. O link UUID pode abrir o projeto através do lançador instalado. **Abrir um workspace pode ativar automaticamente o cues.** Verifique o caminho antes de confirmar ou pressione Escape para cancelar.
 
-Mantenha um item de histórico para começar a selecionar, então arraste entre os itens. O Shift- click seleciona um intervalo e o Command- click alterna os itens. Use o comando + A ou o controle de seleção para toda a lista. Escape limpa a seleção. A barra de ferramentas de exportação permanece disponível brevemente após a deseleção. Escolha **Combined** para um resultado ou **Individual** para sessões separadas.
+Mantenha um item de histórico para começar a selecionar, então arraste entre os itens. O Shift- click seleciona um intervalo e o Command- click alterna os itens. Use o comando + A ou o controle de seleção para toda a lista. Escape limpa a seleção. A barra de ferramentas de exportação permanece disponível brevemente após a deseleção. Escolha **Combined** para uma saída ou **Individual** para sessões separadas.
 
-Use o **Export** numa sessão para escolher os dados de que necessita. O Timing CSV resume as divisões. O CSV completo preserva os detalhes dos eventos, incluindo o estado armado e as associações inferidas. Um campo armado em branco significa desconhecido. O JSON mantém os dados estruturados. O QLab Media Log estima o uso dos media da atividade gravada.
+Utilização **Export** Em uma sessão para escolher os dados que você precisa. Timing CSV resume splits. CSV completo preserva detalhes de eventos, incluindo estado armado e associações inferidas. Um campo armado em branco significa desconhecido. JSON mantém dados estruturados. QLab Media Log estima o uso de mídia da atividade gravada.
 
 ### Notas da sessão
 
-Execute **Show Logger - Stop** fora de Show Mode. Ao terminar a gravação e a exportação, escolha **Save** ou **Skip**. Escape pula a nota. Show Mode sempre oculta essa pergunta. Para desativá-la nos demais modos, defina `ASK_FOR_NOTES` como `false` em `~/Library/Application Support/QLab Show Logger/exports.json`. O padrão é true.
+Executar **Show Logger - Stop** fora do Show Mode. Uma vez que a gravação e exportação terminar, o lançador oferece **Save** ou **Skip**. Escape ignora a nota. O Show Mode sempre suprime este prompt. Para desativá-lo em outro lugar, defina `ASK_FOR_NOTES` para `false` no `~/Library/Application Support/QLab Show Logger/exports.json`. Esta configuração é por omissão true.
 
-Clique no balão de texto em Replay, Timeline ou no histórico para ler a nota. **Edit in database** abre o editor nativo no Mac da gravação. Salve até 3.000 caracteres ou apague o texto e salve para excluir a nota. Recarregue o HTML. Notas antigas salvas apenas no navegador aparecem como rascunhos no navegador original. Copie-as para o editor nativo para transferi-las.
+Use a bolha de fala em Replay, Timeline ou histórico para ler uma nota. **Edit in database** abre o editor nativo no Mac de gravação. Salve até 3.000 caracteres ou limpe o texto e salve para excluí-lo. Recarregue o HTML após salvar. As notas somente do navegador Previous aparecem como rascunhos em seu navegador original. Copie-os para o editor nativo para transferi-los.
 
-O banco SQLite interno guarda a nota separadamente dos eventos. Ao salvar, o sistema também atualiza o HTML correspondente e a exportação SQLite existente. Para ler a nota em outro computador, copie o HTML atualizado. Cópias já compartilhadas não mudam automaticamente. Se o destino estava indisponível, exporte novamente a partir do SQLite.
+A gravação interna do SQLite armazena a nota separadamente dos eventos. Salvando também atualiza a exportação de HTML e SQLite existente. Copie o HTML atualizado para leitura offline em outro computador. Cópias compartilhadas anteriormente não atualizam automaticamente. Reexportar do SQLite para produzir um novo relatório se um destino estiver offline.
 
-**Privacidade** — O HTML e o SQLite incluem a nota salva mesmo com a opção de PDF desativada. Confira o conteúdo antes de compartilhar.
+**Privacy** — O HTML e o SQLite contêm a nota salva mesmo quando a opção PDF está desligada. Verifique seu conteúdo antes de compartilhar.
 
 ### Produção PDF
 
-Abra **Export**, escolha todos os eventos, os filtros atuais ou as linhas selecionadas e, se quiser, inclua notas de produção. Clique em **Print / Save PDF** e escolha **Save as PDF**. Desative cabeçalhos e rodapés do navegador para omitir o caminho local. As notas exclusivas do PDF ficam nesta aba e são perdidas ao recarregar. As contagens e os marcadores respeitam a seleção. A integridade do gravador e a duração das interrupções abrangem toda a sessão.
+Abra **Export**, escolha todos os eventos, filtros atuais ou linhas selecionadas, em seguida, adicione notas de produção opcionais **Print / Save PDF** e escolher **Save as PDF** na janela de impressão. Desligue os cabeçalhos e rodapés do navegador para omitir o caminho local. As notas de produção só em PDF permanecem nesta página e são perdidas ao recarregar. As contas e marcadores seguem o escopo selecionado. Os comprimentos de saúde e interrupção do gravador descrevem toda a sessão.
 
-O tempo de execução vive em `~/Library/Application Support/QLab Show Logger/`. Defina `EXPORT_SQLITE` ou `EXPORT_JSONL` para true em `exports.json` antes de Relatório ou Stop para cópias adicionais. Gravações SQLite Internas permanecem sob `Sessions/<UUID>/Recordings` para recuperação, mesmo quando a exportação SQLite está desligada.
+O tempo de execução vive em `~/Library/Application Support/QLab Show Logger/`. Defina `EXPORT_SQLITE` ou `EXPORT_JSONL` como verdadeiro em `exports.json` antes de Reportar ou Stop para cópias adicionais. As gravações internas do SQLite permanecem sob `Sessions/<UUID>/Recordings` para recuperação, mesmo quando a exportação SQLite está desligada.
 
-Reveja os arquivos antes de compartilhar. Os relatórios podem conter caminhos locais, identificadores, notas de operador e cues salvos que nunca foram executados. A repetição visual não requer a mídia original.
+Reveja os arquivos antes de compartilhar. Os relatórios podem conter caminhos locais, identificadores, notas de operador e cues salvo que nunca foi executado. A repetição visual não requer a mídia original.
 
 
-## Instalação do Manager
+## 🔗 Presets de Recall
 
-Use o Manager 0.1.25 com o repositório completo. O tempo de execução é gerenciado na biblioteca; Sessões existentes e exportações personalizadas.json são preservadas. QLab 5 somente; configure OSC e teste o gravador por workspace.
+| Recall | Ação | Modo de execução | Configurações predefinidas |
+| --- | --- | --- | --- |
+| [Show Logger - Create Marks](https://github.com/antoniondc/Qlab-Scripts/blob/master/Scripts/Recall%20Script/Show%20Logger%20-%20Create%20Marks.applescript) | Crie marcadores numerados ou pares cronometrados. | Apenas para Edit Mode | `LOG_ACTION="create_marks"`<br>`LOG_LABEL=""` |
+| [Show Logger - Marker](https://github.com/antoniondc/Qlab-Scripts/blob/master/Scripts/Recall%20Script/Show%20Logger%20-%20Marker.applescript) | Inserir um evento com nome. | Edit Mode ou Show Mode | `LOG_ACTION="marker"`<br>`LOG_LABEL="Marcador"` |
+| [Show Logger - Report](https://github.com/antoniondc/Qlab-Scripts/blob/master/Scripts/Recall%20Script/Show%20Logger%20-%20Report.applescript) | Antever ou exportar uma gravação. | Edit Mode ou Show Mode | `LOG_ACTION="report"`<br>`LOG_LABEL=""` |
+| [Show Logger - Start](https://github.com/antoniondc/Qlab-Scripts/blob/master/Scripts/Recall%20Script/Show%20Logger%20-%20Start.applescript) | Comecem a gravar. | Edit Mode ou Show Mode | `LOG_ACTION="start"`<br>`LOG_LABEL=""` |
+| [Show Logger - Status](https://github.com/antoniondc/Qlab-Scripts/blob/master/Scripts/Recall%20Script/Show%20Logger%20-%20Status.applescript) | Atualizar os Memos da sessão. | Edit Mode ou Show Mode | `LOG_ACTION="status"`<br>`LOG_LABEL=""` |
+| [Show Logger - Stop](https://github.com/antoniondc/Qlab-Scripts/blob/master/Scripts/Recall%20Script/Show%20Logger%20-%20Stop.applescript) | Finalize a sessão e escreva relatórios. | Edit Mode ou Show Mode | `LOG_ACTION="stop"`<br>`LOG_LABEL=""` |
+
+## Solução de problemas
+
+**O relatório não contém eventos cue.** Verifique o acesso de visualização UUID, OSC selecionado e o tempo de execução para a versão QLab ativa. Teste um GO conhecido antes de gravar um ensaio completo.
+
+## 🛠️ Arquivos de origem e créditos
+
+<details>
+<summary><strong>Ver arquivos de origem, créditos e caminhos de instalação</strong></summary>
+
+| Origem | Plataforma | Arquivo instalado |
+|---|---|---|
+| [Show Logger](https://github.com/antoniondc/Qlab-Scripts/blob/master/Scripts/V4/Tools/Show%20Logger.applescript) | QLab 4.7+ | `Tools/Show Logger.scpt` |
+| [Show Logger](https://github.com/antoniondc/Qlab-Scripts/blob/master/Scripts/V5/Tools/Show%20Logger.applescript) | QLab 5 | `Tools/Show Logger.scpt` |
+
+Créditos · Antonio Nunes
+
+</details>
+
+## Scripts relacionados
+
+[Show Selection](/Qlab-Scripts/pt/docs/Show-Selection/) · [Show Mode](/Qlab-Scripts/pt/docs/Show-Mode/)
+
+---
+
+[Referência de scripts](/Qlab-Scripts/pt/docs/Scripts/) · [Personalizar um preset](/Qlab-Scripts/pt/docs/Recalls/#personalizar-um-preset) · [Solução de problemas](/Qlab-Scripts/pt/docs/Recovery/) · [Compatibilidade](/Qlab-Scripts/pt/docs/Compatibility/)

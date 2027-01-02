@@ -1,51 +1,71 @@
-[Início](Home)  ›  [Scripts](Scripts)
+[Início](/Qlab-Scripts/pt/docs/Home/) › [Scripts](/Qlab-Scripts/pt/docs/Scripts/) › [SFX Variations](/Qlab-Scripts/pt/docs/Scripts/#variações-do-sfx)
 
-# 🎲 Shuffles child cues inside a Group
+# 🎲 Shuffle cues inside a Group
 
-Embaralhe as cues de um grupo e configure a reprodução em sequência automática.
-
-`QLab 4` `QLab 5` · `v1.3.1` · [Sem classificação](Compatibility)
-
-| Antes de executar | Configuração |
-| --- | --- |
-| 🎯 Escopo | Cue Group numerada |
-| ▶️ Acionamento | [Shuffles child cues inside a Group](Recalls) |
-| ⚙️ Run in separate process | true |
-| 📦 Requisitos | Consulte a tabela de implementação de cada versão do QLab abaixo. |
+Reordene as cues filhas de um Group numerado e ajuste suas transições.
 
 ## 🚀 Início rápido
 
-1. Duplique um grupo, atribua seu número a `GROUP_CUE_NUMBER` e desative `AUTO_START_GROUP` para conferir o resultado.
-2. Execute o script. Confira a ordem das cues filhas, o tempo de auto-follow e `OVERLAP_SECONDS`.
+**Seleção** — Um Group identificado pelo número da cue. Use uma cópia com pelo menos três cues filhas.
 
-> ⚠️ A ordem da sequência muda. Confira as transições antes de ativar a reprodução automática.
+> [!WARNING]
+> A ordem das cues será alterada. Verifique as transições antes de habilitar a reprodução automática.
 
+1. Número do teste Group **FOLD001**.
+2. Aplicar as configurações abaixo e executar **Shuffles child cues inside a Group**.
+3. Inspecione a nova ordem antes da reprodução.
+
+**Resultado esperado**
+
+O programa tenta uma ordem diferente sem iniciar o Group. Verifique o modo de continuação da última criança.
+
+## Como funciona
+
+O programa pode alterar os modos pós- espera e continuar, assim como a ordem. Pode tentar novamente se o shuffle repetir a ordem anterior.
+
+## 🧪 Exemplos e configuração
+
+### Embaralhar sem iniciar a sequência
+
+Em um workspace de ensaio, [duplique o Recall](/Qlab-Scripts/pt/docs/Recalls/#personalizar-um-preset) **Shuffles child cues inside a Group**. **Script** aba, edite estas configurações acima da chamada da biblioteca. Remova o `--` principal das atribuições comentadas e compile a cópia.
+
+```applescript
+set GROUP_CUE_NUMBER to "FOLD001"
+set SHUFFLE_ENABLED to true
+set AUTO_START_GROUP to false
+set AVOID_SAME_ORDER to true
+```
+
+Rotular as cues filhas A, B e C. Compare a ordem antes e depois. Reveja `OVERLAP_SECONDS` e o tempo resultante antes de habilitar a reprodução automática.
+
+## 🔗 Recall
+
+**Modo de execução** — Conforme a configuração do workspace.
+
+Fonte do Recall · [Shuffles child cues inside a Group](https://github.com/antoniondc/Qlab-Scripts/blob/master/Scripts/Recall%20Script/Shuffles%20child%20cues%20inside%20a%20Group.applescript)
+
+## Solução de problemas
+
+**A ordem parece inalterada.** Verifique o número Group e o interruptor shuffle. Um pequeno conjunto de cues filhas tem poucas ordens possíveis.
+
+## 🛠️ Arquivos de origem e créditos
 
 <details>
-<summary><strong>🔗 Configurações do Recall · 1</strong></summary>
+<summary><strong>Ver arquivos de origem, créditos e caminhos de instalação</strong></summary>
 
-| Código | Política | Valores explícitos |
-| --- | --- | --- |
-| [Shuffles child cues inside a Group](https://github.com/antoniondc/Qlab-Scripts/blob/master/Scripts/Recall%20Script/Shuffles%20child%20cues%20inside%20a%20Group.applescript) | Herdado | Por omissão da biblioteca ou script |
-
-</details>
-
-<details>
-<summary><strong>🛠️ Implementação e requisitos</strong></summary>
-
-| Código | Versão | Processo separado | Permissões | Dependências |
-| --- | --- | --- | --- | --- |
-| [QLab 4](https://github.com/antoniondc/Qlab-Scripts/blob/master/Scripts/V4/SFX%20Variations/Shuffles%20child%20cues%20inside%20a%20Group.applescript) | 1.3.1 | true | Automação (QLab) | Applescript Utilities.scpt 1.11.0+ |
-| [QLab 5](https://github.com/antoniondc/Qlab-Scripts/blob/master/Scripts/V5/SFX%20Variations/Shuffles%20child%20cues%20inside%20a%20Group.applescript) | 1.3.1 | true | Automação (QLab) | Applescript Utilities.scpt 1.11.0+ |
+| Origem | Plataforma | Arquivo instalado |
+|---|---|---|
+| [Shuffles child cues inside a Group](https://github.com/antoniondc/Qlab-Scripts/blob/master/Scripts/V4/SFX%20Variations/Shuffles%20child%20cues%20inside%20a%20Group.applescript) | QLab 4 | `SFX Variations/Shuffles child cues inside a Group.scpt` |
+| [Shuffles child cues inside a Group](https://github.com/antoniondc/Qlab-Scripts/blob/master/Scripts/V5/SFX%20Variations/Shuffles%20child%20cues%20inside%20a%20Group.applescript) | QLab 5 | `SFX Variations/Shuffles child cues inside a Group.scpt` |
 
 Créditos · Antonio Nunes
 
-Arquivo instalado · `SFX Variations/Shuffles child cues inside a Group.scpt`
-
 </details>
 
-## 🔗 Veja também
+## Scripts relacionados
 
-[Loop Cue](Loop-Cue) · [Random Repeat Cue](Random-Repeat-Cue)
+[Loop Cue](/Qlab-Scripts/pt/docs/Loop-Cue/) · [Random Repeat Cue](/Qlab-Scripts/pt/docs/Random-Repeat-Cue/)
 
-[Executar scripts](Running-Scripts) · [Configuração](Configuration) · [Solução de problemas](Troubleshooting) · [Contribuir](Contributing)
+---
+
+[Referência de scripts](/Qlab-Scripts/pt/docs/Scripts/) · [Personalizar um preset](/Qlab-Scripts/pt/docs/Recalls/#personalizar-um-preset) · [Solução de problemas](/Qlab-Scripts/pt/docs/Recovery/) · [Compatibilidade](/Qlab-Scripts/pt/docs/Compatibility/)

@@ -1,55 +1,74 @@
-[Início](Home)  ›  [Scripts](Scripts)
+[Início](/Qlab-Scripts/pt/docs/Home/) › [Scripts](/Qlab-Scripts/pt/docs/Scripts/) › [Cue](/Qlab-Scripts/pt/docs/Scripts/#cue)
 
 # 🎬 Re-Target Files
 
-Substitua ou reconecte arquivos de mídia, inclusive por seleção indireta.
-
-`QLab 4` `QLab 5` · `v2.1.0` · [Sem classificação](Compatibility)
-
-| Antes de executar | Configuração |
-| --- | --- |
-| 🎯 Escopo | Arquivos de áudio ou vídeo |
-| ▶️ Acionamento | [Re-Target Files](Recalls) · Somente em Edit Mode |
-| ⚙️ Run in separate process | false |
-| 📦 Requisitos | Consulte a tabela de implementação de cada versão do QLab abaixo. |
-
-## Arquivos de substituição
-
-O REPLACE copia a mídia escolhida para a pasta de áudio ou vídeo do projeto salvo antes de relinkar. O conteúdo idêntico no destino é reutilizado. Conteúdo diferente recebe um nome de arquivo numerado, como o `Voice (2).wav`. O RELINK busca arquivos existentes.
+Substituir a mídia ou reconectar arquivos existentes sem reconstruir a lista de cues.
 
 ## 🚀 Início rápido
 
-1. Trabalhe em uma duplicata salva. Identifique uma pasta de substituição com nomes de arquivos distintos.
-2. Execute o Recall, escolha o local de substituição e inspecione cada novo caminho no Inspector.
+**Seleção** — Em um workspace salvo, selecione cues Audio ou Video ou cues de controle que levem a elas.
 
-> ⚠️ Procure nomes duplicados nas subpastas. REPLACE usa um arquivo de substituição. RELINK pesquisa uma pasta. ALL_INSTANCES inclui mídias com o mesmo tipo e caminho completo. Teste o resultado antes de salvar.
+> [!WARNING]
+> Confira os nomes duplicados na busca em subpastas. REPLACE usa um arquivo substituto. RELINK pesquisa uma pasta. ALL_INSTANCES inclui as cues com o mesmo tipo de mídia e caminho completo. Ouça o resultado antes de salvar.
 
+1. Trabalhar em um projeto duplicado.
+2. Executar **Re-Target Files** e escolher **RELINK**.
+3. Escolha a pasta com a mídia original e inspecione o caminho do arquivo resultante.
+
+**Resultado esperado**
+
+A cues correspondeu aos arquivos localizados. Verifique cada ocorrência quando os nomes de arquivos forem repetidos.
+
+## Como funciona
+
+O RELINK procura os arquivos existentes recursivamente. O REPLACE copia os meios escolhidos na pasta de áudio ou vídeo do projeto. Os arquivos idênticos podem ser reutilizados e os nomes em conflito recebem um sufixo numerado.
+
+## 🧪 Exemplos e configuração
+
+### Restrinja um novo link para a seleção
+
+Em um workspace de ensaio, [duplique o Recall](/Qlab-Scripts/pt/docs/Recalls/#personalizar-um-preset) **Re-Target Files**. **Script** aba, edite estas configurações acima da chamada da biblioteca. Remova o `--` principal das atribuições comentadas e compile a cópia.
+
+```applescript
+set RETARGET_MODE to "RELINK"
+set RETARGET_SCOPE to "SELECTED"
+```
+
+Selecione uma cue com uma localização original conhecida e deixe outra não selecionada. Escolha a pasta de pesquisa e confirme apenas as alterações de destino selecionadas. Restaure o `"ASK"` para escolher a operação de cada vez.
+
+## 🔗 Recall
+
+**Modo de execução** — Apenas Edit Mode.
+
+Fonte do Recall · [Re-Target Files](https://github.com/antoniondc/Qlab-Scripts/blob/master/Scripts/Recall%20Script/Re-Target%20Files.applescript)
+
+Configurações predefinidas
+
+- `RETARGET_MODE` = `"ASK"`
+- `RETARGET_SCOPE` = `"SELECTED"`
+
+## Solução de problemas
+
+**Um cue aponta para a gravação errada.** Verifique os nomes de arquivos duplicados nas subpastas. Tente novamente com uma pasta de pesquisa mais estreita em uma cópia limpa.
+
+## 🛠️ Arquivos de origem e créditos
 
 <details>
-<summary><strong>🔗 Configurações do Recall · 1</strong></summary>
+<summary><strong>Ver arquivos de origem, créditos e caminhos de instalação</strong></summary>
 
-| Código | Política | Valores explícitos |
-| --- | --- | --- |
-| [Re-Target Files](https://github.com/antoniondc/Qlab-Scripts/blob/master/Scripts/Recall%20Script/Re-Target%20Files.applescript) | Somente em Edit Mode | RETARGET_MODE = ASK, RETARGET_SCOPE = SELECTED |
-
-</details>
-
-<details>
-<summary><strong>🛠️ Implementação e requisitos</strong></summary>
-
-| Código | Versão | Processo separado | Permissões | Dependências |
-| --- | --- | --- | --- | --- |
-| [QLab 4](https://github.com/antoniondc/Qlab-Scripts/blob/master/Scripts/V4/Cue/Inspector/Basics/Re-Target%20Files.applescript) | 2.1.0 | false | Automação (QLab) | Applescript Utilities.scpt 1.16.0+, MediaTools.py, Python 3 |
-| [QLab 5](https://github.com/antoniondc/Qlab-Scripts/blob/master/Scripts/V5/Cue/Inspector/Basics/Re-Target%20Files.applescript) | 2.1.0 | false | Automação (QLab) | Applescript Utilities.scpt 1.16.0+, MediaTools.py, Python 3 |
+| Origem | Plataforma | Arquivo instalado |
+|---|---|---|
+| [Re-Target Files](https://github.com/antoniondc/Qlab-Scripts/blob/master/Scripts/V4/Cue/Inspector/Basics/Re-Target%20Files.applescript) | QLab 4 | `Cue/Inspector/Basics/Re-Target Files.scpt` |
+| [Re-Target Files](https://github.com/antoniondc/Qlab-Scripts/blob/master/Scripts/V5/Cue/Inspector/Basics/Re-Target%20Files.applescript) | QLab 5 | `Cue/Inspector/Basics/Re-Target Files.scpt` |
 
 Créditos · Antonio Nunes
 
-Arquivo instalado · `Cue/Inspector/Basics/Re-Target Files.scpt`
-
 </details>
 
-## 🔗 Veja também
+## Scripts relacionados
 
-[QLab Multi Toggle](QLab-Multi-Toggle) · [Reveal target audio file in finder](Reveal-target-audio-file-in-finder) · [Set Color](Set-Color) · [Skip Disarmed Cues](Skip-Disarmed-Cues)
+[QLab Multi Toggle](/Qlab-Scripts/pt/docs/QLab-Multi-Toggle/) · [Reveal target audio file in finder](/Qlab-Scripts/pt/docs/Reveal-target-audio-file-in-finder/) · [Set Color](/Qlab-Scripts/pt/docs/Set-Color/) · [Skip Disarmed Cues](/Qlab-Scripts/pt/docs/Skip-Disarmed-Cues/)
 
-[Executar scripts](Running-Scripts) · [Configuração](Configuration) · [Solução de problemas](Troubleshooting) · [Contribuir](Contributing)
+---
+
+[Referência de scripts](/Qlab-Scripts/pt/docs/Scripts/) · [Personalizar um preset](/Qlab-Scripts/pt/docs/Recalls/#personalizar-um-preset) · [Solução de problemas](/Qlab-Scripts/pt/docs/Recovery/) · [Compatibilidade](/Qlab-Scripts/pt/docs/Compatibility/)

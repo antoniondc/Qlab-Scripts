@@ -1,66 +1,75 @@
-[Início](Home)  ›  [Scripts](Scripts)
+[Início](/Qlab-Scripts/pt/docs/Home/) › [Scripts](/Qlab-Scripts/pt/docs/Scripts/) › [Cue](/Qlab-Scripts/pt/docs/Scripts/#cue)
 
 # 🎬 Level Normalize
 
-Meça a sonoridade e ajuste as cues a uma referência em LUFS.
-
-`QLab 4.7+` `QLab 5` · `v2024.8.0` · [Sem classificação](Compatibility)
-
-| Antes de executar | Configuração |
-| --- | --- |
-| 🎯 Escopo | Cues de áudio com mídia mensurável |
-| ▶️ Acionamento | [Level normalization](Recalls) · Somente em Edit Mode |
-| ⚙️ Run in separate process | false |
-| 📦 Requisitos | Consulte a tabela de implementação de cada versão do QLab abaixo. |
-
-## Arquivos de análise
-
-A cue mantém o arquivo original como alvo. Se o áudio exigir decodificação, ative `AUTO_CONVERT_AUDIO` para manter um WAV na pasta de áudio do projeto para análise. O ganho calculado é aplicado à cue original. Em Notes, a medição segue o formato `LUFS:: -20,0 / Adjust:: -4,0`. O separador decimal depende dos ajustes regionais do Mac.
+Medir o volume e aplicar um ajuste de ganho em posições de matriz selecionadas.
 
 ## 🚀 Início rápido
 
-1. Escolha uma referência em `REFERENCE_LEVEL` e selecione uma cue com loudness conhecido.
-2. Inspecione o LUFS e ajuste em Notas e, em seguida, verifique o nível master antes da reprodução.
+**Seleção** — Cues Audio no QLab 4. O QLab 5 também aceita cues Video com áudio mensurável.
 
-> ⚠️ O script chama `/usr/local/bin/r128x-cli`. O Manager copia a ferramenta para a biblioteca. Confira separadamente se está disponível nesse caminho. Preserve o conteúdo de Notes antes de medir.
+> [!WARNING]
+> Silencie as saídas antes de aplicar o ganho. Confira o headroom e as posições selecionadas na matriz antes de ouvir.
 
+1. Saídas mudas.
+2. Selecione um pequeno teste cue e acionar **Level normalization** com as configurações abaixo.
+3. Inspecione Notas e a matriz de áudio.
+
+**Resultado esperado**
+
+A correção de medição e ganho aparece em Notas para uma cue analisado com sucesso.
+
+![Level Normalize in use](/Qlab-Scripts/wiki/Imagens/QLab%20GIFs/Gravacao-230355.gif)
+
+## Como funciona
+
+Audio medição chama `/usr/local/bin/r128x-cli`. Verifique esse caminho exato. QLab 5 usa FFmpeg para análise de vídeo. A análise pode exigir um WAV decodificado. A implementação lê `AUTO_CONVERT_AUDIO` para conversão. O Recall fornecido expõe o nível de referência e as posições da matriz. Verifique o alvo original e deixe headroom para picos.
+
+## 🧪 Exemplos e configuração
+
+### Normalizar um estéreo cue a −24 LUFS
+
+Em um workspace de ensaio, [duplique o Recall](/Qlab-Scripts/pt/docs/Recalls/#personalizar-um-preset) **Level normalization**. **Script** aba, edite estas configurações acima da chamada da biblioteca. Remova o `--` principal das atribuições comentadas e compile a cópia.
+
+```applescript
+set REFERENCE_LEVEL to -24
+set LEVEL_MATRIX_LIST to {{1, 0}, {2, 0}}
+```
+
+Para uma medição de −20 LUFS, a correção é -4 dB. Inspecione as linhas de entrada 1 e 2 e compare os itens `LUFS::` e `Adjust::`. Separadores decimais seguem a localização do Mac. No QLab 5, use `{{0, 0}}` para abordar o master. Os delegados QLab 4 ganham alterações para Set Level. Verifique as células afetadas antes de uma execução em lote.
+
+## 🔗 Recall
+
+**Modo de execução** — Apenas Edit Mode.
+
+Fonte do Recall · [Level normalization](https://github.com/antoniondc/Qlab-Scripts/blob/master/Scripts/Recall%20Script/Level%20normalization.applescript)
+
+Configurações predefinidas
+
+- `LEVEL_MATRIX_LIST` = `{{1, 0}, {2, 0}}`
+
+## Solução de problemas
+
+**Não aparece nenhuma medição.** Verifique o executável de análise, o acesso ao arquivo, o fluxo de áudio e o sinal disponível. O material silencioso pode não ter nenhuma medição utilizável.
+
+## 🛠️ Arquivos de origem e créditos
 
 <details>
-<summary><strong>🔗 Configurações do Recall · 1</strong></summary>
+<summary><strong>Ver arquivos de origem, créditos e caminhos de instalação</strong></summary>
 
-| Código | Política | Valores explícitos |
-| --- | --- | --- |
-| [Level normalization](https://github.com/antoniondc/Qlab-Scripts/blob/master/Scripts/Recall%20Script/Level%20normalization.applescript) | Somente em Edit Mode | `LEVEL_MATRIX_LIST={{1, 0}, {2, 0}}` |
+| Origem | Plataforma | Arquivo instalado |
+|---|---|---|
+| [Level Normalize](https://github.com/antoniondc/Qlab-Scripts/blob/master/Scripts/V4/Cue/Inspector/Audio%20Level/Level%20Normalize/Level%20Normalize.applescript) | QLab 4.7+ | `Cue/Inspector/Audio Level/Level Normalize/Level Normalize.scpt` |
+| [Level Normalize](https://github.com/antoniondc/Qlab-Scripts/blob/master/Scripts/V5/Cue/Inspector/Audio%20Level/Level%20Normalize/Level%20Normalize.applescript) | QLab 5 | `Cue/Inspector/Audio Level/Level Normalize/Level Normalize.scpt` |
+
+Créditos · Mic Pool (refeito por Antonio)
 
 </details>
 
-<details>
-<summary><strong>⚙️ Configuração</strong></summary>
+## Scripts relacionados
 
-[Padrões da biblioteca](Configuration) para as chaves partilhadas. Um programa ou Recall pode sobrescrevê- las. Verifique a predefinição acima antes de editar.
+[Set Level](/Qlab-Scripts/pt/docs/Set-Level/) · [Media Convert](/Qlab-Scripts/pt/docs/Media-Convert/)
 
-| Chave | Valor da biblioteca | Objecto |
-| --- | --- | --- |
-| `REFERENCE_LEVEL` | `-24` | Alvo de Loudness em LUFS |
-| `LEVEL_MATRIX_LIST` | `{{0, 0}}` | Posições da matriz. {{0, 0}} indica o master |
-| `AUTO_CONVERT_AUDIO` | `true` | Permissão de conversão de mídia não suportada |
+---
 
-</details>
-
-<details>
-<summary><strong>🛠️ Implementação e requisitos</strong></summary>
-
-| Código | Versão | Processo separado | Permissões | Dependências |
-| --- | --- | --- | --- | --- |
-| [QLab 4.7+](https://github.com/antoniondc/Qlab-Scripts/blob/master/Scripts/V4/Cue/Inspector/Audio%20Level/Level%20Normalize/Level%20Normalize.applescript) | 2024.8.0 | false | Automação (QLab) | Applescript Utilities.scpt 1.16.0+, Set Level.scpt, r128x-cli, MediaTools.py, Python 3 |
-| [QLab 5](https://github.com/antoniondc/Qlab-Scripts/blob/master/Scripts/V5/Cue/Inspector/Audio%20Level/Level%20Normalize/Level%20Normalize.applescript) | 2024.8.0 | false | Automação (QLab) | Applescript Utilities.scpt 1.16.0+, r128x-cli, FFmpeg (video), MediaTools.py, Python 3 |
-
-Créditos · Mic pool + Refatorado por Antonio
-
-Arquivo instalado · `Cue/Inspector/Audio Level/Level Normalize/Level Normalize.scpt`
-
-Inicializadores · `initAudioConfig()`, `initLevelConfig()`
-
-</details>
-
-[Executar scripts](Running-Scripts) · [Configuração](Configuration) · [Solução de problemas](Troubleshooting) · [Contribuir](Contributing)
+[Referência de scripts](/Qlab-Scripts/pt/docs/Scripts/) · [Personalizar um preset](/Qlab-Scripts/pt/docs/Recalls/#personalizar-um-preset) · [Solução de problemas](/Qlab-Scripts/pt/docs/Recovery/) · [Compatibilidade](/Qlab-Scripts/pt/docs/Compatibility/)

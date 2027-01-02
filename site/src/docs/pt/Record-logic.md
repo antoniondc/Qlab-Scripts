@@ -1,47 +1,62 @@
-[Início](Home)  ›  [Scripts](Scripts)
+[Início](/Qlab-Scripts/pt/docs/Home/) › [Scripts](/Qlab-Scripts/pt/docs/Scripts/) › [Controle](/Qlab-Scripts/pt/docs/Scripts/#controle)
 
-# 🎛️ Record_logic
+# 🎛️ Record Logic
 
-Envie o atalho de gravação para o Logic Pro X e retorne ao QLab.
-
-`QLab 4` `QLab 5` · `v1.0.0` · [Sem classificação](Compatibility)
-
-| Antes de executar | Configuração |
-| --- | --- |
-| 🎯 Escopo | Projeto do Logic Pro |
-| ▶️ Acionamento | [Record_logic](Recalls) · Somente em Edit Mode |
-| ⚙️ Run in separate process | false |
-| 📦 Requisitos | Consulte a tabela de implementação de cada versão do QLab abaixo. |
+Envie o atalho de registro para Logic Pro e retorne o foco para QLab.
 
 ## 🚀 Início rápido
 
-1. Abra o projeto correto e confira as faixas habilitadas para gravação.
-2. Execute o Recall e confira os controles de transporte no Logic Pro antes de voltar ao espetáculo.
+**Seleção** — Não é preciso selecionar nada no QLab. Use um projeto de teste do Logic com a entrada correta e a faixa armada para gravação.
 
-> ⚠️ O script envia um atalho de teclado. Verifique o foco da janela e a permissão de Acessibilidade no Mac de teste.
+> [!WARNING]
+> O script envia um atalho de teclado. Confira qual janela está em foco e as permissões de Acessibilidade no Mac de teste.
 
+1. Permitir acesso à Acessibilidade e Automação.
+2. Abra o projeto Lógico e acionar **Record_logic** Uma vez.
+3. Inspecione o transporte Lógico.
+
+**Resultado esperado**
+
+A lógica recebe o atalho de registro se sua janela vier para a frente. Confirme a gravação em Lógica antes de prosseguir.
+
+## Como funciona
+
+O script ativa Logic Pro X e envia a chave R através de Eventos do Sistema. O resultado depende dos comandos chave da Logic e do estado de transporte.
+
+## 🧪 Exemplos e configuração
+
+### Verifique um atalho de gravação
+
+Verifique se o R invoca Gravar na Lógica. Grave uma pequena tomada de ensaio, pare- a na Lógica e inspeccione a nova região. Este Recall não tem nenhum seletor de faixas. Escolha a faixa na Lógica.
+
+## 🔗 Recall
+
+**Modo de execução** — Apenas Edit Mode.
+
+Fonte do Recall · [Record_logic](https://github.com/antoniondc/Qlab-Scripts/blob/master/Scripts/Recall%20Script/Record_logic.applescript)
+
+## Solução de problemas
+
+**Nada grava.** Verifique o foco, as atribuições de chaves, as permissões de registro e entrada. Evite gatilhos repetidos durante a solução de problemas.
+
+## 🛠️ Arquivos de origem e créditos
 
 <details>
-<summary><strong>🔗 Configurações do Recall · 1</strong></summary>
+<summary><strong>Ver arquivos de origem, créditos e caminhos de instalação</strong></summary>
 
-| Código | Política | Valores explícitos |
-| --- | --- | --- |
-| [Record_logic](https://github.com/antoniondc/Qlab-Scripts/blob/master/Scripts/Recall%20Script/Record_logic.applescript) | Somente em Edit Mode | Por omissão da biblioteca ou script |
-
-</details>
-
-<details>
-<summary><strong>🛠️ Implementação e requisitos</strong></summary>
-
-| Código | Versão | Processo separado | Permissões | Dependências |
-| --- | --- | --- | --- | --- |
-| [QLab 4](https://github.com/antoniondc/Qlab-Scripts/blob/master/Scripts/V4/Control/Applications/Logic%20Pro/Record_logic.applescript) | 1.0.0 | false | Automação (QLab), Automação (Eventos do Sistema), Acessibilidade, Automação (Logic Pro X) | Applescript Utilities.scpt 1.9.0+, Logic Pro X |
-| [QLab 5](https://github.com/antoniondc/Qlab-Scripts/blob/master/Scripts/V5/Control/Applications/Logic%20Pro/Record_logic.applescript) | 1.0.0 | false | Automação (QLab), Automação (Eventos do Sistema), Acessibilidade, Automação (Logic Pro X) | Applescript Utilities.scpt 1.9.0+, Logic Pro X |
+| Origem | Plataforma | Arquivo instalado |
+|---|---|---|
+| [Record_logic](https://github.com/antoniondc/Qlab-Scripts/blob/master/Scripts/V4/Control/Applications/Logic%20Pro/Record_logic.applescript) | QLab 4 | `Control/Applications/Logic Pro/Record_logic.scpt` |
+| [Record_logic](https://github.com/antoniondc/Qlab-Scripts/blob/master/Scripts/V5/Control/Applications/Logic%20Pro/Record_logic.applescript) | QLab 5 | `Control/Applications/Logic Pro/Record_logic.scpt` |
 
 Créditos · Desconhecido
 
-Arquivo instalado · `Control/Applications/Logic Pro/Record_logic.scpt`
-
 </details>
 
-[Executar scripts](Running-Scripts) · [Configuração](Configuration) · [Solução de problemas](Troubleshooting) · [Contribuir](Contributing)
+## Scripts relacionados
+
+[Media player control](/Qlab-Scripts/pt/docs/Media-player-control/) · [Show Logger](/Qlab-Scripts/pt/docs/Show-Logger/)
+
+---
+
+[Referência de scripts](/Qlab-Scripts/pt/docs/Scripts/) · [Personalizar um preset](/Qlab-Scripts/pt/docs/Recalls/#personalizar-um-preset) · [Solução de problemas](/Qlab-Scripts/pt/docs/Recovery/) · [Compatibilidade](/Qlab-Scripts/pt/docs/Compatibility/)

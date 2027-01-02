@@ -1,59 +1,62 @@
-[Início](Home)  ›  [Scripts](Scripts)
+[Início](/Qlab-Scripts/pt/docs/Home/) › [Scripts](/Qlab-Scripts/pt/docs/Scripts/) › [Arquivos](/Qlab-Scripts/pt/docs/Scripts/#arquivos)
 
 # 📁 Bundle & organize
 
-Copie ou mova os arquivos de mídia do workspace para pastas organizadas.
-
-`QLab 4` `QLab 5` · `v1.2.0` · [Sem classificação](Compatibility)
-
-| Antes de executar | Configuração |
-| --- | --- |
-| 🎯 Escopo | Mídia do workspace |
-| ▶️ Acionamento | [Bundle & organize](Recalls) · Somente em Edit Mode |
-| ⚙️ Run in separate process | true |
-| 📦 Requisitos | Consulte a tabela de implementação de cada versão do QLab abaixo. |
-
-## Conflitos de nomes de arquivos
-
-A ferramenta compara o conteúdo dos arquivos com nomes correspondentes. Ele reutiliza arquivos idênticos e adiciona um sufixo numerado para arquivos diferentes. Para mídia movida dentro do projeto, ele atualiza os alvos da cue e verifica a cópia antes de enviar o original perdido para o Lixo.
+Colete mídia referenciada nas pastas de áudio, vídeo e MIDI do projeto.
 
 ## 🚀 Início rápido
 
-1. Salve uma cópia do workspace e trabalhe com cópias dos arquivos de mídia. Confira as pastas de destino.
-2. Escolha a cópia para o primeiro passe. Reabre o duplicado e inspecione os caminhos de áudio, vídeo e MIDI.
+**Seleção** — Um workspace salvo e cópias descartáveis das mídias. A operação abrange todo o workspace.
 
-> ⚠️ Mover arquivos pode interromper o funcionamento de outros workspaces que usam a mesma mídia.
+> [!WARNING]
+> Mover os arquivos de mídia pode afetar outros workspaces que usam os mesmos arquivos.
 
+1. Gravar uma cópia numa pasta de teste.
+2. Executar **Bundle & organize** e rever os destinos.
+3. Reabra a cópia e inspecione seus alvos de arquivo.
+
+**Resultado esperado**
+
+A cues organizado aponta para a mídia de projeto que o QLab pode localizar.
+
+## Como funciona
+
+O script verifica os arquivos pelo conteúdo. Ele pode reorientar a mídia do projeto e enviar a cópia anterior para o Lixo após a verificação. Mantenha os originais compartilhados copiados.
+
+## 🧪 Exemplos e configuração
+
+### Resolver os nomes de arquivos duplicados
+
+Use duas gravações diferentes chamadas `Intro.wav` em pastas de teste separadas. Consulte as duas opções, execute o Recall e inspeccione a pasta de áudio. Conteúdo diferente obtém um sufixo numerado. O conteúdo idêntico pode reutilizar um arquivo. Audição tantas cues na cópia.
+
+## 🔗 Recall
+
+**Modo de execução** — Apenas Edit Mode.
+
+Fonte do Recall · [Bundle & organize](https://github.com/antoniondc/Qlab-Scripts/blob/master/Scripts/Recall%20Script/Bundle%20%26%20organize.applescript)
+
+## Solução de problemas
+
+**Falta um ficheiro.** Verifique o volume de origem e as permissões da pasta antes de repetir. Restaure a mídia em falta do backup.
+
+## 🛠️ Arquivos de origem e créditos
 
 <details>
-<summary><strong>🔗 Configurações do Recall · 1</strong></summary>
+<summary><strong>Ver arquivos de origem, créditos e caminhos de instalação</strong></summary>
 
-| Código | Política | Valores explícitos |
-| --- | --- | --- |
-| [Bundle & organize](https://github.com/antoniondc/Qlab-Scripts/blob/master/Scripts/Recall%20Script/Bundle%20%26%20organize.applescript) | Somente em Edit Mode | Por omissão da biblioteca ou script |
-
-</details>
-
-<details>
-<summary><strong>🛠️ Implementação e requisitos</strong></summary>
-
-| Código | Versão | Processo separado | Permissões | Dependências |
-| --- | --- | --- | --- | --- |
-| [QLab 4](https://github.com/antoniondc/Qlab-Scripts/blob/master/Scripts/V4/Files/Bundle%20%26%20organize.applescript) | 1.2.0 | true | Automação (QLab), Acesso de leitura/escrita aos arquivos do projeto | Applescript Utilities.scpt 1.16.0+, MediaTools.py, Python 3 |
-| [QLab 5](https://github.com/antoniondc/Qlab-Scripts/blob/master/Scripts/V5/Files/Bundle%20%26%20organize.applescript) | 1.2.0 | true | Automação (QLab), Acesso de leitura/escrita aos arquivos do projeto | Applescript Utilities.scpt 1.16.0+, MediaTools.py, Python 3 |
+| Origem | Plataforma | Arquivo instalado |
+|---|---|---|
+| [Bundle & organize](https://github.com/antoniondc/Qlab-Scripts/blob/master/Scripts/V4/Files/Bundle%20%26%20organize.applescript) | QLab 4 | `Files/Bundle & organize.scpt` |
+| [Bundle & organize](https://github.com/antoniondc/Qlab-Scripts/blob/master/Scripts/V5/Files/Bundle%20%26%20organize.applescript) | QLab 5 | `Files/Bundle & organize.scpt` |
 
 Créditos · Antonio Nunes
 
-Arquivo instalado · `Files/Bundle & organize.scpt`
-
 </details>
 
-## 🔗 Veja também
+## Scripts relacionados
 
-[Import and export csv](Import-and-export-csv) · [Label files in use](Label-files-in-use) · [Save New Version](Save-New-Version)
+[Import and export csv](/Qlab-Scripts/pt/docs/Import-and-export-csv/) · [Label files in use](/Qlab-Scripts/pt/docs/Label-files-in-use/) · [Save New Version](/Qlab-Scripts/pt/docs/Save-New-Version/)
 
-[Executar scripts](Running-Scripts) · [Configuração](Configuration) · [Solução de problemas](Troubleshooting) · [Contribuir](Contributing)
+---
 
-## Pacote opcional Manager
-
-A ação V4 e V5 instalada é 1.2.0. O diretório [Bundle Manager](Optional-Tools) separado contém um candidato QLab 5 (2.1) com verificação de cópia e manipulação de colisão. O Recall normal ainda chama 1.2.0.
+[Referência de scripts](/Qlab-Scripts/pt/docs/Scripts/) · [Personalizar um preset](/Qlab-Scripts/pt/docs/Recalls/#personalizar-um-preset) · [Solução de problemas](/Qlab-Scripts/pt/docs/Recovery/) · [Compatibilidade](/Qlab-Scripts/pt/docs/Compatibility/)

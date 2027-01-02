@@ -1,74 +1,81 @@
-[Início](Home)  ›  [Scripts](Scripts)
+[Início](/Qlab-Scripts/pt/docs/Home/) › [Scripts](/Qlab-Scripts/pt/docs/Scripts/) › [Cue](/Qlab-Scripts/pt/docs/Scripts/#cue)
 
 # 🎬 QLab Multi Toggle
 
-Alterne o estado de várias cues, incluindo ativação, sinalização e carregamento automático.
-
-`QLab 4` `QLab 5` · `v2024.11.0` · [Sem classificação](Compatibility)
-
-| Antes de executar | Configuração |
-| --- | --- |
-| 🎯 Escopo | Cues selecionadas ou encontradas |
-| ▶️ Acionamento | [3 predefinições](Recalls) |
-| ⚙️ Run in separate process | false |
-| 📦 Requisitos | Consulte a tabela de implementação de cada versão do QLab abaixo. |
-
-## Procurar por número
-
-Com o `MULTITOGGLE_POPUP` ativado, insira o `021,022,Teste3,Q93,AMB_399` para corresponder aos números exatos do cue, incluindo os zeros principais. Um único número tem prioridade sobre um nome. Um único valor incomparável usa a pesquisa de nomes configurada. A opção somente para seleção limita ambas as pesquisas.
+Alterar braços, bandeira ou estados de carga automática em uma seleção ou resultado de pesquisa.
 
 ## 🚀 Início rápido
 
-1. Selecione duas cues de teste. Escolha Toggle Arm, Toggle Flag ou Toggle Autoload.
-2. Compare os estados no Inspector. Confira o alcance da busca antes de alterar uma lista inteira.
+**Seleção** — Uma ou mais cues. O QLab 5 também oferece a opção Skip If Disarmed.
 
-> ⚠️ Defina `MULTITOGGLE_SCOPE_SELECTED_ONLY` para restringir a busca. Confira as diferenças de estado antes de armar ou desarmar as cues.
+> [!WARNING]
+> Defina `MULTITOGGLE_SCOPE_SELECTED_ONLY` para restringir a seleção. Confira as cues com estados diferentes antes de alterar Armed.
 
+1. Selecione dois testes cues sem flagged.
+2. Executar **Toggle Flag** com o popup de busca desligado.
+3. Faz isso uma segunda vez.
+
+**Resultado esperado**
+
+Ambos as cues estão marcados na primeira passagem e liberados na segunda.
+
+![Running Multi Toggle on a cue list](/Qlab-Scripts/wiki/Imagens/QLab%20GIFs/QLab%20Multi%20Toggle.gif)
+
+## Como funciona
+
+Com o modo relativo desligado, qualquer cue ativado desliga o lote inteiro. Se todos estiverem desligados, o lote liga-se. O modo relativo inverte cada cue individualmente.
+
+## 🧪 Exemplos e configuração
+
+### Inverter uma seleção mista por número
+
+Em um workspace de ensaio, [duplique o Recall](/Qlab-Scripts/pt/docs/Recalls/#personalizar-um-preset) **Toggle Flag**. **Script** aba, edite estas configurações acima da chamada da biblioteca. Remova o `--` principal das atribuições comentadas e compile a cópia.
+
+```applescript
+set CUE_PROPERTY to "flagged"
+set RELATIVE_MODE to true
+set MULTITOGGLE_POPUP to true
+set MULTITOGGLE_EXACT_MATCH to true
+set MULTITOGGLE_SCOPE_SELECTED_ONLY to true
+```
+
+Utilização **Toggle Flag**. Selecione cues **021** e **022** com estados de bandeira opostos. Digite `021,022` no prompt. Verifique se as bandeiras trocam. Mantenha os zeros iniciais. Um único número exato tem prioridade sobre uma pesquisa de nomes.
+
+### Verifique o QLab 5 preset
+
+Em **Toggle Skip If Disarmed**, a fonte atual lê `EDIT_ONLY to true` sem a palavra-chave de atribuição. Antes de confiar na restrição, use `set EDIT_ONLY to true` em uma cópia de teste e verifique o modo. A implementação QLab 4 não suporta esta propriedade.
+
+## 🔗 Presets de Recall
+
+| Recall | Ação | Modo de execução | Configurações predefinidas |
+| --- | --- | --- | --- |
+| [Toggle Arm](https://github.com/antoniondc/Qlab-Scripts/blob/master/Scripts/Recall%20Script/Toggle%20Arm.applescript) | Alternar braço. | Conforme a configuração do workspace | `CUE_PROPERTY="armed"`<br>`RELATIVE_MODE=false` |
+| [Toggle Autoload](https://github.com/antoniondc/Qlab-Scripts/blob/master/Scripts/Recall%20Script/Toggle%20Autoload.applescript) | Alternar Carregar automaticamente. | Conforme a configuração do workspace | `CUE_PROPERTY="autoload"`<br>`RELATIVE_MODE=false` |
+| [Toggle Flag](https://github.com/antoniondc/Qlab-Scripts/blob/master/Scripts/Recall%20Script/Toggle%20Flag.applescript) | Alternar bandeira. | Conforme a configuração do workspace | `CUE_PROPERTY="flagged"`<br>`RELATIVE_MODE=false` |
+| [Toggle Skip If Disarmed](https://github.com/antoniondc/Qlab-Scripts/blob/master/Scripts/Recall%20Script/Toggle%20Skip%20If%20Disarmed.applescript) | Alternar Ignorar se Desarmado apenas no QLab 5. | Verifique a configuração do Edit Mode | `CUE_PROPERTY="skipdiarm"`<br>`RELATIVE_MODE=false` |
+
+## Solução de problemas
+
+**O jogo cues errado.** Verifique a opção de seleção e a correspondência exata. As pesquisas sem restrições podem afetar as cues fora da seleção.
+
+## 🛠️ Arquivos de origem e créditos
 
 <details>
-<summary><strong>🔗 Configurações do Recall · 3</strong></summary>
+<summary><strong>Ver arquivos de origem, créditos e caminhos de instalação</strong></summary>
 
-| Código | Política | Valores explícitos |
-| --- | --- | --- |
-| [Toggle Arm](https://github.com/antoniondc/Qlab-Scripts/blob/master/Scripts/Recall%20Script/Toggle%20Arm.applescript) | Herdado | `CUE_PROPERTY="armed", RELATIVE_MODE=false` |
-| [Toggle Autoload](https://github.com/antoniondc/Qlab-Scripts/blob/master/Scripts/Recall%20Script/Toggle%20Autoload.applescript) | Herdado | `CUE_PROPERTY="autoload", RELATIVE_MODE=false` |
-| [Toggle Flag](https://github.com/antoniondc/Qlab-Scripts/blob/master/Scripts/Recall%20Script/Toggle%20Flag.applescript) | Herdado | `CUE_PROPERTY="flagged", RELATIVE_MODE=false` |
-
-</details>
-
-<details>
-<summary><strong>⚙️ Configuração</strong></summary>
-
-[Padrões da biblioteca](Configuration) para as chaves partilhadas. Um programa ou Recall pode sobrescrevê- las. Verifique a predefinição acima antes de editar.
-
-| Chave | Valor da biblioteca | Objecto |
-| --- | --- | --- |
-| `RELATIVE_MODE` | `false` | Aplicar uma alteração em relação aos valores existentes |
-| `CUE_PROPERTY` | `"armed"` | Propriedade a alterar (Arm, Flag ou Auto-load) |
-| `MULTITOGGLE_POPUP` | `false` | Pedir um texto de pesquisa |
-| `MULTITOGGLE_EXACT_MATCH` | `false` | Requer uma correspondência completa em vez de uma sub- sequência |
-| `MULTITOGGLE_SCOPE_SELECTED_ONLY` | `true` | Restringir alterações às cues selecionadas |
-
-</details>
-
-<details>
-<summary><strong>🛠️ Implementação e requisitos</strong></summary>
-
-| Código | Versão | Processo separado | Permissões | Dependências |
-| --- | --- | --- | --- | --- |
-| [QLab 4](https://github.com/antoniondc/Qlab-Scripts/blob/master/Scripts/V4/Cue/Inspector/Basics/QLab%20Multi%20Toggle.applescript) | 2024.11.0 | false | Automação (QLab) | Applescript Utilities.scpt 1.16.0+ |
-| [QLab 5](https://github.com/antoniondc/Qlab-Scripts/blob/master/Scripts/V5/Cue/Inspector/Basics/QLab%20Multi%20Toggle.applescript) | 2024.11.0 | false | Automação (QLab) | Applescript Utilities.scpt 1.16.0+ |
+| Origem | Plataforma | Arquivo instalado |
+|---|---|---|
+| [QLab Multi Toggle](https://github.com/antoniondc/Qlab-Scripts/blob/master/Scripts/V4/Cue/Inspector/Basics/QLab%20Multi%20Toggle.applescript) | QLab 4 | `Cue/Inspector/Basics/QLab Multi Toggle.scpt` |
+| [QLab Multi Toggle](https://github.com/antoniondc/Qlab-Scripts/blob/master/Scripts/V5/Cue/Inspector/Basics/QLab%20Multi%20Toggle.applescript) | QLab 5 | `Cue/Inspector/Basics/QLab Multi Toggle.scpt` |
 
 Créditos · Antonio Nunes
 
-Arquivo instalado · `Cue/Inspector/Basics/QLab Multi Toggle.scpt`
-
-Inicializadores · `initLevelConfig()`, `initToggleConfig()`
-
 </details>
 
-## 🔗 Veja também
+## Scripts relacionados
 
-[Re-Target Files](Re-Target-Files) · [Reveal target audio file in finder](Reveal-target-audio-file-in-finder) · [Set Color](Set-Color) · [Skip Disarmed Cues](Skip-Disarmed-Cues)
+[Re-Target Files](/Qlab-Scripts/pt/docs/Re-Target-Files/) · [Reveal target audio file in finder](/Qlab-Scripts/pt/docs/Reveal-target-audio-file-in-finder/) · [Set Color](/Qlab-Scripts/pt/docs/Set-Color/) · [Skip Disarmed Cues](/Qlab-Scripts/pt/docs/Skip-Disarmed-Cues/)
 
-[Executar scripts](Running-Scripts) · [Configuração](Configuration) · [Solução de problemas](Troubleshooting) · [Contribuir](Contributing)
+---
+
+[Referência de scripts](/Qlab-Scripts/pt/docs/Scripts/) · [Personalizar um preset](/Qlab-Scripts/pt/docs/Recalls/#personalizar-um-preset) · [Solução de problemas](/Qlab-Scripts/pt/docs/Recovery/) · [Compatibilidade](/Qlab-Scripts/pt/docs/Compatibility/)

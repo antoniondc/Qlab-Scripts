@@ -60,7 +60,6 @@ const html=(await doc.compiledContent())
 <div class="reading prose">
 {script && script.slug!==guide && <p class="practice">{pt?script.pt:script.links[0].desc} {pt?'Consulte o guia':'See the shared guide for'} <a href={docs+guide+'/'}>{doc.frontmatter.title||heading||guide}</a>.</p>}
 <GuideBody {html} {pt}/>
-{pt&&slug==='Scripts'&&<ul>{scripts.map(item=><li><a href={docs+item.slug+'/'}>{item.title}</a>{item.pt&&' — '+item.pt}</li>)}</ul>}
 {script&&<><Media script={script} lang={pt?"pt":"en"}/><details><summary>{pt?'Arquivos e requisitos':'Source files and requirements'}</summary>
 {script.links.map(l=><section><h3><a href={l.url}>QLab {l.version} · {l.release||'Source'} ↗</a></h3>
 {l.permissions&&<p><strong>{pt?'Permissões':'Permissions'}</strong> · {l.permissions}</p>}

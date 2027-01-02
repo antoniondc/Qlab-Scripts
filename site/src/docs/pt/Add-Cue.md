@@ -1,157 +1,147 @@
-[Início](Home)  ›  [Scripts](Scripts)
+[Início](/Qlab-Scripts/pt/docs/Home/) › [Scripts](/Qlab-Scripts/pt/docs/Scripts/) › [Cue](/Qlab-Scripts/pt/docs/Scripts/#cue)
 
 # 🎬 Add Cue
 
-Crie uma cue com o tipo, o alvo e a lista configurados.
+Crie uma cue a partir da seleção atual. Use **Add Cue** para escolher o tipo ou execute um preset se já souber qual cue deseja criar.
+
+## 🚀 Início rápido
+
+**Seleção** — Uma ou mais cues de qualquer tipo. Se a nova cue exigir um alvo, selecione uma cue compatível. Para criar um Group, selecione cues com o mesmo pai.
 
 > [!IMPORTANT]
 > Confira o alvo antes de executar uma nova cue. Uma cue Start pode apontar para uma mídia em outra lista.
 
-`QLab 4.7+ · v5.0.0` `QLab 5 · v5.0.1` · [Sem classificação](Compatibility)
+1. Em Edit Mode, abra a lista de destino e selecione as cues.
+2. Execute **Add Cue** e escolha um tipo de cue, ou use um preset dedicado para pular o selecionador de tipo.
+3. Responda às solicitações na tela. Verifique as novas cues na lista e confira os alvos no Inspector.
 
-| Antes de executar | Configuração |
-| --- | --- |
-| 🎯 Escopo | Uma ou mais cues |
-| ▶️ Acionamento | [27 predefinições](Recalls) · Somente em Edit Mode |
-| ⚙️ Run in separate process (Recall) | false |
-| 📦 Requisitos | Consulte a tabela de implementação de cada versão do QLab abaixo. |
+**Resultado esperado**
 
-### Curvas de Fade no QLab 5
+Com o destino padrão, as novas cues aparecem na lista atual. A maioria dos presets cria uma cue para cada cue selecionada. **Add Cue - Group** cria um Group com toda a seleção.
 
-Add Cue cria um Fade para cada alvo selecionado. Em **Add Cue - Fade**, **Fade In** ou **Fade Out**, insira as opções abaixo antes da chamada a Utilities. Em Recalls antigos, declare as variáveis uma única vez junto às demais variáveis globais.
+![Creating a cue in QLab](/Qlab-Scripts/wiki/Imagens/QLab%20GIFs/Add%20Cue.gif)
 
-```applescript
-global FADE_CURVE, FADE_DOMAIN, FADE_INTENSITY
-set FADE_CURVE to "Custom Curve"
-set FADE_DOMAIN to "Slider"
-```
+## Como funciona
 
-| Parâmetro | Efeito |
-| --- | --- |
-| `FADE_CURVE` | Escolha `S-Curve`, `Custom Curve`, `Parametric Curve` ou `Linear Curve`. Em branco ou `normal` deixa o novo Fade em seus padrões workspace. |
-| `FADE_DOMAIN` | Escolha `Slider`, `Decibel` ou `Linear` para os níveis de áudio. Deixe em branco para manter o padrão. |
-| `FADE_INTENSITY` | Apenas para o `Parametric Curve`, use um número como o `1.5`. Omita-o para manter o padrão. |
+Quando uma cue selecionada já aponta para outra cue, o Add Cue normalmente usa esse alvo primeiro. Caso contrário, usa o próprio cue selecionada. Defina o `USE_DIRECT_SELECTION_TARGET` para `true` para atingir directamente a cue. Para os tipos de cue que necessitam de um arquivo, dispositivo ou mensagem, termine a configuração da nova cue no Inspector.
 
-**Custom Curve** seleciona a curva nativa na aba Curve do Inspector. Edite os pontos ali. Add Cue preserva a área de transferência e ignora as pastas de presets e as reservas. Os grupos existentes podem permanecer no workspace.
+## 🧪 Exemplos e configuração
 
-Use Utilities 1.12.0 ou posterior com os Recalls atuais. Mantenha o QLab 5 em primeiro plano e habilite Accessibility para automatizar o Inspector. Se houver erro após a criação, confira o Fade existente antes de tentar novamente. O QLab 4 cria um Fade padrão e ignora as três opções exclusivas do Inspector do QLab 5.
+Em uma duplicata workspace, [copie o Recall](/Qlab-Scripts/pt/docs/Recalls/#personalizar-um-preset) e abrir o seu **Script** aba no Inspector. Edite as linhas correspondentes acima da chamada da biblioteca. Remova o `--` principal para habilitar uma configuração comentada. Compile a cópia e depois teste- a no Edit Mode. A cópia substitui os padrões da biblioteca.
 
-## Configuração do destino e do Fade
+### Criar controles de reprodução em uma lista de exibição separada
 
-**Add Cue - Fade** herda do modelo de Fade do workspace os valores que você não especificar. Deixe a duração ou o nível em branco para manter o valor do modelo. Na janela avançada, selecione **Workspace default** para o modo ou a ação de parada. Sem valor de nível, a matriz permanece intacta. Digitar zero grava 0 dB. Apenas `FADE_MODE` determina como o Fade interpreta esse valor durante a reprodução.
-
-**Fade In** usa 0 dB. **Fade Out** usa −120 dB e Stop. Ambos sugerem seis segundos. Apague o valor da duração para usar o padrão do workspace.
-
-Deixe `TARGET_LIST_NAME` vazio para usar a lista original. Se informar um nome, ele deve identificar uma única lista. Quando a criação de listas estiver desativada, a ausência do destino cancela a ação com um aviso. `ADD_CUE_POPUP` solicita o destino e `SHOW_NOTIFICATIONS` controla as notificações de conclusão. No QLab 5, o padrão de `SKIP_IF_DISARMED` é false.
-
-`FADE_POPUP` aceita `"off"` para não perguntar, `"simple"` para solicitar a duração ou `"advanced"` para ajustar duração, modo, parada, nível e matriz. O QLab 5 também oferece curva, domínio e intensidade paramétrica. true equivale a simple e false a off. Níveis negativos geram FadeOut. Zero ou valores positivos geram FadeIn. A ação de parada acrescenta “and Stop”. Por exemplo, com −120 dB e parada ativada, `Q001 - AÇÃO - *Deixa*` passa a `Q001 - FadeOut and Stop - AÇÃO - *Deixa*`.
-
-## 🚀 Início rápido
-
-1. Selecione uma cue de áudio em Edit Mode.
-2. Execute **Add Cue - Fade Out**. Confira o alvo do novo Fade, a duração de seis segundos, o volume geral de −120 dB e a opção de parar o alvo ao final.
-
-> ⚠️ Para criar grupos, selecione cues do mesmo nível. O QLab 5 verifica se elas têm o mesmo grupo pai. Deixe o destino vazio para manter a lista atual.
-
-## 🎚 Fade Out
-
-![Aba Basics com o Fade 1.6 de seis segundos apontando para Rain 1.5](/Imagens/Screenshots/fade.svg)
-
-*Exemplo configurado manualmente no Inspector. O × vermelho ao lado de Rain indica que falta o arquivo de áudio. Vincule um arquivo válido antes de reproduzir.*
-
-```mermaid
-flowchart LR
- A["Audio · Opening music"] --> B["Add Cue - Fade Out"]
- B --> C["Fade · 6 seconds to −120 dB"]
- C -. "targets" .-> A
-```
-
-A maioria dos presets cria uma cue para cada item selecionado. Group reúne toda a seleção em um único grupo. Com o direcionamento direto desativado, Add Cue procura primeiro o alvo da cue selecionada e depois usa a própria cue. Para usar sempre a seleção, ative `USE_DIRECT_SELECTION_TARGET`.
-
-<details>
-<summary><strong>🧪 Faça um Fade Out de dez segundos</strong></summary>
-
-Em uma cópia do **Add Cue - Fade Out**, altere a linha de duração existente antes da chamada da biblioteca.
+Suponha que a sua mídia vive em uma lista e você quer o Start cues em outra. Crie uma lista chamada **Show** e dar-lhe um nome único. **Add Cue - Start**, use estas configurações.
 
 ```applescript
+set CUE_TYPE to "start"
+set TARGET_LIST_NAME to "Show"
+set CREATE_LIST_IF_MISSING to false
+set ADD_CUE_POPUP to false
+set APPEND_TARGET_TO_NAME to true
+```
+
+Selecione duas cues Audio e um Video cue na lista de mídia. Ativar a cópia. **Show**, procure por três Start cues com os nomes dos seus alvos. Verifique cada alvo no Inspector. Para criar paragens de correspondência, aplique as mesmas configurações de destino para **Add Cue - Stop** e selecione as cues original novamente.
+
+Se **Show** Está faltando, esta configuração para em vez de criar uma lista. Defina `CREATE_LIST_IF_MISSING` para `true` para criá-la automaticamente. Para escolher uma lista de cada vez, defina `ADD_CUE_POPUP` para `true`. Para ficar na lista atual, deixe o popup desligado e defina `TARGET_LIST_NAME` para `""`.
+
+### Fade para fora da música ao longo de dez segundos de uma cue Start
+
+Em uma cópia de **Add Cue - Fade Out**, mude os segundos sugeridos para dez. Defina o Fade para atingir um nível absoluto de -120 dB no master e pare a reprodução quando terminar.
+
+```applescript
+set USE_DIRECT_SELECTION_TARGET to false
+set LEVEL_MATRIX_LIST to {{0, 0}}
 set FADE_DURATION to 10
+set FADE_MODE to "absolute"
+set LEVEL_DB to -120
+set FADE_STOP_TARGET to true
+set FADE_POPUP to "off"
 ```
 
-Mantenha o nível absoluto e pare a configuração. Verifique a duração no Fade Inspector resultante. Veja [predefinições personalizadas](Customizing-Recalls).
+Selecione o Start cue que aponta para **Opening music** e acionar a cópia. Com o alvo direto desligado, o Fade segue o alvo do Start cue. No Fade Inspector, verificar o alvo Audio, duração de dez segundos, nível master absoluto e **Stop target when done**.
 
-</details>
+- **Start** → alvos Audio · Música de abertura
+- **Fade Out · 10 seconds** → alvos Audio · Música de abertura
 
-<details>
-<summary><strong>🔗 Configurações do Recall · 27</strong></summary>
+Para escolher as configurações de cada vez, mude `FADE_POPUP` para `"advanced"`. Com **Add Cue - Fade**, deixe a duração ou o nível em branco para manter o valor do modelo. Entrando em zero escreve 0 dB. Escolha **Workspace default** para herdar o modo ou parar a configuração.
 
-| Código | Política | Valores explícitos |
-| --- | --- | --- |
-| [Add Cue](https://github.com/antoniondc/Qlab-Scripts/blob/master/Scripts/Recall%20Script/Add%20Cue.applescript) | Somente em Edit Mode | Escolher o tipo de forma interativa |
-| [Add Cue - Arm](https://github.com/antoniondc/Qlab-Scripts/blob/master/Scripts/Recall%20Script/Add%20Cue%20-%20Arm.applescript) | Somente em Edit Mode | `CUE_TYPE="arm"` |
-| [Add Cue - Audio](https://github.com/antoniondc/Qlab-Scripts/blob/master/Scripts/Recall%20Script/Add%20Cue%20-%20Audio.applescript) | Somente em Edit Mode | `CUE_TYPE="audio"` |
-| [Add Cue - Camera](https://github.com/antoniondc/Qlab-Scripts/blob/master/Scripts/Recall%20Script/Add%20Cue%20-%20Camera.applescript) | Somente em Edit Mode | `CUE_TYPE="camera"` |
-| [Add Cue - Devamp](https://github.com/antoniondc/Qlab-Scripts/blob/master/Scripts/Recall%20Script/Add%20Cue%20-%20Devamp.applescript) | Somente em Edit Mode | `CUE_TYPE="devamp"` |
-| [Add Cue - Disarm](https://github.com/antoniondc/Qlab-Scripts/blob/master/Scripts/Recall%20Script/Add%20Cue%20-%20Disarm.applescript) | Somente em Edit Mode | `CUE_TYPE="disarm"` |
-| [Add Cue - Fade In](https://github.com/antoniondc/Qlab-Scripts/blob/master/Scripts/Recall%20Script/Add%20Cue%20-%20Fade%20In.applescript) | Somente em Edit Mode | `CUE_TYPE="fade", LEVEL_DB=0, LEVEL_MATRIX_LIST={{0,0}}, FADE_DURATION=6` |
-| [Add Cue - Fade Out](https://github.com/antoniondc/Qlab-Scripts/blob/master/Scripts/Recall%20Script/Add%20Cue%20-%20Fade%20Out.applescript) | Somente em Edit Mode | `CUE_TYPE="fade", LEVEL_DB=-120, LEVEL_MATRIX_LIST={{0,0}}, FADE_DURATION=6, FADE_STOP_TARGET=true` |
-| [Add Cue - Fade](https://github.com/antoniondc/Qlab-Scripts/blob/master/Scripts/Recall%20Script/Add%20Cue%20-%20Fade.applescript) | Somente em Edit Mode | `CUE_TYPE="fade"` |
-| [Add Cue - GoTo](https://github.com/antoniondc/Qlab-Scripts/blob/master/Scripts/Recall%20Script/Add%20Cue%20-%20GoTo.applescript) | Somente em Edit Mode | `CUE_TYPE="goto"` |
-| [Add Cue - Group](https://github.com/antoniondc/Qlab-Scripts/blob/master/Scripts/Recall%20Script/Add%20Cue%20-%20Group.applescript) | Somente em Edit Mode | `CUE_TYPE="group", GROUP_POPUP=true` |
-| [Add Cue - Light](https://github.com/antoniondc/Qlab-Scripts/blob/master/Scripts/Recall%20Script/Add%20Cue%20-%20Light.applescript) | Somente em Edit Mode | `CUE_TYPE="light"` |
-| [Add Cue - Load](https://github.com/antoniondc/Qlab-Scripts/blob/master/Scripts/Recall%20Script/Add%20Cue%20-%20Load.applescript) | Somente em Edit Mode | `CUE_TYPE="load"` |
-| [Add Cue - Memo](https://github.com/antoniondc/Qlab-Scripts/blob/master/Scripts/Recall%20Script/Add%20Cue%20-%20Memo.applescript) | Somente em Edit Mode | `CUE_TYPE="memo"` |
-| [Add Cue - Mic](https://github.com/antoniondc/Qlab-Scripts/blob/master/Scripts/Recall%20Script/Add%20Cue%20-%20Mic.applescript) | Somente em Edit Mode | `CUE_TYPE="mic"` |
-| [Add Cue - MIDI File](https://github.com/antoniondc/Qlab-Scripts/blob/master/Scripts/Recall%20Script/Add%20Cue%20-%20MIDI%20File.applescript) | Somente em Edit Mode | `CUE_TYPE="MIDI File"` |
-| [Add Cue - MIDI](https://github.com/antoniondc/Qlab-Scripts/blob/master/Scripts/Recall%20Script/Add%20Cue%20-%20MIDI.applescript) | Somente em Edit Mode | `CUE_TYPE="MIDI"` |
-| [Add Cue - Network](https://github.com/antoniondc/Qlab-Scripts/blob/master/Scripts/Recall%20Script/Add%20Cue%20-%20Network.applescript) | Somente em Edit Mode | `CUE_TYPE="network"` |
-| [Add Cue - Pause](https://github.com/antoniondc/Qlab-Scripts/blob/master/Scripts/Recall%20Script/Add%20Cue%20-%20Pause.applescript) | Somente em Edit Mode | `CUE_TYPE="pause"` |
-| [Add Cue - Reset](https://github.com/antoniondc/Qlab-Scripts/blob/master/Scripts/Recall%20Script/Add%20Cue%20-%20Reset.applescript) | Somente em Edit Mode | `CUE_TYPE="reset"` |
-| [Add Cue - Start](https://github.com/antoniondc/Qlab-Scripts/blob/master/Scripts/Recall%20Script/Add%20Cue%20-%20Start.applescript) | Somente em Edit Mode | `CUE_TYPE="start"` |
-| [Add Cue - Stop](https://github.com/antoniondc/Qlab-Scripts/blob/master/Scripts/Recall%20Script/Add%20Cue%20-%20Stop.applescript) | Somente em Edit Mode | `CUE_TYPE="stop"` |
-| [Add Cue - Target](https://github.com/antoniondc/Qlab-Scripts/blob/master/Scripts/Recall%20Script/Add%20Cue%20-%20Target.applescript) | Somente em Edit Mode | `CUE_TYPE="target"` |
-| [Add Cue - Text](https://github.com/antoniondc/Qlab-Scripts/blob/master/Scripts/Recall%20Script/Add%20Cue%20-%20Text.applescript) | Somente em Edit Mode | `CUE_TYPE="text"` |
-| [Add Cue - Timecode](https://github.com/antoniondc/Qlab-Scripts/blob/master/Scripts/Recall%20Script/Add%20Cue%20-%20Timecode.applescript) | Somente em Edit Mode | `CUE_TYPE="timecode"` |
-| [Add Cue - Video](https://github.com/antoniondc/Qlab-Scripts/blob/master/Scripts/Recall%20Script/Add%20Cue%20-%20Video.applescript) | Somente em Edit Mode | `CUE_TYPE="video"` |
-| [Add Cue - Wait](https://github.com/antoniondc/Qlab-Scripts/blob/master/Scripts/Recall%20Script/Add%20Cue%20-%20Wait.applescript) | Somente em Edit Mode | `CUE_TYPE="wait"` |
+Um nível negativo produz um nome FadeOut. Zero ou superior produz FadeIn. Com a parada ativada, `Q001 - Opening` torna-se `Q001 - FadeOut and Stop - Opening`.
 
-</details>
+### Adicionar uma nota, atraso ou comando MIDI
+
+Selecione uma cue e acione **Add Cue**. Escolha **Memo** e digite uma nota de ensaio no Inspector. Para um atraso, escolha **Wait** e definir a duração. Para um comando de console, escolha **MIDI** e configure a mensagem. Use o Recall dedicado correspondente para ignorar o tipo de selecionador da próxima vez.
+
+### Nomeia um Group como você o cria
+
+Em **Add Cue - Group**, mantenha `set GROUP_POPUP to true`. Selecione cues com o mesmo pai, ative o Recall e digite **Scene 1**. Verifique aquele Group chamado **Scene 1** contém a seleção. Defina o `GROUP_POPUP` para `false` numa cópia para ignorar a mensagem.
+
+> [!TIP]
+> Se o template associa `1` a Start, `7` a Fade e `0` a Group, use esses atalhos para criar cues diretamente. Confira seu [template](/Qlab-Scripts/pt/docs/Templates/) antes de usar os atalhos.
 
 <details>
-<summary><strong>⚙️ Configuração</strong></summary>
+<summary><strong>Outras configurações paras novas cues</strong></summary>
 
-[Padrões da biblioteca](Configuration) para as chaves partilhadas. Um programa ou Recall pode sobrescrevê- las. Verifique a predefinição acima antes de editar.
-
-| Chave | Valor da biblioteca | Objecto |
-| --- | --- | --- |
-| `APPEND_TARGET_TO_NAME` | `false` | Incluir o nome de exibição do alvo resolvido |
-| `USE_DIRECT_SELECTION_TARGET` | `false` | Usar a própria seleção como alvo, mesmo quando ela aponta para outra cue |
-| `TARGET_LIST_NAME` | `""` | Vazio mantém a lista atual. |
-| `CUE_TYPE` | `"start"` | Tipo da nova cue, como Audio, Start, Fade ou Group |
-| `CREATE_LIST_IF_MISSING` | `true` | Criar um destino ausente |
-| `ADD_CUE_POPUP` | `false` | Pedir uma lista |
+| Chave | Padrão | Finalidade |
+|---|---|---|
 | `SHOW_NOTIFICATIONS` | `true` | Mostrar os avisos de conclusão |
-| `SKIP_IF_DISARMED` | `false` | Ativar Skip If Disarmed no QLab 5 |
-| `SET_CUE_ARMED` | `true` | Armar novas cues |
-| `SET_CUE_AUTOLOAD` | `false` | Ativar Auto-load nas novas cues |
-| `SET_CUE_FLAGGED` | `false` | Marcar novas cues com Flag |
-| `SET_CUE_CONTINUE` | `"do_not_continue"` | Usar do_not_continue, auto_continue ou auto_follow |
-| `FADE_DURATION` | Modelo de workspace (Fade) | Duração do Fade em segundos |
-| `FADE_MODE` | Modelo do workspace | Destino absoluto ou alteração relativa |
-| `FADE_STOP_TARGET` | Modelo do workspace | Ativar a paragem do alvo no fim |
-| `FADE_POPUP` | `"simple"` em Fade Recalls | Opções off, simple ou advanced |
-| `LEVEL_MATRIX_LIST` | `{{0, 0}}` | Posições da matriz. {{0, 0}} indica o master |
-| `LEVEL_DB` | Modelo do workspace | Valor em dB ou variação relativa nas células selecionadas |
-| `GROUP_POPUP` | Desativado se omitido | Pedir um nome de grupo |
+| `SKIP_IF_DISARMED` | `false` | Saltar as cues desarmado no QLab 5 |
+| `SET_CUE_ARMED` | `true` | Armar as novas cues |
+| `SET_CUE_AUTOLOAD` | `false` | Ativar o carregamento automático |
+| `SET_CUE_FLAGGED` | `false` | Bandeiras novas cues |
+| `SET_CUE_CONTINUE` | `"do_not_continue"` | Usar do_ not_ continue, auto_ continue ou auto_ follow |
 
 </details>
 
-<details>
-<summary><strong>🛠️ Implementação e requisitos</strong></summary>
+## 🔗 Presets de Recall
 
-| Código | Versão | Processo separado | Permissões | Dependências |
-| --- | --- | --- | --- | --- |
-| [QLab 4.7+](https://github.com/antoniondc/Qlab-Scripts/blob/master/Scripts/V4/Cue/Add%20Cue.applescript) | 5.0.0 | true | Automação (QLab) | Applescript Utilities.scpt 1.16.0+, Set Level.scpt |
-| [QLab 5](https://github.com/antoniondc/Qlab-Scripts/blob/master/Scripts/V5/Cue/Add%20Cue.applescript) | 5.0.1 | true | Automação (QLab), Acessibilidade para o inspetor de curvas | Applescript Utilities.scpt 1.16.0+, Set Level.scpt |
+**Modo de execução** — Todos os 28 Recalls rodam apenas em Edit Mode.
+
+Cada Recall cria uma cue. A coluna de propósito descreve o que a nova cue faz. Selecione um nome Recall para abrir sua fonte.
+
+| Recall | Finalidade | Configurações predefinidas |
+|---|---|---|
+| [Add Cue](https://github.com/antoniondc/Qlab-Scripts/blob/master/Scripts/Recall%20Script/Add%20Cue.applescript) | Escolha o tipo de cue ao executar o Recall. | Interativa |
+| [Add Cue - Arm](https://github.com/antoniondc/Qlab-Scripts/blob/master/Scripts/Recall%20Script/Add%20Cue%20-%20Arm.applescript) | Armar um alvo da cue. | `CUE_TYPE="arm"` |
+| [Add Cue - Audio](https://github.com/antoniondc/Qlab-Scripts/blob/master/Scripts/Recall%20Script/Add%20Cue%20-%20Audio.applescript) | Reproduz um arquivo de áudio. | `CUE_TYPE="audio"` |
+| [Add Cue - Camera](https://github.com/antoniondc/Qlab-Scripts/blob/master/Scripts/Recall%20Script/Add%20Cue%20-%20Camera.applescript) | Mostra uma alimentação da câmara. | `CUE_TYPE="camera"` |
+| [Add Cue - Devamp](https://github.com/antoniondc/Qlab-Scripts/blob/master/Scripts/Recall%20Script/Add%20Cue%20-%20Devamp.applescript) | Sai de uma secção de loops. | `CUE_TYPE="devamp"` |
+| [Add Cue - Disarm](https://github.com/antoniondc/Qlab-Scripts/blob/master/Scripts/Recall%20Script/Add%20Cue%20-%20Disarm.applescript) | Desarme um alvo da cue. | `CUE_TYPE="disarm"` |
+| [Add Cue - Fade](https://github.com/antoniondc/Qlab-Scripts/blob/master/Scripts/Recall%20Script/Add%20Cue%20-%20Fade.applescript) | Fade um alvo usando o modelo e sua entrada. | `CUE_TYPE="fade"` |
+| [Add Cue - Fade In](https://github.com/antoniondc/Qlab-Scripts/blob/master/Scripts/Recall%20Script/Add%20Cue%20-%20Fade%20In.applescript) | Sugerir um fade de seis segundos para 0 dB. | `CUE_TYPE="fade"`<br>`LEVEL_DB=0`<br>`LEVEL_MATRIX_LIST={{0,0}}`<br>`FADE_DURATION=6` |
+| [Add Cue - Fade Out](https://github.com/antoniondc/Qlab-Scripts/blob/master/Scripts/Recall%20Script/Add%20Cue%20-%20Fade%20Out.applescript) | Sugerir um fade de seis segundos para -120 dB e parar o alvo. | `CUE_TYPE="fade"`<br>`LEVEL_DB=-120`<br>`LEVEL_MATRIX_LIST={{0,0}}`<br>`FADE_DURATION=6`<br>`FADE_STOP_TARGET=true` |
+| [Add Cue - GoTo](https://github.com/antoniondc/Qlab-Scripts/blob/master/Scripts/Recall%20Script/Add%20Cue%20-%20GoTo.applescript) | Mova o playhead para um alvo da cue. | `CUE_TYPE="goto"` |
+| [Add Cue - Group](https://github.com/antoniondc/Qlab-Scripts/blob/master/Scripts/Recall%20Script/Add%20Cue%20-%20Group.applescript) | Repartir as cues selecionado num Group. | `CUE_TYPE="group"`<br>`GROUP_POPUP=true` |
+| [Add Cue - Light](https://github.com/antoniondc/Qlab-Scripts/blob/master/Scripts/Recall%20Script/Add%20Cue%20-%20Light.applescript) | Controle de iluminação. | `CUE_TYPE="light"` |
+| [Add Cue - Load](https://github.com/antoniondc/Qlab-Scripts/blob/master/Scripts/Recall%20Script/Add%20Cue%20-%20Load.applescript) | Load um alvo da cue. | `CUE_TYPE="load"` |
+| [Add Cue - MIDI](https://github.com/antoniondc/Qlab-Scripts/blob/master/Scripts/Recall%20Script/Add%20Cue%20-%20MIDI.applescript) | Envie uma mensagem MIDI. | `CUE_TYPE="MIDI"` |
+| [Add Cue - MIDI File](https://github.com/antoniondc/Qlab-Scripts/blob/master/Scripts/Recall%20Script/Add%20Cue%20-%20MIDI%20File.applescript) | Reproduz um arquivo MIDI. | `CUE_TYPE="MIDI File"` |
+| [Add Cue - Memo](https://github.com/antoniondc/Qlab-Scripts/blob/master/Scripts/Recall%20Script/Add%20Cue%20-%20Memo.applescript) | Adicione uma nota à lista de cues. | `CUE_TYPE="memo"` |
+| [Add Cue - Mic](https://github.com/antoniondc/Qlab-Scripts/blob/master/Scripts/Recall%20Script/Add%20Cue%20-%20Mic.applescript) | Route uma entrada de áudio ao vivo. | `CUE_TYPE="mic"` |
+| [Add Cue - Network](https://github.com/antoniondc/Qlab-Scripts/blob/master/Scripts/Recall%20Script/Add%20Cue%20-%20Network.applescript) | Enviar uma mensagem de rede. | `CUE_TYPE="network"` |
+| [Add Cue - Pause](https://github.com/antoniondc/Qlab-Scripts/blob/master/Scripts/Recall%20Script/Add%20Cue%20-%20Pause.applescript) | Pause um alvo da cue. | `CUE_TYPE="pause"` |
+| [Add Cue - Reset](https://github.com/antoniondc/Qlab-Scripts/blob/master/Scripts/Recall%20Script/Add%20Cue%20-%20Reset.applescript) | Reset um alvo da cue. | `CUE_TYPE="reset"` |
+| [Add Cue - Script](https://github.com/antoniondc/Qlab-Scripts/blob/master/Scripts/Recall%20Script/Add%20Cue%20-%20Script.applescript) | Faz um AppleScript. | `CUE_TYPE="script"` |
+| [Add Cue - Start](https://github.com/antoniondc/Qlab-Scripts/blob/master/Scripts/Recall%20Script/Add%20Cue%20-%20Start.applescript) | Start um alvo da cue. | `CUE_TYPE="start"` |
+| [Add Cue - Stop](https://github.com/antoniondc/Qlab-Scripts/blob/master/Scripts/Recall%20Script/Add%20Cue%20-%20Stop.applescript) | Stop um alvo da cue. | `CUE_TYPE="stop"` |
+| [Add Cue - Target](https://github.com/antoniondc/Qlab-Scripts/blob/master/Scripts/Recall%20Script/Add%20Cue%20-%20Target.applescript) | Mude o alvo de outra cue. | `CUE_TYPE="target"` |
+| [Add Cue - Text](https://github.com/antoniondc/Qlab-Scripts/blob/master/Scripts/Recall%20Script/Add%20Cue%20-%20Text.applescript) | Mostra o texto. | `CUE_TYPE="text"` |
+| [Add Cue - Timecode](https://github.com/antoniondc/Qlab-Scripts/blob/master/Scripts/Recall%20Script/Add%20Cue%20-%20Timecode.applescript) | Gerar o código de tempo. | `CUE_TYPE="timecode"` |
+| [Add Cue - Video](https://github.com/antoniondc/Qlab-Scripts/blob/master/Scripts/Recall%20Script/Add%20Cue%20-%20Video.applescript) | Reproduza um vídeo ou mostre uma imagem. | `CUE_TYPE="video"` |
+| [Add Cue - Wait](https://github.com/antoniondc/Qlab-Scripts/blob/master/Scripts/Recall%20Script/Add%20Cue%20-%20Wait.applescript) | Inserir um atraso a tempo. | `CUE_TYPE="wait"` |
+
+## Solução de problemas
+
+- **O cue aparece em outra lista.** Verifique o destino do preset e qualquer lista que você escolheu na janela.
+- **Nenhum cue aparece.** Verifique o Edit Mode e o nome do destino. Duplique nomes impede uma correspondência única. Uma lista em falta para a criação se a criação automática da lista estiver desativada.
+- **O Fade tem como alvo o Start cue.** Verifique a configuração direta de segmentação e verifique se o Start cue tem um alvo válido.
+
+## 🛠️ Arquivos de origem e créditos
+
+<details>
+<summary><strong>Ver arquivos de origem, créditos e caminho de instalação</strong></summary>
+
+Arquivos de origem · [QLab 4.7+](https://github.com/antoniondc/Qlab-Scripts/blob/master/Scripts/V4/Cue/Add%20Cue.applescript) · [QLab 5](https://github.com/antoniondc/Qlab-Scripts/blob/master/Scripts/V5/Cue/Add%20Cue.applescript)
 
 Créditos · Antonio Nunes
 
@@ -161,8 +151,11 @@ Inicializadores · `initCueConfig()`, `initFadeConfig()`, `initLevelConfig()`
 
 </details>
 
-[Executar scripts](Running-Scripts) · [Configuração](Configuration) · [Solução de problemas](Troubleshooting) · [Contribuir](Contributing)
+## Scripts relacionados
 
-## Controles de alvo e nível
+- [Set Level](/Qlab-Scripts/pt/docs/Set-Level/) — Ajuste diretamente o ganho de uma cue.
+- [Apply Cue Template](/Qlab-Scripts/pt/docs/Apply-Cue-Template/) — Reutilizar as configurações de um modelo.
 
-`USE_DIRECT_SELECTION_TARGET` usa a própria cue selecionada. Com false, a ação tenta primeiro o alvo dessa cue. `RELATIVE_MODE` controla o ajuste de [Set Level](Set-Level). Use `FADE_MODE` para escolher entre Fade relativo e absoluto.
+---
+
+[Referência de scripts](/Qlab-Scripts/pt/docs/Scripts/) · [Personalizar um preset](/Qlab-Scripts/pt/docs/Recalls/#personalizar-um-preset) · [Solução de problemas](/Qlab-Scripts/pt/docs/Recovery/) · [Compatibilidade](/Qlab-Scripts/pt/docs/Compatibility/)
