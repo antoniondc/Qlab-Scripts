@@ -41,6 +41,8 @@ def validate(version, app):
     target = re.compile(rf'\bapplication\s+(?:id\s+"com\.figure53\.qlab\.{version}"|"QLab")', re.I)
     probe = f'using terms from application "{app}"\nget q name of first cue of front workspace\nend using terms from'
     files = sorted(Path(f"Scripts/V{version}").rglob("*.applescript"))
+    if version == "4":
+        files.append(Path("Scripts/V4/Files/AutoSave.app/Contents/document.wflow"))
     if not files and version != "3":
         raise ValueError(f"No V{version} scripts found")
     failed = skipped = warnings = 0
@@ -52,7 +54,13 @@ def validate(version, app):
             print("::notice::No V3 scripts found. Only the dictionary probe ran.")
             return 0, 0, 0, 0
         for index, path in enumerate(files):
-            source = path.read_text(encoding="utf-8-sig")
+            if path.suffix == ".wflow":
+                workflow = plistlib.loads(path.read_bytes())
+                source = workflow["actions"][0]["action"]["ActionParameters"]["source"]
+                if not source.strip():
+                    raise ValueError(f"Missing AppleScript in {path}")
+            else:
+                source = path.read_text(encoding="utf-8-sig")
             dependency = EXTERNAL.search(source)
             if dependency and not Path("/Applications", dependency[1] + ".app").exists() and not (
                     dependency[1] == "Logic Pro X" and Path("/Applications/Logic Pro.app").exists()):

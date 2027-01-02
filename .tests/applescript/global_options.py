@@ -1,67 +1,69 @@
-"""Exercise option resolution without opening a workspace or starting playback."""
+"""Exercise configuration precedence without opening a workspace or playing cues."""
 import re
 import unittest
-from add_cue import handler, check
+
+from add_cue import UtilitiesCase
 from workspace_binding import SCRIPTS, source
 
 
-class OptionTests(unittest.TestCase):
-    def test_removed_declarations(self):
-        retired = set("""
-            GROUP_CUE_NUMBER FADE_TIME LOOP_COUNT FORCE_INFINITE_LOOP
-            ORIGINAL_CUE_LIST_NAME TEMPLATE_POPUP USER_MODE SEARCH_TERM
-            FADE_TARGET_VOLUME FADE_SOURCE_VOLUME VOLUME_PERCENT
-        """.split())
-        for file in SCRIPTS.rglob("*.applescript"):
-            for line in source(file).splitlines():
-                code = line.partition("--")[0].strip()
-                if code.lower().startswith("global "):
-                    self.assertFalse(retired.intersection(re.findall(r"\w+", code.upper())), file)
-
+class OptionTests(UtilitiesCase):
     def test_options(self):
         cases = [
-            ("Loop Cue", "PlayCount", "PLAY_COUNT", 1, "FORCE_INFINITE_LOOP", "true", 0),
-            ("Random Repeat Cue", "PlayCount", "PLAY_COUNT", 0, "LOOP_COUNT", 5, 5),
-            ("Shuffles child cues inside a Group", "TargetNumber", "TARGET_CUE_NUMBER",
-             '"FOLD001"', "GROUP_CUE_NUMBER", '"G2"', '"G2"'),
-            ("Media player control", "FadeDuration", "FADE_DURATION", 3, "FADE_TIME", 30, 30),
-            ("Add Cue", "FadeDuration", "FADE_DURATION", 6, None, None, None),
-            ("Create Line Check Cues", "FadeDuration", "FADE_DURATION", 6, None, None, None),
+            ("Loop Cue", "Loop", "PLAY_COUNT", "1", "3", "0"),
+            ("Loop Cue", "Loop", "FORCE_INFINITE_LOOP", "false", "true", "false"),
+            ("Random Repeat Cue", "RandomRepeat", "TARGET_CUE_NUMBER", '"AMB999"', '"A1"', '"B2"'),
+            ("Shuffles child cues inside a Group", "Shuffle", "GROUP_CUE_NUMBER", '"FOLD001"', '"G2"', '"G3"'),
+            ("Media player control", "Media", "FADE_TIME", "3", "30", "4"),
+            ("Add Cue", "Fade", "FADE_DURATION", "6", "12", "0"),
+            ("Create Line Check Cues", "Fade", "FADE_DURATION", "6", "12", "4"),
         ]
-        for version in ["V4", "V5"]:
-            for name, option, key, default, old, value, expected in cases:
-                with self.subTest(version=version, name=name):
-                    code = source(next((SCRIPTS / version).rglob(name + ".applescript")))
-                    fn = "resolved" + option
-                    code = "\n".join(code.splitlines())
-                    script = f"global {key}\n" + handler(code, fn)
-                    if old:
-                        start = code.index("-- Compatibilidade com Recalls antigos")
-                        read_old = code[start:code.index("end try", start)+7]
-                        self.assertIn("my " + fn + "(legacyOption)", code)
-                        script += read_old + "\n"
-                    call = fn + ("(legacyOption)" if old else "()")
-                    script += f'if {call} is not {default} then error "default"\n'
-                    if old:
-                        script += f'set {old} to {value}\n{read_old}\nif {call} is not {expected} then error "legacy"\n'
-                    new = '"G3"' if option == "TargetNumber" else 4
-                    winner = 0 if old == "FORCE_INFINITE_LOOP" else new
-                    script += f'set {key} to {new}\nif {call} is not {winner} then error "priority"\n'
-                    if option == "PlayCount":
-                        if old == "FORCE_INFINITE_LOOP":
-                            script += "set FORCE_INFINITE_LOOP to false\n" + read_old + "\n"
-                        script += f'''
-set {key} to 0
-if {call} is not 0 then error "infinite"
-set {key} to -1
+        for version in (4, 5):
+            for name, config, key, default, supplied, override in cases:
+                with self.subTest(version=version, name=name, key=key):
+                    code = source(next((SCRIPTS / f"V{version}").rglob(name + ".applescript")))
+                    self.assertRegex(code, rf"(?m)^global [^\n]*\b{key}\b")
+                    init = f"init{config}Config()"
+                    self.assertIn("'s " + init, code)
+                    for workspace, explicit, expected in [
+                        ("other", "", default),
+                        ("test", "", supplied),
+                        ("test", f"set {key} to {override}", override),
+                    ]:
+                        with self.subTest(workspace=workspace, explicit=explicit):
+                            self.check_config(version, key, f"""
+set WORKSPACE_DEFAULTS to {{"{workspace}", {{{{"{key}", {supplied}}}}}}}
+{explicit}
+u's {init}
+if {key} is not {expected} then error "unexpected {key}: " & ({key} as text)
+""")
+
+    def test_random_repeat_count(self):
+        # Random Repeat owns LOOP_COUNT locally, independently of Loop Cue's PLAY_COUNT.
+        for version in (4, 5):
+            path = next((SCRIPTS / f"V{version}").rglob("Random Repeat Cue.applescript"))
+            code = source(path)
+            block = re.search(r"(?m)^try\s+set LOOP_COUNT to LOOP_COUNT\s+on error\s+set LOOP_COUNT to 0(?: --[^\n]*)?\s+end try$", code)
+            self.assertIsNotNone(block)
+            self.assertIn("if LOOP_COUNT is 0 then", code)
+            self.assertIn("repeat with i from 1 to LOOP_COUNT", code)
+            self.check_config(version, "LOOP_COUNT", f"""
+{block.group()}
+if LOOP_COUNT is not 0 then error "infinite default"
+set LOOP_COUNT to 5
+{block.group()}
+if LOOP_COUNT is not 5 then error "explicit repeat count"
+""")
+
+    def test_invalid_workspace_type(self):
+        self.check_config(5, "FADE_DURATION", """
+set WORKSPACE_DEFAULTS to {"test", {{"FADE_DURATION", "invalid"}}}
 try
-    {call}
-on error
-    return
+    u's initFadeConfig()
+    error "invalid duration accepted"
+on error msg
+    if msg is not "Invalid workspace default for FADE_DURATION" then error msg
 end try
-error "negative count accepted"
-'''
-                    check(script)
+""")
 
 
 if __name__ == "__main__":

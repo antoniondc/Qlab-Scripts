@@ -60,4 +60,4 @@ Exchange tests for 5.0, V3 and the six conversion directions require files under
 
 Application tests live under `.tests/apps/<app>`. Utility and Compare tests live under `.tests/applescript`. CI entry points live in `.github/scripts`. Test-only changes select the relevant suite without adding test files to the application fingerprints.
 
-The standalone modules `workspace_binding.py`, `add_cue.py` and `global_options.py` still expect older AppleScript handlers and declarations. They are outside the automated `test_*.py` suite. Keep these checks separate until their expectations are reviewed.
+The Utilities suite also runs the workspace, Add Cue and configuration tests through `test_script_settings.py`. They compile Utilities in a temporary directory and exercise isolated handlers with simulated workspace data. Recall target validation lives in `test_source_catalog.py`. AutoSave checks cover the QLab 4 Recall, standalone script and Automator workspace selector. AppleScript Validation also compiles the embedded Automator source against QLab 4 without running the backup.

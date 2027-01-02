@@ -1,63 +1,88 @@
-"""Run only the pure placement handler and Utilities defaults, without QLab."""
+"""Check Add Cue presets with an isolated copy of Utilities and no QLab events."""
+import re
 import subprocess
+import tempfile
 import unittest
+from pathlib import Path
+
 from workspace_binding import SCRIPTS, source
 
 
-def handler(code, name):
-    start = code.index("on " + name + "(")
-    return code[start:code.index("end " + name, start)] + "end " + name + "\n"
+class UtilitiesCase(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        tmp = tempfile.TemporaryDirectory()
+        cls.addClassCleanup(tmp.cleanup)
+        cls.library = Path(tmp.name) / "Utilities.scpt"
+        subprocess.run(["osacompile", "-o", cls.library,
+                        SCRIPTS / "Applescript Utilities.applescript"], check=True)
+
+    def check_config(self, version, keys, statements):
+        script = f"""
+global QS_CONTEXT, WORKSPACE_DEFAULTS, {keys}
+on run argv
+    set u to load script POSIX file (item 1 of argv)
+    set u's libraryMajor to {version}
+    set QS_CONTEXT to {{"app", "test"}}
+    set WORKSPACE_DEFAULTS to {{"test", {{}}}}
+    {statements}
+end run
+"""
+        result = subprocess.run(["osascript", "-", self.library], input=script,
+                                text=True, capture_output=True)
+        self.assertEqual(result.returncode, 0, result.stderr)
 
 
-def check(script):
-    subprocess.run(["osascript", "-"], input=script, text=True, check=True)
+class AddCueTests(UtilitiesCase):
+    def test_group_placement(self):
+        for version, guard, anchor in [
+            (4, "if firstParentID is not newGroupID then", "before (cue id firstID of sourceContainer)"),
+            (5, "if not firstWasGrouped then", "before firstCue"),
+        ]:
+            with self.subTest(version=version):
+                code = source(SCRIPTS / f"V{version}/Cue/Add Cue.applescript")
+                block = code.split(guard, 1)[1]
+                self.assertIn(anchor, block.split("end if", 1)[0])
+                self.assertRegex(block, r"(?m)^\s*move .* to end of newGroup$")
 
+    def test_presets(self):
+        for version in (4, 5):
+            for kind, popup in [("Group", "true"), ("Memo", "false")]:
+                with self.subTest(version=version, kind=kind):
+                    recall = source(SCRIPTS / f"Recall Script/Add Cue - {kind}.applescript")
+                    self.assertIn('runRecall("Cue:Add Cue.scpt")', recall)
+                    settings = re.findall(r'(?m)^set (?:CUE_TYPE|GROUP_POPUP) to (?:"\w+"|true|false)', recall)
+                    self.check_config(version, "CUE_TYPE, GROUP_POPUP, SET_CUE_CONTINUE, SKIP_IF_LIST_EXISTS",
+                                      "\n".join(settings) + f"""
+set SKIP_IF_LIST_EXISTS to false
+u's initCueConfig()
+if SKIP_IF_LIST_EXISTS then error "override lost"
+if CUE_TYPE is not "{kind.lower()}" or GROUP_POPUP is not {popup} then error "preset"
+if SET_CUE_CONTINUE is not "do_not_continue" then error "continue"
+""")
 
-class AddCueTests(unittest.TestCase):
-    def test_positions(self):
-        for version in ["V4", "V5"]:
-            code = source(SCRIPTS / version / "Cue/Add Cue.applescript")
-            check(handler(code, "placementPlan") + '''
-repeat with n in {1, 3}
-    set k to contents of n
-    repeat with pos in {"before", "after", "default"}
-        set steps to placementPlan(contents of pos, k)
-        if (count steps) is not k then error "count"
-        repeat with i from 1 to k
-            set expectedStep to {i as integer, contents of pos, ""}
-            if (item i of steps) is not expectedStep then error ("anchor " & (item i of steps as text) & " vs " & (expectedStep as text))
-        end repeat
-    end repeat
-    if placementPlan("first", k) is not {{1, "before", ""}} then error "first"
-    if placementPlan("last", k) is not {{k, "after", ""}} then error "last"
-    if placementPlan("section", k) is not {{1, "before", " (START)"}, {k, "after", " (END)"}} then error "section"
-end repeat
-if placementPlan("section", 0) is not {} then error "empty"
+    def test_section_heading(self):
+        recall = source(SCRIPTS / "Recall Script/Add Section Heading.applescript")
+        self.assertIn('runRecall("Tools:Add Section Heading.scpt")', recall)
+        for version in (4, 5):
+            code = source(SCRIPTS / f"V{version}/Tools/Add Section Heading.applescript")
+            plan = re.search(r"(?ms)^on headingPlan\(placement\).*?^end headingPlan$", code).group()
+            subprocess.run(["osascript", "-"], input=plan + """
+if my headingPlan("section") is not {true,true} then error "section"
+if my headingPlan("before") is not {true,false} then error "before"
+if my headingPlan("after") is not {false,true} then error "after"
 try
-    placementPlan("typo", 1)
+    my headingPlan("typo")
 on error
     return
 end try
-error "invalid mode accepted"
-''')
-
-    def test_presets(self):
-        utils = source(SCRIPTS / "Applescript Utilities.applescript")
-        declarations = "\n".join(x for x in utils.splitlines() if x.startswith("global "))
-        defaults = declarations + "\n" + handler(utils, "initEditOnly") + handler(utils, "initGlobals")
-        for name, expected in [
-            ("Add Cue - Group", '{"group", "default", "", true, "do_not_continue"}'),
-            ("Add Cue - Memo", '{"memo", "default", "", false, "do_not_continue"}'),
-            ("Add Section Heading", '{"memo", "last", "==== New Section ====", true, "continue"}'),
-        ]:
-            recall = source(SCRIPTS / "Recall Script" / (name + ".applescript"))
-            self.assertIn('"Cue:Add Cue.scpt"', recall)
-            settings = "\n".join(x for x in recall.split("set utils to")[0].splitlines() if x.startswith("set "))
-            check(defaults + "\n" + settings + '''
-set SKIP_IF_LIST_EXISTS to false
-initGlobals()
-if SKIP_IF_LIST_EXISTS then error "override lost"
-if {CUE_TYPE, CUE_POSITION, CUE_NAME, CUE_NAME_POPUP, SET_CUE_CONTINUE} is not ''' + expected + ' then error "wrong preset"')
+error "invalid placement accepted"
+""", text=True, check=True)
+            self.check_config(version, "SECTION_NAME, HEADING_POSITION, MEMO_AUTO_CONTINUE", """
+u's initHeadingConfig()
+if SECTION_NAME is not "==== New Section ====" then error "title"
+if HEADING_POSITION is not "section" or MEMO_AUTO_CONTINUE then error "heading defaults"
+""")
 
 
 if __name__ == "__main__":
