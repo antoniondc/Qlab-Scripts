@@ -9,7 +9,11 @@ global SHOW_NOTIFICATIONS, EDIT_ONLY
 -- Inicializa as Utilities
 -------------------------------------------------------------------
 set utils to my loadQLabUtilities()
-utils's runRecallForVersion("Files:AutoSave.scpt", 4, "AutoSave")
+if utils's qlabIdentifier(missing value) is "com.figure53.QLab.3" then
+	utils's runRecallForVersion("Files:AutoSave.scpt", 3, "AutoSave")
+else
+	utils's runRecallForVersion("Files:AutoSave.scpt", 4, "AutoSave")
+end if
 
 on loadQLabUtilities()
 	set rel to "Script Libraries:Qlab:Applescript Utilities.scpt"
@@ -27,11 +31,11 @@ end loadQLabUtilities
 -- Script metadata
 --------------------------------------------------------------------------------
 property SCRIPT_ID : "qlab.recall.autosave"
-property SCRIPT_VERSION : "1.1.3"
+property SCRIPT_VERSION : "1.2.0"
 property SCRIPT_DESCRIPTION : "Creates a backup of the current QLab workspace."
 property SEPARATE_PROCESS : false
 property SCRIPT_AUTHOR : "Antonio Nunes"
 property URL : "https://github.com/antoniondc/Qlab-Scripts/wiki/AutoSave"
-property QLAB_COMPATIBILITY : "4"
+property QLAB_COMPATIBILITY : "3, 4"
 property REQUIRES_PERMISSIONS : "Automation (QLab), Automation (Finder), Read/write access to project files"
 property DEPENDENCIES : "Applescript Utilities.scpt 1.23.0+, AutoSave.scpt"

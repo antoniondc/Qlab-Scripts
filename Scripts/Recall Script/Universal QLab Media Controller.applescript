@@ -45,6 +45,6 @@ property SCRIPT_DESCRIPTION : "Controls playback in the selected media player."
 property SEPARATE_PROCESS : false
 property SCRIPT_AUTHOR : "Antonio Nunes"
 property URL : "https://github.com/antoniondc/Qlab-Scripts/wiki/Media-player-control"
-property QLAB_COMPATIBILITY : "4, 5"
+property QLAB_COMPATIBILITY : "3, 4, 5"
 property REQUIRES_PERMISSIONS : "Automation (QLab), Automation (System Events), Accessibility, Automation (selected player)"
 property DEPENDENCIES : "Applescript Utilities.scpt 1.9.0+, Media player control.scpt"

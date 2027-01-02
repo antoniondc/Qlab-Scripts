@@ -8,7 +8,7 @@ property SCRIPT_AUTHOR : "Unknown"
 property URL : "https://github.com/antoniondc/Qlab-Scripts"
 property QLAB_COMPATIBILITY : "3"
 property REQUIRES_PERMISSIONS : "Automation (QLab)"
-property DEPENDENCIES : "Applescript Utilities.scpt 1.9.0+"
+property DEPENDENCIES : "Applescript Utilities.scpt 1.24.0+"
 
 --###EXPERIMENTAL###: this script was developed for a specific show, so may not be generally useful. If you click in the waveform of an Audio Cue and run the script it will attempt to load the entire sequence of nested cues you are in to that point in time: useful for choosing a cue point visually. It assumes the sequence hierarchy is entirely "Timeline" Group Cues, although it can cope with the parent of the selected cue being a "Start first child and go to next cue" Group Cue. The load time calculated is copied to the Clipboard for you to paste in next time.
 
@@ -83,16 +83,16 @@ on loadQLabUtilities()
 		set linkedLib to QS_LINK_LIBRARY
 	end try
 	if linkedLib is not missing value then
-		linkedLib's requireLibraryVersion("1.9.0")
+		linkedLib's requireLibraryVersion("1.24.0")
 		return linkedLib
 	end if
-	set rel to "Script Libraries:Qlab3:Applescript Utilities.scpt"
+	set rel to "Script Libraries:Qlab:Applescript Utilities.scpt"
 	try
 		set p to ((path to library folder from user domain as text) & rel) as alias
 	on error
 		set p to ((path to library folder from local domain as text) & rel) as alias
 	end try
 	set lib to load script p
-	if not (lib's requireLibraryVersion("1.9.0")) then error "Utilities 1.9.0 required"
+	if not (lib's requireLibraryVersion("1.24.0")) then error "Utilities 1.24.0 required"
 	return lib
 end loadQLabUtilities

@@ -32,6 +32,6 @@ property SCRIPT_DESCRIPTION : "Adjusts properties of selected cues in a batch."
 property SEPARATE_PROCESS : true
 property SCRIPT_AUTHOR : "Unknown"
 property URL : "https://github.com/antoniondc/Qlab-Scripts/wiki/Cue-Adjust-Selection"
-property QLAB_COMPATIBILITY : "4, 5"
+property QLAB_COMPATIBILITY : "3, 4, 5"
 property REQUIRES_PERMISSIONS : "Automation (QLab)"
 property DEPENDENCIES : "Applescript Utilities.scpt 1.9.0+, Cue Adjust Selection.scpt"

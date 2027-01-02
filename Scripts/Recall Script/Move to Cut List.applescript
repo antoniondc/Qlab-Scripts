@@ -36,6 +36,6 @@ property SCRIPT_DESCRIPTION : "Moves selected cues to the cut list and disables 
 property SEPARATE_PROCESS : false
 property SCRIPT_AUTHOR : "Antonio Nunes"
 property URL : "https://github.com/antoniondc/Qlab-Scripts/wiki/Move-to-Cut-List"
-property QLAB_COMPATIBILITY : "4, 5"
+property QLAB_COMPATIBILITY : "3, 4, 5"
 property REQUIRES_PERMISSIONS : "Automation (QLab)"
 property DEPENDENCIES : "Applescript Utilities.scpt 1.16.0+, Move to Cut List.scpt"

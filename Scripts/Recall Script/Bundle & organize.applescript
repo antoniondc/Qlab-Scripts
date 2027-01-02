@@ -32,6 +32,6 @@ property SCRIPT_DESCRIPTION : "Copies or moves workspace media into organized fo
 property SEPARATE_PROCESS : true
 property SCRIPT_AUTHOR : "Antonio Nunes"
 property URL : "https://github.com/antoniondc/Qlab-Scripts/wiki/Bundle-organize"
-property QLAB_COMPATIBILITY : "4, 5"
+property QLAB_COMPATIBILITY : "3, 4, 5"
 property REQUIRES_PERMISSIONS : "Automation (QLab), Read/write access to project files"
 property DEPENDENCIES : "Applescript Utilities.scpt 1.16.0+, Bundle & organize"

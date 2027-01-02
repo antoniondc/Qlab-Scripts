@@ -32,6 +32,6 @@ property SCRIPT_DESCRIPTION : "Starts the selected cue near its end."
 property SEPARATE_PROCESS : false
 property SCRIPT_AUTHOR : "Antonio Nunes"
 property URL : "https://github.com/antoniondc/Qlab-Scripts/wiki/Jump-to-End"
-property QLAB_COMPATIBILITY : "4, 5"
+property QLAB_COMPATIBILITY : "3, 4, 5"
 property REQUIRES_PERMISSIONS : "Automation (QLab)"
 property DEPENDENCIES : "Applescript Utilities.scpt 1.9.0+, Jump to End.scpt"

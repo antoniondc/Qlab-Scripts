@@ -6,7 +6,7 @@ property SCRIPT_AUTHOR : "Antonio Nunes"
 property URL : "https://github.com/antoniondc/Qlab-Scripts/wiki/Cue-Expiration"
 property QLAB_COMPATIBILITY : "3"
 property REQUIRES_PERMISSIONS : "Automation (QLab)"
-property DEPENDENCIES : "Applescript Utilities.scpt 1.23.0+, exp-engine.pl"
+property DEPENDENCIES : "Applescript Utilities.scpt 1.24.0+, exp-engine.pl"
 
 global EXP_ACTION, EXP_RESULT, SHOW_NOTIFICATIONS, QS_LINK_LIBRARY
 set op to EXP_ACTION

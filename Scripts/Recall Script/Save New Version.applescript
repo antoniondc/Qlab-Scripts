@@ -32,6 +32,6 @@ property SCRIPT_DESCRIPTION : "Saves a new workspace version with an incremented
 property SEPARATE_PROCESS : true
 property SCRIPT_AUTHOR : "Ben Smith"
 property URL : "https://github.com/antoniondc/Qlab-Scripts/wiki/Save-New-Version"
-property QLAB_COMPATIBILITY : "4, 5"
+property QLAB_COMPATIBILITY : "3, 4, 5"
 property REQUIRES_PERMISSIONS : "Automation (QLab), Automation (Finder), Read/write access to project files"
 property DEPENDENCIES : "Applescript Utilities.scpt 1.9.0+, Save New Version.scpt"

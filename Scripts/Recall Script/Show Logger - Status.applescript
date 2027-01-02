@@ -39,6 +39,6 @@ property SCRIPT_DESCRIPTION : "Check recorder status for this workspace."
 property SEPARATE_PROCESS : true
 property SCRIPT_AUTHOR : "Antonio Nunes"
 property URL : "https://github.com/antoniondc/Qlab-Scripts/wiki/Show-Logger"
-property QLAB_COMPATIBILITY : "4, 5"
+property QLAB_COMPATIBILITY : "3, 4, 5"
 property REQUIRES_PERMISSIONS : "Automation (QLab), Documents folder"
 property DEPENDENCIES : "Applescript Utilities.scpt 1.23.0+, Show Logger.scpt, Show Logger runtime"

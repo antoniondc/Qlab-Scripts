@@ -8,7 +8,7 @@ property SCRIPT_AUTHOR : "Mic Pool (adapted by Antonio Nunes)"
 property URL : "https://qlab.app/cookbook/top-and-tail/"
 property QLAB_COMPATIBILITY : "3"
 property REQUIRES_PERMISSIONS : "Automation (QLab)"
-property DEPENDENCIES : "Applescript Utilities.scpt 1.16.0+, FFmpeg"
+property DEPENDENCIES : "Applescript Utilities.scpt 1.24.0+, FFmpeg"
 
 global EDIT_ONLY, QS_CONTEXT, QS_WORKSPACE, QS_LIBRARY
 global AUTO_THRESHOLD, TRIM_START_ENABLED, TRIM_END_ENABLED, START_PAD_MS, END_PAD_MS, START_THRESHOLD_DB, END_THRESHOLD_DB
@@ -197,16 +197,16 @@ on loadQLabUtilities()
 		set linkedLib to QS_LINK_LIBRARY
 	end try
 	if linkedLib is not missing value then
-		linkedLib's requireLibraryVersion("1.16.0")
+		linkedLib's requireLibraryVersion("1.24.0")
 		return linkedLib
 	end if
-	set rel to "Script Libraries:Qlab3:Applescript Utilities.scpt"
+	set rel to "Script Libraries:Qlab:Applescript Utilities.scpt"
 	try
 		set p to ((path to library folder from user domain as text) & rel) as alias
 	on error
 		set p to ((path to library folder from local domain as text) & rel) as alias
 	end try
 	set lib to load script p
-	if not (lib's requireLibraryVersion("1.16.0")) then error "Utilities 1.16.0 required"
+	if not (lib's requireLibraryVersion("1.24.0")) then error "Utilities 1.24.0 required"
 	return lib
 end loadQLabUtilities

@@ -8,7 +8,7 @@ property SCRIPT_AUTHOR : "Antonio Nunes"
 property URL : "https://github.com/antoniondc/Qlab-Scripts"
 property QLAB_COMPATIBILITY : "3"
 property REQUIRES_PERMISSIONS : ""
-property DEPENDENCIES : "Applescript Utilities.scpt 1.11.0+, AutoSave_DEMO.app"
+property DEPENDENCIES : "Applescript Utilities.scpt 1.24.0+, AutoSave_DEMO.app"
 
 -- Previous macOS annotation: "10.14.6+"
 
@@ -16,7 +16,7 @@ property DEPENDENCIES : "Applescript Utilities.scpt 1.11.0+, AutoSave_DEMO.app"
 -- 📄 Launch AutoSave_DEMO Automator App (home-relative, in Script Libraries)
 --------------------------------------------------------------------------------
 
-property AUTOSAVE_RELATIVE_PATH : "Library/Script Libraries/Qlab3/Files/AutoSave_DEMO.app"
+property AUTOSAVE_RELATIVE_PATH : "Library/Script Libraries/Qlab/V3/Files/AutoSave_DEMO.app"
 
 global EDIT_ONLY, QS_CONTEXT, QS_WORKSPACE, QS_LIBRARY
 on run
@@ -42,16 +42,16 @@ on loadQLabUtilities()
 		set linkedLib to QS_LINK_LIBRARY
 	end try
 	if linkedLib is not missing value then
-		linkedLib's requireLibraryVersion("1.11.0")
+		linkedLib's requireLibraryVersion("1.24.0")
 		return linkedLib
 	end if
-	set rel to "Script Libraries:Qlab3:Applescript Utilities.scpt"
+	set rel to "Script Libraries:Qlab:Applescript Utilities.scpt"
 	try
 		set p to ((path to library folder from user domain as text) & rel) as alias
 	on error
 		set p to ((path to library folder from local domain as text) & rel) as alias
 	end try
 	set lib to load script p
-	if not (lib's requireLibraryVersion("1.11.0")) then error "Utilities 1.11.0 required"
+	if not (lib's requireLibraryVersion("1.24.0")) then error "Utilities 1.24.0 required"
 	return lib
 end loadQLabUtilities

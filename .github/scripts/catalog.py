@@ -42,7 +42,7 @@ def check_targets(path, source, compatibility, majors):
 
 
 inventory = []
-for root, majors in [(Path("Dev/QLab3"), "3"), (Path("Scripts"), "45")]:
+def build_inventory(root, majors):
     library = root / "Applescript Utilities.applescript"
     available = prop(read(library), "SCRIPT_VERSION")
     version(available)
@@ -74,4 +74,5 @@ for root, majors in [(Path("Dev/QLab3"), "3"), (Path("Scripts"), "45")]:
         if os.getenv("GITHUB_STEP_SUMMARY"):
             with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as summary:
                 print(line, file=summary)
+build_inventory(Path("Scripts"), "345")
 Path(sys.argv[1]).write_text(json.dumps(inventory, indent=2, ensure_ascii=False) + "\n")

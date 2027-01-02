@@ -35,7 +35,7 @@ property SCRIPT_ID : "qlab.recall.cue-expiration-stop"
 property SCRIPT_VERSION : "1.4.3"
 property SEPARATE_PROCESS : true
 property URL : "https://github.com/antoniondc/Qlab-Scripts/wiki/Cue-Expiration"
-property QLAB_COMPATIBILITY : "4, 5"
+property QLAB_COMPATIBILITY : "3, 4, 5"
 property SCRIPT_DESCRIPTION : "Cue Expiration stop"
 property SCRIPT_AUTHOR : "Antonio Nunes"
 property REQUIRES_PERMISSIONS : "Automation (QLab)"

@@ -32,6 +32,6 @@ property SCRIPT_DESCRIPTION : "Sends the record shortcut to Logic Pro X and retu
 property SEPARATE_PROCESS : false
 property SCRIPT_AUTHOR : "Unknown"
 property URL : "https://github.com/antoniondc/Qlab-Scripts/wiki/Record-logic"
-property QLAB_COMPATIBILITY : "4, 5"
+property QLAB_COMPATIBILITY : "3, 4, 5"
 property REQUIRES_PERMISSIONS : "Automation (QLab), Automation (System Events), Accessibility, Automation (Logic Pro X)"
 property DEPENDENCIES : "Applescript Utilities.scpt 1.9.0+, Record_logic.scpt, Logic Pro X"

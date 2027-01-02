@@ -10,11 +10,11 @@ O Manager consulta branches e tags públicas pela API do GitHub e baixa o ZIP da
 
 The Manager stages the two Perl helpers and the Show Logger runtime in the reviewed library plan for QLab 5. Manager 0.1.26 includes native helpers, provisions Python and builds the URL launcher with osacompile. Choose the complete repository containing Scripts and Tools. Missing or invalid dependencies stop preparation; existing installations remain unchanged. QLab may stay open during installation. Stop Show Logger recording and avoid running scripts while applying changes. The runtime lives at `V5/Tools/Show Logger Runtime` and is included in the same manifest, upgrade, uninstall and rollback. Existing Show Logger recordings, Sessions and customized exports.json in Application Support are not replaced or removed. Defaults apply if no exports.json exists. The standalone installation remains supported as fallback. Workspace-specific OSC configuration is still manual. The URL launcher is registered after apply/rollback.
 
-## Installing QLab 4 and 5 together
+## Installing QLab 3, 4 and 5 together
 
-Use Manager 0.1.20 and a local source containing Utilities 1.10.0 or newer. Prepare and apply each installed major version separately with QLab open or closed. Review shared Utilities and Recall changes before applying. Workspace import and scan still require QLab 5. Uninstall All affects both versions. Rollback restores the last transaction only.
+Build the Manager with this backend and select a repository with Utilities 1.24.0 or newer for experimental QLab 3 support. Prepare and apply each major version separately. Review shared Utilities and Recall changes before applying. Workspace import and scan require QLab 4.7 or 5. Uninstall All affects all versions. Rollback restores the last transaction only.
 
-V4/ and V5/ contain the version-specific actions. Existing flat files are retained for recovery. Once a version folder exists, missing actions never fall through to another version or to legacy files. Install both versions before running both. Recalls keep the shared Utilities path. When a separate runner has no identifiable QLab parent and both apps are running, execution stops. Run the Recall in-process or close the other version.
+V3/, V4/ and V5/ contain version-specific actions. V3 always requires its own folder. Legacy flat installations of V4 and V5 remain usable until a V4 or V5 folder exists. Recalls share one Utilities path. When multiple apps are running and the runner cannot identify the originating QLab process, execution stops. Run the Recall in-process or close the other versions. The QLab 3 package does not install the Show Logger runtime.
 
 # QLab Advanced Scripts Manager — 0.1.20 (development preview)
 

@@ -7,7 +7,7 @@ set EDIT_ONLY to true -- Run only in Edit mode
 
 global TARGET_LIST_NAME, CUE_TYPE, USE_DIRECT_SELECTION_TARGET, ADD_CUE_POPUP, CREATE_LIST_IF_MISSING, LEVEL_DB, LEVEL_MATRIX_LIST, FADE_CURVE, FADE_DOMAIN, FADE_INTENSITY, FADE_DURATION, FADE_MODE, FADE_STOP_TARGET, FADE_POPUP, SET_CUE_ARMED, SET_CUE_CONTINUE, SET_CUE_AUTOLOAD, SET_CUE_FLAGGED, SKIP_IF_DISARMED
 
--- QLab 5 only. Leave commented for the default Fade. QLab 4 creates a standard Fade.
+-- QLab 5 only. Leave commented for the default Fade. QLab 3 and 4 create a standard Fade.
 --set FADE_CURVE to "Custom Curve" -- S-Curve, Custom Curve, Parametric Curve or Linear Curve
 --set FADE_DOMAIN to "Slider" -- Slider, Decibel or Linear
 --set FADE_INTENSITY to 1.0 -- Parametric Curve only
@@ -56,6 +56,6 @@ property SCRIPT_DESCRIPTION : "Creates a Fade cue to fade the target out."
 property SEPARATE_PROCESS : false
 property SCRIPT_AUTHOR : "Antonio Nunes"
 property URL : "https://github.com/antoniondc/Qlab-Scripts/wiki/Add-Cue"
-property QLAB_COMPATIBILITY : "4, 5"
+property QLAB_COMPATIBILITY : "3, 4, 5"
 property REQUIRES_PERMISSIONS : "Automation (QLab), Accessibility for the QLab 5 Curve inspector"
 property DEPENDENCIES : "Applescript Utilities.scpt 1.16.0+, Add Cue.scpt"

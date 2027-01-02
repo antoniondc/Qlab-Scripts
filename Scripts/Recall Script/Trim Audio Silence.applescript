@@ -42,6 +42,6 @@ property SCRIPT_DESCRIPTION : "Trims selected audio cues with adaptive or manual
 property SEPARATE_PROCESS : false
 property SCRIPT_AUTHOR : "Mic Pool (adapted by Antonio Nunes)"
 property URL : "https://github.com/antoniondc/Qlab-Scripts/wiki/Trim-Audio-Silence"
-property QLAB_COMPATIBILITY : "4, 5"
+property QLAB_COMPATIBILITY : "3, 4, 5"
 property REQUIRES_PERMISSIONS : "Automation (QLab)"
-property DEPENDENCIES : "Applescript Utilities.scpt 1.16.0+, FFmpeg (QLab 5), Workspace cues DETECT and RMS (QLab 4), Trim Audio Silence.scpt"
+property DEPENDENCIES : "Applescript Utilities.scpt 1.16.0+, FFmpeg (QLab 5), Workspace cues DETECT and RMS (QLab 3 and 4), Trim Audio Silence.scpt"

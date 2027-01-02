@@ -73,7 +73,7 @@ on error errText number errNum
 end try
 
 on resolveLoggerRuntime(stateDir)
-    set libRoot to (POSIX path of (path to library folder from user domain)) & "Script Libraries/Qlab3/V3/Tools/Show Logger Runtime/"
+    set libRoot to (POSIX path of (path to library folder from user domain)) & "Script Libraries/Qlab/V3/Tools/Show Logger Runtime/"
     try
         do shell script "/usr/bin/test -d " & quoted form of libRoot
         return libRoot
@@ -89,17 +89,17 @@ on loadQLabUtilities()
 		set linkedLib to QS_LINK_LIBRARY
 	end try
 	if linkedLib is not missing value then
-		linkedLib's requireLibraryVersion("1.13.0")
+		linkedLib's requireLibraryVersion("1.24.0")
 		return linkedLib
 	end if
-	set rel to "Script Libraries:Qlab3:Applescript Utilities.scpt"
+	set rel to "Script Libraries:Qlab:Applescript Utilities.scpt"
 	try
 		set p to ((path to library folder from user domain as text) & rel) as alias
 	on error
 		set p to ((path to library folder from local domain as text) & rel) as alias
 	end try
 	set lib to load script p
-	if not (lib's requireLibraryVersion("1.13.0")) then error "Utilities 1.13.0 required"
+	if not (lib's requireLibraryVersion("1.24.0")) then error "Utilities 1.24.0 required"
 	return lib
 end loadQLabUtilities
 
@@ -111,7 +111,7 @@ property SCRIPT_AUTHOR : "Antonio Nunes"
 property URL : "https://github.com/antoniondc/Qlab-Scripts"
 property QLAB_COMPATIBILITY : "3"
 property REQUIRES_PERMISSIONS : "Automation (QLab), Documents folder"
-property DEPENDENCIES : "Applescript Utilities.scpt 1.13.0+, Show Logger runtime"
+property DEPENDENCIES : "Applescript Utilities.scpt 1.24.0+, Show Logger runtime"
 
 
 
@@ -189,7 +189,7 @@ on createMarks(ws, wid)
     set firstIndex to (my promptLogger("Número inicial", "1")) as integer
     tell application id "com.figure53.QLab.3" to set pairMode to (button returned of (display dialog "Criar MARKs simples ou pares por cena?" buttons {"Cancelar", "START + END", "Simples"} default button "Simples" cancel button "Cancelar")) is "START + END"
     set plan to my planMarks(baseNames, prefixText, suffixText, firstIndex, amount, pairMode)
-    set templateFile to (path to library folder from user domain as text) & "Script Libraries:Qlab3:Recall Script:Show Logger - Marker.applescript"
+    set templateFile to (path to library folder from user domain as text) & "Script Libraries:Qlab:Recall Script:Show Logger - Marker.applescript"
     set src to read (file templateFile) as «class utf8»
     set anchor to "set loggerWorkspaceID to " & quote & quote
     set labelAnchor to "set LOG_LABEL to " & quote & "Marcador" & quote

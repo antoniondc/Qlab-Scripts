@@ -160,7 +160,7 @@ stage_folder(){
   rel="${f#"$base"/}"; safe "$rel"
   case "/$rel" in */QLabExchange/*|*"/QLab Advanced Scripts Manager"*|*/Templates/*|*/.git/*|*"/Download and compile script.applescript"|*"/Download and compile script.scpt"|*"/Import scripts as cues or linked.applescript"|*"/Import scripts as cues or linked.scpt") continue;; esac
   # Keep the runtime paths shared by embedded Recalls and the Perl worker.
-  if [[ "$kind" == version && "$major" =~ ^[45]$ ]]; then
+  if [[ "$kind" == version && "$major" =~ ^[345]$ ]]; then
    case "$rel" in
     "Tools/Cue Expiration/Cue Expiration Control.applescript"|"Tools/Cue Expiration/Update Cue Expiration.applescript"|"Tools/Cue Expiration/Cue Expiration Monitor.applescript"|"Tools/Cue Expiration/exp-engine.pl"|"Tools/Cue Expiration/exp-monitor.pl") rel="Tools/${rel##*/}" ;;
    esac
@@ -171,9 +171,9 @@ stage_folder(){
   elif [[ "$kind" == common && "$rel" == ShowCuePicker.swift ]]; then dest=ShowCuePicker
   elif [[ "$kind" == common && ( "$rel" == MediaTools.py || "$rel" == ShowControl.py ) ]]; then dest="$rel"
   elif [[ "$f" == *.scpt || "$f" == *.app || ( "$f" == */r128x-cli && "$source" != "$plan/input/Scripts" ) ]]; then dest="$rel"
-  elif [[ "$kind" == version && "$major" =~ ^[45]$ && ( "$rel" == Tools/exp-engine.pl || "$rel" == Tools/exp-monitor.pl ) ]]; then dest="$rel"
+  elif [[ "$kind" == version && "$major" =~ ^[345]$ && ( "$rel" == Tools/exp-engine.pl || "$rel" == Tools/exp-monitor.pl ) ]]; then dest="$rel"
   else continue; fi
-  if [[ "$kind" == version && "$major" =~ ^[45]$ ]]; then dest="V$major/$dest"; fi
+  if [[ "$kind" == version && "$major" =~ ^[345]$ ]]; then dest="V$major/$dest"; fi
   safe "$dest"
   sourceRel="${f#"$source"/}"; valid "$sourceRel"
   [[ -z "$(lookup "$dest" "$plan/seen.tsv")" ]] || die "Destination collision: $dest"
@@ -443,11 +443,11 @@ case "$action" in
   fi
   printf '%s\n' "$major" > "$plan/isolated-layout"
   stage_folder "$source" common "$plan"; stage_folder "$source/V$major" version "$plan"
-  if [[ "$major" =~ ^[45]$ && ( -f "$source/V$major/Tools/Update Cue Expiration.applescript" || -f "$source/V$major/Tools/Cue Expiration/Update Cue Expiration.applescript" ) ]]; then
+  if [[ "$major" =~ ^[345]$ && ( -f "$source/V$major/Tools/Update Cue Expiration.applescript" || -f "$source/V$major/Tools/Cue Expiration/Update Cue Expiration.applescript" ) ]]; then
    helpers=(exp-engine.pl)
    if [[ "$major" == 5 ]]; then helpers+=(exp-monitor.pl)
    else
-    [[ -f "$plan/tree/V4/Tools/Cue Expiration Monitor.scpt" ]] || die "QLab 4 expiration monitor missing."
+    [[ -f "$plan/tree/V$major/Tools/Cue Expiration Monitor.scpt" ]] || die "QLab $major expiration monitor missing."
    fi
    for helper in "${helpers[@]}"; do
     [[ -f "$plan/tree/V$major/Tools/$helper" ]] || die "Cue Expiration dependency missing: $helper"
@@ -456,7 +456,7 @@ case "$action" in
   fi
   logger_rel="V$major/Tools/Show Logger Runtime"
   stage_logger
-  if [[ "$major" =~ ^[45]$ && -f "$source/Applescript Utilities.applescript" ]]; then
+  if [[ "$major" =~ ^[345]$ && -f "$source/Applescript Utilities.applescript" ]]; then
    util="$plan/tree/Applescript Utilities.scpt"
    [[ -f "$util" ]] || die "Could not compile Applescript Utilities.applescript. No files were installed. See $plan/build.log"
    /usr/bin/osadecompile "$util" | grep 'on versionedLibraryFile(' >/dev/null || die "Choose a source with version-aware Utilities 1.10.0 or newer."
@@ -485,7 +485,7 @@ case "$action" in
    if [[ -z "$(lookup "$rel" "$plan/seen.tsv")" ]]; then
     safe "$rel"
     status=RETIRED
-    if [[ ( "$rel" =~ ^V[45]/ && "$rel" != "V$major/"* ) || ( "$recall" == no && "$rel" == 'Recall Script/'* ) ]]; then
+    if [[ ( "$rel" =~ ^V[345]/ && "$rel" != "V$major/"* ) || ( "$recall" == no && "$rel" == 'Recall Script/'* ) ]]; then
      status=EXCLUDED
     elif archive_allowed "$rel"; then
      actual="$(hash "$root/$rel")"
@@ -500,7 +500,7 @@ case "$action" in
  apply)
   adopt=${1:-no}; [[ -f "$state/plan-current" ]] || die "Prepare first."
   plan="$(cat "$state/plan-current")"; [[ -z "${2:-}" || "$plan" == "$2" ]] || die "Reviewed plan was replaced. Prepare and review again."; expected="$(cat "$plan/library.sha")"; no_links "$root"
-  if [[ -f "$plan/isolated-layout" && "$(cat "$plan/isolated-layout")" == 4 ]]; then logger_rel="V4/Tools/Show Logger Runtime"; fi
+  if [[ -f "$plan/isolated-layout" ]]; then logger_rel="V$(cat "$plan/isolated-layout")/Tools/Show Logger Runtime"; fi
   if [[ -f "$plan/activated" ]]; then
    tx="$(cat "$plan/activated")"
    [[ "$tx" == "$(cat "$state/last-transaction")" && "$(hash "$root")" == "$(cat "$tx/after.sha")" ]] || die "Library changed after activation."
@@ -534,7 +534,7 @@ case "$action" in
     *) die "Applescript Utilities.scpt is missing from the update plan or has an unsupported status. Check the source and prepare a new plan." ;;
    esac
   fi
-  for dependency in "$logger_rel" V5/Tools/exp-engine.pl V5/Tools/exp-monitor.pl V4/Tools/exp-engine.pl "V4/Tools/Cue Expiration Monitor.scpt"; do
+  for dependency in "$logger_rel" V3/Tools/exp-engine.pl "V3/Tools/Cue Expiration Monitor.scpt" V5/Tools/exp-engine.pl V5/Tools/exp-monitor.pl V4/Tools/exp-engine.pl "V4/Tools/Cue Expiration Monitor.scpt"; do
    dependencyStatus="$(awk -F '\t' -v p="$dependency" '$2==p{print $1}' "$plan/plan.tsv")"
    case "$dependencyStatus" in
     CONFLICT) die "Resolve dependency conflict before applying: $dependency" ;;

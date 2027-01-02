@@ -32,6 +32,6 @@ property SCRIPT_DESCRIPTION : "Transfers cue data between QLab and delimited tex
 property SEPARATE_PROCESS : false
 property SCRIPT_AUTHOR : "Antonio Nunes, ChatGPT"
 property URL : "https://github.com/antoniondc/Qlab-Scripts/wiki/Import-and-export-csv"
-property QLAB_COMPATIBILITY : "4, 5"
+property QLAB_COMPATIBILITY : "3, 4, 5"
 property REQUIRES_PERMISSIONS : "Automation (QLab), Automation (System Events), Read/write access to project files"
 property DEPENDENCIES : "Applescript Utilities.scpt 1.9.0+, Import and export csv.scpt"

@@ -6,7 +6,7 @@ property SCRIPT_AUTHOR : "Antonio Nunes"
 property URL : "https://github.com/antoniondc/Qlab-Scripts"
 property QLAB_COMPATIBILITY : "3"
 property REQUIRES_PERMISSIONS : "Automation (QLab)"
-property DEPENDENCIES : "Applescript Utilities.scpt 1.15.1+, Python 3 and FFmpeg for analysis"
+property DEPENDENCIES : "Applescript Utilities.scpt 1.24.0+, Python 3 and FFmpeg for analysis"
 
 property qsBoundID : missing value
 -- QLab 3.2.15 • Grade fixa em segundos do arquivo original
@@ -131,16 +131,16 @@ on loadQLabUtilities()
 		set linkedLib to QS_LINK_LIBRARY
 	end try
 	if linkedLib is not missing value then
-		linkedLib's requireLibraryVersion("1.15.1")
+		linkedLib's requireLibraryVersion("1.24.0")
 		return linkedLib
 	end if
-	set rel to "Script Libraries:Qlab3:Applescript Utilities.scpt"
+	set rel to "Script Libraries:Qlab:Applescript Utilities.scpt"
 	try
 		set p to ((path to library folder from user domain as text) & rel) as alias
 	on error
 		set p to ((path to library folder from local domain as text) & rel) as alias
 	end try
 	set lib to load script p
-	if not (lib's requireLibraryVersion("1.15.1")) then error "Utilities 1.15.1 required"
+	if not (lib's requireLibraryVersion("1.24.0")) then error "Utilities 1.24.0 required"
 	return lib
 end loadQLabUtilities

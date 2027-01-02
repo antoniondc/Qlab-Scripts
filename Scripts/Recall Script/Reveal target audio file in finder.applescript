@@ -32,6 +32,6 @@ property SCRIPT_DESCRIPTION : "Reveals the selected cue's file in Finder, follow
 property SEPARATE_PROCESS : true
 property SCRIPT_AUTHOR : "Ben Smith (adapted & refactored by Antonio)"
 property URL : "https://github.com/antoniondc/Qlab-Scripts/wiki/Reveal-target-audio-file-in-finder"
-property QLAB_COMPATIBILITY : "4, 5"
+property QLAB_COMPATIBILITY : "3, 4, 5"
 property REQUIRES_PERMISSIONS : "Automation (QLab), Automation (Finder)"
 property DEPENDENCIES : "Applescript Utilities.scpt 1.9.0+, Reveal target audio file in finder.scpt"

@@ -40,6 +40,6 @@ property SCRIPT_DESCRIPTION : "Removes unwanted file extensions from cue names a
 property SEPARATE_PROCESS : true
 property SCRIPT_AUTHOR : "Antonio Nunes / Based on Sam Schloegel's work"
 property URL : "https://github.com/antoniondc/Qlab-Scripts/wiki/Sanitize-Q-Name"
-property QLAB_COMPATIBILITY : "4, 5"
+property QLAB_COMPATIBILITY : "3, 4, 5"
 property REQUIRES_PERMISSIONS : "Automation (QLab)"
 property DEPENDENCIES : "Applescript Utilities.scpt 1.9.0+, Sanitize Q Name.scpt, Renumber select cues.scpt (optional)"

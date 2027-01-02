@@ -39,11 +39,11 @@ Use disposable workspaces. Test two open projects, switching focus and closing t
 
 ## Installation and Recalls
 
-Open Manager and select the repository root in Settings. Choose the QLab major version and include Recall sources. In Overview, prepare the installation, inspect the plan and apply the selected package. The shared library and Recalls live under `~/Library/Script Libraries/Qlab/`. Compiled actions live in V4 or V5.
+Open Manager and select the repository root in Settings. Choose the QLab major version and include Recall sources. In Overview, prepare the installation, inspect the plan and apply the selected package. The shared library and Recalls live under `~/Library/Script Libraries/Qlab/`. Compiled actions live in V3, V4 or V5. [Experimental QLab 3 support](.docs/development/qlab3/readme.md) requires Utilities 1.24.0 and the updated Manager backend.
 
 In QLab 5, open a saved rehearsal copy in Edit mode and select a cue list. Choose **Workspace → Review Recalls**. Use **Import preset** for a single addition or **Replace + Update** to replace an existing source. **Ignore** skips the item until the next review. **Protect** excludes it across workspaces. Check custom settings before replacing code. Save in QLab after reviewing the result.
 
-In QLab 4, copy the matching Recall source into a Script Cue and compile it. AutoSave targets QLab 4. Playhead and Devamp Beat Grid target QLab 5.
+In QLab 4, copy the matching Recall source into a Script Cue and compile it. AutoSave targets QLab 3 and 4. Playhead targets QLab 5. Devamp Beat Grid targets QLab 4 and 5.
 
 ## Configure a Recall
 

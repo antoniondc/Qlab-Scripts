@@ -1,3 +1,5 @@
+> Registro histórico da Alpha 1. Para instalar a versão atual, consulte a [biblioteca compartilhada](readme.md).
+
 # QLab 3.2.15 • Alpha 1
 
 Fontes experimentais derivadas de Scripts/V4 e dos Recalls compartilhados. Sem instalação automática. Não usar em apresentação. Diferencas.md compara os dicionários por contexto, nome e assinatura. Compilacao.md registra o teste de sintaxe com os termos do aplicativo local em cópias temporárias. O identificador com.figure53.QLab.3 precisa estar registrado para compilar os fontes diretamente.

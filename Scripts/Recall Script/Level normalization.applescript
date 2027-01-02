@@ -37,6 +37,6 @@ property SCRIPT_DESCRIPTION : "Measures loudness and adjusts selected audio cues
 property SEPARATE_PROCESS : false
 property SCRIPT_AUTHOR : "Mic pool + Refatorado por Antonio"
 property URL : "https://github.com/antoniondc/Qlab-Scripts/wiki/Level-Normalize"
-property QLAB_COMPATIBILITY : "4, 5"
+property QLAB_COMPATIBILITY : "3, 4, 5"
 property REQUIRES_PERMISSIONS : "Automation (QLab)"
 property DEPENDENCIES : "Applescript Utilities.scpt 1.16.0+, Level Normalize.scpt"

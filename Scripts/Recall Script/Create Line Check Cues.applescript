@@ -39,6 +39,6 @@ property SCRIPT_DESCRIPTION : "Builds a line check group in the target cue list.
 property SEPARATE_PROCESS : false
 property SCRIPT_AUTHOR : "Antonio Nunes / Based on Ben Smith & Rich Walsh"
 property URL : "https://github.com/antoniondc/Qlab-Scripts/wiki/Create-Line-Check-Cues"
-property QLAB_COMPATIBILITY : "4, 5"
+property QLAB_COMPATIBILITY : "3, 4, 5"
 property REQUIRES_PERMISSIONS : "Automation (QLab)"
 property DEPENDENCIES : "Applescript Utilities.scpt 1.9.0+, Create Line Check Cues.scpt"

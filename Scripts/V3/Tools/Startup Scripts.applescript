@@ -1,7 +1,7 @@
 use scripting additions
 global STARTUP_MODE, STARTUP_QNUMBER, STARTUP_CONFIG_NUMBER, TARGET_LIST_NAME, STARTUP_LIST_NAME, STARTUP_INTERVAL, STARTUP_SHOW_ERRORS
-property LIBRARY_FOLDER : "Library/Script Libraries/Qlab3/"
-property startupMajor : 4
+property LIBRARY_FOLDER : "Library/Script Libraries/Qlab/"
+property startupMajor : 3
 
 on run
 	set lib to my loadQLabUtilities()
@@ -90,7 +90,7 @@ on resolveLibraryPath(relativePath)
 	if relativePath starts with "/" or relativePath starts with "~" then error "Only relative library paths are allowed."
 	if relativePath is ".." or relativePath starts with "../" or relativePath contains "/../" or relativePath ends with "/.." then error "Invalid library path."
 	set rootPath to (POSIX path of (path to home folder)) & LIBRARY_FOLDER
-	if relativePath starts with "V3/" or relativePath starts with "V5/" then
+	if relativePath starts with "V3/" or relativePath starts with "V4/" or relativePath starts with "V5/" then
 		if relativePath does not start with ("V" & startupMajor & "/") then error "Wrong QLab version."
 	else if relativePath does not start with "Recall Script/" then
 		set rootPath to rootPath & "V" & startupMajor & "/"
@@ -248,26 +248,26 @@ on migrateNotes(oldNotes, fallbackNotes)
 end migrateNotes
 
 on loadQLabUtilities()
-	set rel to "Script Libraries:Qlab3:Applescript Utilities.scpt"
+	set rel to "Script Libraries:Qlab:Applescript Utilities.scpt"
 	try
 		set p to ((path to library folder from user domain as text) & rel) as alias
 	on error
 		set p to ((path to library folder from local domain as text) & rel) as alias
 	end try
 	set lib to load script p
-	if not (lib's requireLibraryVersion("1.15.1")) then error "Utilities 1.15.1 required"
+	if not (lib's requireLibraryVersion("1.24.0")) then error "Utilities 1.24.0 required"
 	return lib
 end loadQLabUtilities
 
 property SCRIPT_ID : "qlab.tools.startup-scripts"
-property SCRIPT_VERSION : "1.0.2"
+property SCRIPT_VERSION : "1.0.3"
 property SCRIPT_DESCRIPTION : "Starts configured scripts or reveals their configuration Memo."
 property SEPARATE_PROCESS : true
 property SCRIPT_AUTHOR : "Antonio Nunes"
 property URL : "https://github.com/antoniondc/Qlab-Scripts"
 property QLAB_COMPATIBILITY : "3"
 property REQUIRES_PERMISSIONS : "Automation (QLab)"
-property DEPENDENCIES : "Applescript Utilities.scpt 1.15.1+"
+property DEPENDENCIES : "Applescript Utilities.scpt 1.24.0+"
 
 on checkedFile(p)
 	set rootPath to (POSIX path of (path to home folder)) & LIBRARY_FOLDER

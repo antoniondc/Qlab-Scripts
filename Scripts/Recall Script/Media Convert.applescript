@@ -40,6 +40,6 @@ property SCRIPT_DESCRIPTION : "Converts audio/video or extracts tracks into the 
 property SEPARATE_PROCESS : false
 property SCRIPT_AUTHOR : "Antonio Nunes"
 property URL : "https://github.com/antoniondc/Qlab-Scripts/wiki/Media-Convert"
-property QLAB_COMPATIBILITY : "4, 5"
+property QLAB_COMPATIBILITY : "3, 4, 5"
 property REQUIRES_PERMISSIONS : "Automation (QLab), Automation (System Events), Read/write access to project files"
 property DEPENDENCIES : "Applescript Utilities.scpt 1.16.0+, Media Convert.scpt"
