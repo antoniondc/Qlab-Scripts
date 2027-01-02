@@ -13,7 +13,7 @@ type: "guide"
 - [2. Installation and update](/Qlab-Scripts/docs/Installation/)
 - [5. Templates](/Qlab-Scripts/docs/Templates/)
 
-**Applications**
+**🖥️ Applications**
 
 - [Scripts Manager](/Qlab-Scripts/docs/Manager/)
 - [QLab Remote](/Qlab-Scripts/docs/Remote/)

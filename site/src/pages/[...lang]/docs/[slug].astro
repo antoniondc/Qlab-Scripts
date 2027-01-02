@@ -11,6 +11,7 @@ import Media from '../../../Media.astro'
 import {ArrowLeft} from 'lucide-astro'
 import {scripts} from '../../../catalog'
 
+import GuideBody from '../../../GuideBody.astro'
 import Languages from '../../../Languages.astro'
 
 export function getStaticPaths(){
@@ -58,7 +59,7 @@ const html=(await doc.compiledContent())
 </div></div>
 <div class="reading prose">
 {script && script.slug!==guide && <p class="practice">{pt?script.pt:script.links[0].desc} {pt?'Consulte o guia':'See the shared guide for'} <a href={docs+guide+'/'}>{doc.frontmatter.title||heading||guide}</a>.</p>}
-<Fragment set:html={html}/>
+<GuideBody {html} {pt}/>
 {pt&&slug==='Scripts'&&<ul>{scripts.map(item=><li><a href={docs+item.slug+'/'}>{item.title}</a>{item.pt&&' — '+item.pt}</li>)}</ul>}
 {script&&<><Media script={script} lang={pt?"pt":"en"}/><details><summary>{pt?'Arquivos e requisitos':'Source files and requirements'}</summary>
 {script.links.map(l=><section><h3><a href={l.url}>QLab {l.version} · {l.release||'Source'} ↗</a></h3>

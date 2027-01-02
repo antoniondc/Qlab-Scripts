@@ -10,6 +10,9 @@ const oldIndex=base+'docs/Contents/'
 if(!pages.get(oldIndex)?.includes('content="0;url='+base+'"'))errors.add('Missing Contents redirect')
 for(const [page,html] of pages){
  if(page===oldIndex)continue
+ if(/<blockquote>\s*<p>(?:\[!\w+\]|⚠)/i.test(html))errors.add(page+' unformatted callout')
+ if(!html.includes('🚀</span>'))errors.add(page+' missing Contents category icon')
+ if(page.endsWith('/docs/Add-Cue/')&&!html.includes('data-kind="IMPORTANT"'))errors.add(page+' missing important callout')
  const pt=page.startsWith(base+'pt/')
  const home=base+(pt?'pt/':'')
  const suffix=page.slice(home.length)

@@ -10,7 +10,8 @@ const sections = source.split(/^\*\*(.+?)\*\*\s*$/gm)
 const groups = []
 for(let i=1;i<sections.length;i+=2){
  const links = [...sections[i+1].matchAll(/^- \[([^\]]+)\]\(([^)]+)\)/gm)]
- groups.push({name:sections[i].replace(/^[^A-Za-z]+/,''),links})
+ const [,icon,name]=sections[i].match(/^(?:(\p{Extended_Pictographic}\uFE0F?)\s+)?(.+)$/u)
+ groups.push({icon,name,links})
 }
 const path=Astro.url.pathname.replace(/\/?$/, '/')
 const scriptsLink=base+'docs/Scripts/'
@@ -27,13 +28,13 @@ const extra=title&&!listed
   <button aria-label={pt?'Fechar sumário':'Close contents'}><X size={18}/></button>
  </div>
  <div class="panel-links" role="navigation" aria-label={pt?'Documentação':'Documentation'}>
- {groups.map(({name,links})=><section>
-  <h2>{name}</h2>
+ {groups.map(({icon,name,links})=><section>
+  <h2><span aria-hidden="true">{icon}</span>{name}</h2>
   {links.map(([,label,href])=><Fragment><a href={href}>{label.replace(/^\d+\. /,'' )}</a>
    {extra&&href===scriptsLink&&<a class="current-script" href={path}>{title}</a>}
   </Fragment>)}
  </section>)}
- <section><h2>{pt?'Scripts em destaque':'Featured scripts'}</h2>
+ <section><h2><span aria-hidden="true">⭐</span>{pt?'Scripts em destaque':'Featured scripts'}</h2>
  {featured.map(([,label,href])=><a href={href}>{label}</a>)}
  </section>
  </div>
@@ -99,6 +100,7 @@ reset()
 .panel-head{justify-content:space-between;padding:0 18px 0 24px;min-height:76px;border-bottom:1px solid var(--line);font-weight:800}
 .panel-head button{padding:8px;border-radius:8px;color:var(--muted)}
 .panel-links{overflow-y:auto;overscroll-behavior:contain;padding:22px 14px 40px;scrollbar-width:thin}
+h2 span{font-size:15px;margin-right:7px;vertical-align:middle}
 section+section{margin-top:22px}
 h2{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:0 10px 6px}
 .panel-links a{display:block;font-size:14px;font-weight:560;padding:7px 10px;border-radius:7px;line-height:1.45}

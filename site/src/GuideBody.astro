@@ -1,0 +1,37 @@
+---
+import {Info, Lightbulb, MessageSquareWarning, TriangleAlert, OctagonAlert} from 'lucide-astro'
+const {html,pt}=Astro.props
+const types={
+ NOTE:[Info,'Note','Nota'],
+ TIP:[Lightbulb,'Tip','Dica'],
+ IMPORTANT:[MessageSquareWarning,'Important','Importante'],
+ WARNING:[TriangleAlert,'Warning','Atenção'],
+ CAUTION:[OctagonAlert,'Caution','Cuidado']
+}
+// Match only the opening paragraph of a rendered Markdown quote.
+const blocks=html.split(/(<blockquote>[\s\S]*?<\/blockquote>)/g)
+---
+{blocks.map(block=>{
+ const marker=block.match(/^<blockquote>\s*<p>(?:\[!(NOTE|TIP|IMPORTANT|WARNING|CAUTION)\]|⚠️?)(?:\s|<br\s*\/?>)+/i)
+ if(!marker)return <Fragment set:html={block}/>
+ const kind=marker[1]?.toUpperCase()||'WARNING'
+ const [Icon,en,label]=types[kind]
+ const content=block.replace(marker[0],'<p>').replace(/<\/blockquote>$/,'').replace(/^<p><\/p>/,'')
+ return <aside class="callout" data-kind={kind}>
+   <div class="callout-heading"><Icon size={19} aria-hidden="true"/>{pt?label:en}</div>
+   <Fragment set:html={content}/>
+ </aside>
+})}
+<style>
+.callout{--tone:var(--accent);margin:1.5rem 0;padding:1rem 1.2rem;border-inline-start:4px solid var(--tone);border-radius:0 10px 10px 0;background:color-mix(in srgb,var(--tone) 7%,var(--bg))}
+.callout-heading{display:flex;align-items:center;gap:.55rem;color:var(--tone);font-weight:800;margin-bottom:.35rem}
+.callout :global(p){margin:.4rem 0 0}
+[data-kind=TIP]{--tone:#08734d}
+[data-kind=IMPORTANT]{--tone:#7140bd}
+[data-kind=WARNING]{--tone:#925500}
+[data-kind=CAUTION]{--tone:#b72a3a}
+:global([data-theme=dark]) [data-kind=TIP]{--tone:#67dbab}
+:global([data-theme=dark]) [data-kind=IMPORTANT]{--tone:#c6a6ff}
+:global([data-theme=dark]) [data-kind=WARNING]{--tone:#ffc562}
+:global([data-theme=dark]) [data-kind=CAUTION]{--tone:#ff939b}
+</style>

@@ -1,37 +1,37 @@
-**Início**
+**🚀 Início**
 
 - [Visão geral](Home)
 - [Primeiros passos](Quick-Start)
 - [Instalação](Installation)
 - [Modelos de workspace](Templates)
 
-**Aplicativos**
+**🖥️ Aplicativos**
 
 - [Scripts Manager](Manager)
 - [QLab Remote](Remote)
 - [QLab Exchange](Exchange)
 - [Show Logger](Show-Logger)
 
-**Operação**
+**🎚️ Operação**
 
 - [Atalhos de teclado](Shortcuts)
 - [Modos de execução](Execution-Modes)
 - [Personalizar Recalls](Customizing-Recalls)
 - [Matriz de áudio](Audio-Matrix)
 
-**Referência**
+**📚 Referência**
 
 - [Scripts](Scripts)
 - [Recalls](Recalls)
 - [Compatibilidade](Compatibility)
 
-**Manutenção**
+**🛟 Manutenção**
 
 - [Atualizar um show](Updates)
 - [Plano de atualização](Update-Plan)
 - [Recuperação e solução de problemas](Recovery)
 
-**Desenvolvimento**
+**🧩 Desenvolvimento**
 
 - [Arquitetura](Architecture)
 - [Configuração](Configuration)

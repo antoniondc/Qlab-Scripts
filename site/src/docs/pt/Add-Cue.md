@@ -4,6 +4,9 @@
 
 Crie uma cue com o tipo, o alvo e a lista configurados.
 
+> [!IMPORTANT]
+> Confira o alvo antes de executar uma nova cue. Uma cue Start pode apontar para uma mídia em outra lista.
+
 `QLab 4.7+ · v5.0.0` `QLab 5 · v5.0.1` · [Sem classificação](Compatibility)
 
 | Antes de executar | Configuração |
