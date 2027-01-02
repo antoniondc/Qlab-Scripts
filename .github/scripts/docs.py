@@ -37,7 +37,7 @@ def script_report():
     titles = set()
     issues = []
     for file in sorted(tracked):
-        if not file.startswith(("Scripts/", "Dev/QLab3/")) or not file.endswith(".applescript"):
+        if not file.startswith("Scripts/") or not file.endswith(".applescript"):
             continue
         path = Path(file)
         data = path.read_bytes()

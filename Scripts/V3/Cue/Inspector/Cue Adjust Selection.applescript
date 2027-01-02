@@ -1,7 +1,7 @@
 --------------------------------------------------------------------------------
 -- 📄 Script metadata
 --------------------------------------------------------------------------------
-property SCRIPT_VERSION : "1.0.1"
+property SCRIPT_VERSION : "1.0.2"
 property SCRIPT_DESCRIPTION : "Adjusts properties of selected cues in a batch."
 property SEPARATE_PROCESS : true
 property SCRIPT_AUTHOR : "Unknown"

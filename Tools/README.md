@@ -158,3 +158,7 @@ Selecione uma Script Cue no QLab em Edit e use Settings → Check QLab Access pa
 Em Settings → Workspace, Sync Run in separate process vem desligado. Nesse modo o Manager usa apenas a Automação do QLab para importar e atualizar código e notas. O checkbox existente permanece como está e novas cues usam o padrão do QLab. Ligue a opção para aplicar SEPARATE_PROCESS via Acessibilidade e exibir Check QLab Access. A preferência vale para as próximas importações e atualizações.
 
 Com a sincronização ativa, o Manager procura a opção Run in separate process. Se necessário, tenta abrir Script e usa View → Select next tab até duas vezes. Para testar, selecione uma Script Cue na aba Basics e use Check QLab Access.
+
+## Level Normalize (QLab 3–5)
+
+Level Normalize uses `Tools/Shared/r128x-cli` in the repository. For manual installations, copy the executable to `~/Library/Script Libraries/Qlab/Tools/Shared/r128x-cli` or the equivalent system Library path. Older installations can still use `/usr/local/bin/r128x-cli`. When preparing the full repository, the Manager redirects loudness measurements to its FFmpeg runtime.

@@ -1,7 +1,7 @@
 --------------------------------------------------------------------------------
 -- 📄 Script metadata
 --------------------------------------------------------------------------------
-property SCRIPT_VERSION : "2024.8.0"
+property SCRIPT_VERSION : "2024.8.1"
 property SCRIPT_DESCRIPTION : "Measures loudness and adjusts selected audio cues to a reference LUFS level."
 property SEPARATE_PROCESS : false
 property SCRIPT_AUTHOR : "Mic pool + Refatorado por Antonio"
@@ -147,7 +147,7 @@ tell application id "com.figure53.QLab.3" to tell QS_WORKSPACE
 				-- executa medição LUFS via r128x-cli
 				set theLUFSRaw to ""
 				tell current application
-					set theLUFSRaw to do shell script "/usr/local/bin/r128x-cli " & currentFileTarget
+					set theLUFSRaw to do shell script (my loudnessCommand() & currentFileTarget)
 				end tell
 				
 				if theLUFSRaw contains "nan" then
@@ -249,3 +249,23 @@ on loadQLabUtilities()
 	if not (lib's requireLibraryVersion("1.24.0")) then error "Utilities 1.24.0 required"
 	return lib
 end loadQLabUtilities
+
+-- BindRuntime replaces the legacy command when preparing a managed copy.
+on loudnessCommand()
+	set fallbackCommand to "/usr/local/bin/r128x-cli "
+	if fallbackCommand contains "measure-lufs" then return fallbackCommand
+	set scriptFile to POSIX path of (path to me)
+	set resolvedTool to do shell script "scriptFile=" & quoted form of scriptFile & "
+case \"$scriptFile\" in
+  */Scripts/V[345]/Cue/Inspector/'Audio Level'/'Level Normalize'/Level\\ Normalize.*)
+    tool=\"${scriptFile%/Scripts/V*/Cue/Inspector/*}/Tools/Shared/r128x-cli\"
+    if [ -x \"$tool\" ]; then printf '%s' \"$tool\"; exit 0; fi ;;
+esac
+for base in \"$HOME/Library\" /Library; do
+  tool=\"$base/Script Libraries/Qlab/Tools/Shared/r128x-cli\"
+  if [ -x \"$tool\" ]; then printf '%s' \"$tool\"; exit 0; fi
+done
+exit 0"
+	if resolvedTool is not "" then return (quoted form of resolvedTool) & " "
+	return fallbackCommand
+end loudnessCommand

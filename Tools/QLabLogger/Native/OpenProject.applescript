@@ -12,6 +12,7 @@ on open location addressText
     end try
     activate
     set targetMajor to "5"
+    if projectPath ends with ".cues" then set targetMajor to "3"
     if projectPath ends with ".qlab4" then set targetMajor to "4"
     set targetApp to "com.figure53.QLab." & targetMajor
     display dialog "Abrir no QLab " & targetMajor & "?" & return & projectPath & return & return & "A abertura pode disparar cues automaticamente." with title "QLab Show Logger" buttons {"Cancelar", "Abrir projeto"} default button "Abrir projeto" cancel button "Cancelar"
@@ -45,7 +46,7 @@ end editSessionNote
 
 on runtimePath(fileName)
     set rootDir to (POSIX path of (path to library folder from user domain))
-    repeat with major in {"4", "5"}
+    repeat with major in {"3", "4", "5"}
         set managedFile to rootDir & "Script Libraries/Qlab/V" & major & "/Tools/Show Logger Runtime/" & fileName
         try
             do shell script "/usr/bin/test -f " & quoted form of managedFile

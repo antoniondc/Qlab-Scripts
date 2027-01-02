@@ -47,6 +47,6 @@ For author credits and technical requirements, follow the source links on the sc
 
 ## License
 
-The repository has no root license file. Check the source header and applicable upstream terms before redistributing work. Ask the project maintainer about missing terms.
+This project uses the [MIT License](https://github.com/antoniondc/Qlab-Scripts/blob/master/LICENSE). Third-party components retain their own license terms.
 
 [Contribute](/Qlab-Scripts/docs/Contributing/) · [Release history](https://github.com/antoniondc/Qlab-Scripts/releases)

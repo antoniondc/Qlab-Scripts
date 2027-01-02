@@ -1,7 +1,7 @@
 --------------------------------------------------------------------------------
 -- 📄 Script metadata
 --------------------------------------------------------------------------------
-property SCRIPT_VERSION : "1.1.0"
+property SCRIPT_VERSION : "1.1.1"
 property SCRIPT_DESCRIPTION : "Splits the selected audio cue at the waveform cursor."
 property SEPARATE_PROCESS : true
 property SCRIPT_AUTHOR : "Unknown"

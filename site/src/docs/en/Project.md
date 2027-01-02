@@ -12,6 +12,6 @@ Each implementation records its author in the expandable source section. Preserv
 
 ## License
 
-The reviewed checkout did not contain a root license file. Check the source header and applicable upstream terms before redistributing work. Ask the project maintainer about missing terms.
+This project uses the [MIT License](https://github.com/antoniondc/Qlab-Scripts/blob/master/LICENSE). Third-party components retain their own license terms.
 
 [Contribute](Contributing) · [Roadmap](Roadmap) · [Release history](https://github.com/antoniondc/Qlab-Scripts/releases)

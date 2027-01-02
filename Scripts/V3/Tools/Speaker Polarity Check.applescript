@@ -1,7 +1,7 @@
 --------------------------------------------------------------------------------
 -- 📄 Script metadata
 --------------------------------------------------------------------------------
-property SCRIPT_VERSION : "1.0.1"
+property SCRIPT_VERSION : "1.0.2"
 property SCRIPT_DESCRIPTION : "Runs a speaker polarity check using test audio."
 property SEPARATE_PROCESS : true
 property SCRIPT_AUTHOR : "Ben Smith"

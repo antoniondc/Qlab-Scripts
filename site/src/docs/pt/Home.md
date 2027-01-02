@@ -42,6 +42,6 @@ Para créditos do autor e requisitos técnicos, siga os links de origem nas pág
 
 ## Licença
 
-O repositório não possui nenhum arquivo de licença raiz. Verifique o cabeçalho de origem e os termos de upstream aplicáveis antes de redistribuir o trabalho. Pergunte ao mantenedor do projeto sobre os termos em falta.
+Este projeto usa a [licença MIT](https://github.com/antoniondc/Qlab-Scripts/blob/master/LICENSE). Os componentes de terceiros mantêm suas próprias licenças.
 
 [Contribuir](/Qlab-Scripts/pt/docs/Contributing/) · [Histórico de versões](https://github.com/antoniondc/Qlab-Scripts/releases)

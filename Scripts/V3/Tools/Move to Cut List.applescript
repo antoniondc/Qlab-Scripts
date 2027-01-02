@@ -1,7 +1,7 @@
 --------------------------------------------------------------------------------
 -- 📄 Script metadata
 --------------------------------------------------------------------------------
-property SCRIPT_VERSION : "5.2.1"
+property SCRIPT_VERSION : "5.2.2"
 property SCRIPT_DESCRIPTION : "Moves selected cues to the cut list and disables their triggers."
 property SEPARATE_PROCESS : false
 property SCRIPT_AUTHOR : "Antonio Nunes"

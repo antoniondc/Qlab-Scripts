@@ -1,7 +1,7 @@
 --------------------------------------------------------------------------------
 -- 📄 Script metadata
 --------------------------------------------------------------------------------
-property SCRIPT_VERSION : "2.6.1"
+property SCRIPT_VERSION : "2.6.2"
 property SCRIPT_DESCRIPTION : "Controls playback in the selected media player."
 property SEPARATE_PROCESS : false
 property SCRIPT_AUTHOR : "Antonio Nunes"

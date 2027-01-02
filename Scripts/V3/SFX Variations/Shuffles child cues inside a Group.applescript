@@ -1,7 +1,7 @@
 --------------------------------------------------------------------------------
 -- 📄 Script metadata
 --------------------------------------------------------------------------------
-property SCRIPT_VERSION : "1.3.2"
+property SCRIPT_VERSION : "1.3.3"
 property SCRIPT_DESCRIPTION : "Shuffles child cues and configures auto-follow playback."
 property SEPARATE_PROCESS : true
 property SCRIPT_AUTHOR : "Antonio Nunes"

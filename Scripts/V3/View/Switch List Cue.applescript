@@ -1,7 +1,7 @@
 --------------------------------------------------------------------------------
 -- 📄 Script metadata
 --------------------------------------------------------------------------------
-property SCRIPT_VERSION : "1.1.1"
+property SCRIPT_VERSION : "1.1.2"
 property SCRIPT_DESCRIPTION : "Switches to a cue list by name or index."
 property SEPARATE_PROCESS : false
 property SCRIPT_AUTHOR : "Antonio Nunes"

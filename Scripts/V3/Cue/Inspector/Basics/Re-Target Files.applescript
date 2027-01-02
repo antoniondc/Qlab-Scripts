@@ -1,7 +1,7 @@
 --------------------------------------------------------------------------------
 -- 📄 Script metadata
 --------------------------------------------------------------------------------
-property SCRIPT_VERSION : "2.1.0"
+property SCRIPT_VERSION : "2.1.1"
 property SCRIPT_DESCRIPTION : "Replaces or relinks media file targets, including indirect selections."
 property SEPARATE_PROCESS : false
 property SCRIPT_AUTHOR : "Antonio Nunes"

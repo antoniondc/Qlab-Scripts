@@ -1,7 +1,7 @@
 --------------------------------------------------------------------------------
 -- 📄 Script metadata
 --------------------------------------------------------------------------------
-property SCRIPT_VERSION : "4.2.0"
+property SCRIPT_VERSION : "4.2.1"
 property SCRIPT_DESCRIPTION : "Applies template routing to the selected cues."
 property SEPARATE_PROCESS : false
 property SCRIPT_AUTHOR : "Antonio Nunes"

@@ -249,7 +249,7 @@ snapshot_logger(){
 }
 stage_logger(){
  local src="$source/../Show Logger Runtime Source" stage="$plan/tree/$logger_rel" h old p oldsource oldhash f app log
- [[ "$major" =~ ^[45]$ && -f "$source/V$major/Tools/Show Logger.applescript" ]] || return 0
+ [[ "$major" =~ ^[345]$ && -f "$source/V$major/Tools/Show Logger.applescript" ]] || return 0
  [[ -d "$src" ]] || die "Show Logger missing from this snapshot. Check Tools/QLabLogger in the repository, then choose Install / Update again."
  [[ -f "$plan/tree/V$major/Tools/Show Logger.scpt" ]] || die "Show Logger action could not compile; runtime update not prepared."
  grep -Fq 'resolveLoggerRuntime' "$source/V$major/Tools/Show Logger.applescript" || die "This Show Logger source predates managed runtime support. Choose a compatible source."
@@ -390,7 +390,7 @@ case "$action" in
     cp "$shared/$helper" "$tmp/Scripts/$helper"
    done
   fi
-  if [[ -f "$src/V5/Tools/Show Logger.applescript" || -f "$src/V4/Tools/Show Logger.applescript" ]]; then
+  if [[ -f "$src/V3/Tools/Show Logger.applescript" || -f "$src/V5/Tools/Show Logger.applescript" || -f "$src/V4/Tools/Show Logger.applescript" ]]; then
    toolsDir="$(dirname "$src")/Tools"
    loggerSource="$toolsDir/QLabLogger"
    if [[ ! -e "$loggerSource" && ! -L "$loggerSource" ]]; then loggerSource="$toolsDir/Show Logger"; fi

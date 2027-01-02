@@ -1,7 +1,7 @@
 --------------------------------------------------------------------------------
 -- 📄 Script metadata
 --------------------------------------------------------------------------------
-property SCRIPT_VERSION : "4.3.4"
+property SCRIPT_VERSION : "4.3.5"
 property SCRIPT_DESCRIPTION : "Builds a line check group in the target cue list."
 property SEPARATE_PROCESS : true
 property SCRIPT_AUTHOR : "Antonio Nunes / Based on Ben Smith & Rich Walsh"

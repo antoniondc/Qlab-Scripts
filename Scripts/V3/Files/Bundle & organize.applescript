@@ -1,7 +1,7 @@
 --------------------------------------------------------------------------------
 -- 📄 Script metadata
 --------------------------------------------------------------------------------
-property SCRIPT_VERSION : "1.2.0"
+property SCRIPT_VERSION : "1.2.1"
 property SCRIPT_DESCRIPTION : "Copies or moves workspace media into organized folders."
 property SEPARATE_PROCESS : true
 property SCRIPT_AUTHOR : "Antonio Nunes"

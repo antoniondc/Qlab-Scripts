@@ -27,7 +27,7 @@ O teste usou cópias temporárias com o caminho do aplicativo correspondente. O 
 
 ## Histórico
 
-A [Alpha 1](leia-me.md) e seu [relatório de compilação](compilacao.md) registram o estado anterior à unificação. Consulte o [mapa dos dicionários](diferencas.md) e as [cinco ações pendentes](../../../Dev/QLab3/Pendentes/V3). Os 13 Recalls sem suporte à V3 continuam nos fontes compartilhados com suas versões originais.
+A [Alpha 1](leia-me.md) e seu [relatório de compilação](compilacao.md) registram o estado anterior à unificação. Consulte o [mapa dos dicionários](diferencas.md) e as [cinco ações pendentes](../../../.dev/QLab3/Pendentes/V3). Os 13 Recalls sem suporte à V3 continuam nos fontes compartilhados com suas versões originais.
 
 ## Próximos testes
 

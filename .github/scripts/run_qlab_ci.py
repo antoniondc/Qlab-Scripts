@@ -47,7 +47,7 @@ def run(selection):
     report("|---|---|---:|---:|---:|---:|---:|---:|")
     failed = False
     for major, (archive, sha) in ARCHIVES.items():
-        if selection not in ("all", major):
+        if selection != "all" and major not in selection:
             continue
         release = Path(archive).stem
         print(f"::group::QLab {release}", flush=True)
@@ -83,5 +83,5 @@ def run(selection):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
-    parser.add_argument("version", choices=["all", *ARCHIVES], default="all", nargs="?")
+    parser.add_argument("version", choices=["all", *ARCHIVES, "34", "35", "45", "345"], default="all", nargs="?")
     raise SystemExit(run(parser.parse_args().version))

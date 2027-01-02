@@ -7,11 +7,17 @@ on:
       - 'Scripts/V4/**'
       - 'Scripts/V5/**'
       - '.github/workflows/pages.yml'
+  pull_request:
+    paths:
+      - 'site/**'
+      - 'Scripts/V4/**'
+      - 'Scripts/V5/**'
+      - '.github/workflows/pages.yml'
   workflow_dispatch:
 permissions:
   contents: read
 concurrency:
-  group: pages
+  group: pages-${{ github.event.pull_request.number || 'production' }}
   cancel-in-progress: false
 jobs:
   build:
@@ -21,6 +27,16 @@ jobs:
         working-directory: site
     steps:
       - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.13'
+      - name: Review translations and image metadata
+        run: |
+          python3 -m pip install --only-binary=:all: Pillow==13.0.0
+          python3 tools/review-docs.py
       - uses: actions/setup-node@v6
         with:
           node-version: 24
@@ -28,9 +44,11 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - run: pnpm build
       - uses: actions/upload-pages-artifact@v5
+        if: github.event_name != 'pull_request'
         with:
           path: site/dist
   deploy:
+    if: github.event_name != 'pull_request'
     needs: build
     runs-on: ubuntu-latest
     permissions:

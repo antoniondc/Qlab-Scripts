@@ -1,10 +1,10 @@
-## Manager 0.1.29 — instalação no macOS Sequoia
+## Manager 0.1.30 — instalação no macOS Sequoia
 
 ### QLab 3.2.15 em teste
 
 Use Utilities 1.24.0 e o repositório completo em Local Folder. Se houver várias versões abertas, desative Auto Detect e selecione QLab 3 em Settings. Prepare o plano com Recall Scripts e confirme os destinos em V3 antes de aplicar.
 
-Em uma cópia salva do projeto, confira o Scan em Edit Mode sem cues ativas. O Manager filtra os Recalls pela propriedade QLAB_COMPATIBILITY. Os backups de workspace da V3 usam a extensão .cues. A sincronização do Inspector continua exclusiva da V5. O runtime do Show Logger para V3 ainda não acompanha a instalação.
+Em uma cópia salva do projeto, confira o Scan em Edit Mode sem cues ativas. O Manager filtra os Recalls pela propriedade QLAB_COMPATIBILITY. Os backups de workspace da V3 usam a extensão .cues. A sincronização do Inspector continua exclusiva da V5. O Manager instala o runtime do Show Logger em cada versão, inclusive na V3.
 
 Com o QLab instalado, use **Overview → Install / Update**. A primeira preparação requer internet mesmo com **Local Folder**. O Manager verifica os arquivos com SHA-256 antes de extrair [Python 3.12](https://github.com/astral-sh/python-build-standalone/releases/tag/20261215), [FFmpeg e FFprobe](https://github.com/eugeneware/ffmpeg-static/releases/tag/b6.1.1) em `~/Library/Application Support/QLab Advanced Scripts Manager/runtime/`. No Apple Silicon são cerca de 57 MB de download e 151 MB em disco. As próximas preparações reutilizam esses arquivos. Preserve essa pasta para os scripts e backups que dependem dela, inclusive após desinstalar a biblioteca.
 
@@ -20,7 +20,7 @@ The Manager stages the two Perl helpers and the Show Logger runtime in the revie
 
 Build the Manager with this backend and select a repository with Utilities 1.24.0 or newer for experimental QLab 3 support. Prepare and apply each major version separately. Review shared Utilities and Recall changes before applying. Workspace import and scan support QLab 3.2.15 experimentally, plus 4.7 and 5. Uninstall All affects all versions. Rollback restores the last transaction only.
 
-V3/, V4/ and V5/ contain version-specific actions. V3 always requires its own folder. Legacy flat installations of V4 and V5 remain usable until a V4 or V5 folder exists. Recalls share one Utilities path. When multiple apps are running and the runner cannot identify the originating QLab process, execution stops. Run the Recall in-process or close the other versions. The QLab 3 package does not install the Show Logger runtime.
+V3/, V4/ and V5/ contain version-specific actions. V3 always requires its own folder. Legacy flat installations of V4 and V5 remain usable until a V4 or V5 folder exists. Recalls share one Utilities path. When multiple apps are running and the runner cannot identify the originating QLab process, execution stops. Run the Recall in-process or close the other versions. Each version has its own Show Logger runtime under V3, V4 or V5. QLab 3 and 4 estimate cue timing from active cue snapshots.
 
 # QLab Advanced Scripts Manager — 0.1.20 (development preview)
 

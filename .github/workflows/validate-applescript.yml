@@ -1,6 +1,10 @@
 name: AppleScript Validation
 on:
   workflow_call:
+    inputs:
+      qlab_version:
+        type: string
+        default: all
   workflow_dispatch:
     inputs:
       runner:
@@ -26,21 +30,21 @@ jobs:
           persist-credentials: false
       # The validator retries downloads and reports errors per version.
       - name: Cache QLab 3 archives
-        if: inputs.qlab_version == '' || inputs.qlab_version == 'all' || inputs.qlab_version == '3'
+        if: inputs.qlab_version == 'all' || contains(inputs.qlab_version, '3')
         continue-on-error: true
         uses: ./.github/actions/verified-cache
         with:
           group: qlab3
           key: qlab3-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('.github/scripts/run_qlab_ci.py') }}
       - name: Cache QLab 4 archives
-        if: inputs.qlab_version == '' || inputs.qlab_version == 'all' || inputs.qlab_version == '4'
+        if: inputs.qlab_version == 'all' || contains(inputs.qlab_version, '4')
         continue-on-error: true
         uses: ./.github/actions/verified-cache
         with:
           group: qlab4
           key: qlab4-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('.github/scripts/run_qlab_ci.py') }}
       - name: Cache QLab 5 archives
-        if: inputs.qlab_version == '' || inputs.qlab_version == 'all' || inputs.qlab_version == '5'
+        if: inputs.qlab_version == 'all' || contains(inputs.qlab_version, '5')
         continue-on-error: true
         uses: ./.github/actions/verified-cache
         with:

@@ -1,7 +1,7 @@
 --------------------------------------------------------------------------------
 -- 📄 Script metadata
 --------------------------------------------------------------------------------
-property SCRIPT_VERSION : "1.0.0"
+property SCRIPT_VERSION : "1.0.1"
 property SCRIPT_DESCRIPTION : "Sends the record shortcut to Logic Pro X and returns focus to QLab."
 property SEPARATE_PROCESS : false
 property SCRIPT_AUTHOR : "Unknown"

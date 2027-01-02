@@ -3,7 +3,7 @@ use scripting additions
 --------------------------------------------------------------------------------
 -- 📄 Script metadata
 --------------------------------------------------------------------------------
-property SCRIPT_VERSION : "1.3.4"
+property SCRIPT_VERSION : "1.3.5"
 property SCRIPT_DESCRIPTION : "Selects show cue lists or cast members and updates control cue targets."
 property SEPARATE_PROCESS : true
 property SCRIPT_AUTHOR : "Antonio Nunes"

@@ -1,7 +1,7 @@
 --------------------------------------------------------------------------------
 -- 📄 Script metadata
 --------------------------------------------------------------------------------
-property SCRIPT_VERSION : "2.4.1"
+property SCRIPT_VERSION : "2.4.2"
 property SCRIPT_DESCRIPTION : "Adds a Memo before, after or at both ends of the selection."
 property SEPARATE_PROCESS : false
 property SCRIPT_AUTHOR : "Antonio Nunes"

@@ -1,7 +1,7 @@
 --------------------------------------------------------------------------------
 -- 📄 Script metadata
 --------------------------------------------------------------------------------
-property SCRIPT_VERSION : "1.2.2"
+property SCRIPT_VERSION : "1.2.3"
 property SCRIPT_DESCRIPTION : "Repeats a target cue indefinitely or for a configured number of plays."
 property SEPARATE_PROCESS : true
 property SCRIPT_AUTHOR : "Antonio Nunes"

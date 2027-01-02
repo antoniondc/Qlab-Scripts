@@ -1,4 +1,5 @@
 """Plan incremental builds and maintain a single unpublished release."""
+from fnmatch import fnmatchcase
 import hashlib
 import json
 import os
@@ -20,7 +21,8 @@ INPUTS = {
                 "Tools/QLabLogger/Native", ".github/scripts/run_qlab_ci.py", ".github/scripts/prepare_qlab5.py"],
     "exchange": ["Tools/QLabExchange", "Templates"],
     "remote": ["Tools/QLabRemote", ":(exclude)Tools/QLabRemote/QLab Remote.app/**"],
-    "logger": ["Tools/QLabLogger"],
+    "logger": ["Tools/QLabLogger", "Scripts/V*/Tools/Show Logger.applescript",
+               "Scripts/Recall Script/Show Logger - *.applescript"],
 }
 FILES = {"manager": "QLab-Manager.zip", "exchange": "QLab-Exchange.zip",
          "remote": "QLab-Remote-x86_64.zip", "logger": "QLab-Logger.zip"}
@@ -72,7 +74,7 @@ def notes(version, commits):
         docs = paths and all(p.endswith(".md") or p.startswith(".docs/") for p in paths)
         areas = [label for prefix, label in (("Scripts/V5/", "QLab 5 scripts"),
                  ("Scripts/V4/", "QLab 4 scripts"), ("Scripts/V3/", "QLab 3 scripts"),
-                 ("Dev/QLab3/", "QLab 3 scripts"), ("Tools/", "Tools"))
+                 ("Tools/", "Tools"))
                  if any(p.startswith(prefix) for p in paths)]
         kind = subject.split(":", 1)[0].split("(")[0].rstrip("!")
         if docs:
@@ -171,16 +173,43 @@ def reuse(wanted, sources):
 def output(**values):
     with open(os.environ["GITHUB_OUTPUT"], "a") as stream:
         for key, value in values.items():
-            print(key + "=" + json.dumps(value, separators=(",", ":")), file=stream)
+            encoded = value if isinstance(value, str) else json.dumps(value, separators=(",", ":"))
+            print(key + "=" + encoded, file=stream)
+
+
+def selected_versions(changed):
+    versions = set()
+    for path in changed:
+        match = re.match(r"Scripts/V([345])/", path)
+        if match:
+            versions.add(match[1])
+        elif path.startswith(("Scripts/", ".github/actions/verified-cache/")) or path in {
+            ".github/", ".github/scripts/run_qlab_ci.py", ".github/scripts/validate_applescript.py",
+            ".github/scripts/dependencies.py", ".github/workflows/validate-applescript.yml",
+        }:
+            return "345"
+    return "".join(sorted(versions))
+
+
+def affects_component(path, inputs):
+    if path.endswith(".md"):
+        return False
+    for root in inputs:
+        if root.startswith(":(exclude)") and path.startswith(root[len(":(exclude)"):].rstrip("*")):
+            return False
+    return any(fnmatchcase(path, root) or path.startswith(root + "/") for root in inputs)
 
 
 def selection(changed):
-    full = any(p.startswith((".github/", "Tools/Shared/")) for p in changed)
+    full = any(p in {".github/", ".github/scripts/package.sh",
+                     ".github/workflows/build-distribution.yml"} for p in changed)
     builds = [key for key, paths in INPUTS.items() if full or any(
-        p.startswith(tuple(paths)) and not p.endswith(".md") for p in changed)]
+        affects_component(path, paths) for path in changed)]
     suites = [key for key in INPUTS if key in builds or any(
         p.startswith(f".tests/apps/{key}/") for p in changed)]
-    scripts = full or any(p.startswith(("Scripts/", "Dev/QLab3/")) for p in changed)
+    scripts = bool(selected_versions(changed))
+    if any(p in {".github/scripts/test_tools.sh", ".github/workflows/code-quality.yml"} for p in changed):
+        suites = list(INPUTS)
     if scripts or "manager" in suites:
         suites.extend(["utilities", "compare"])
     else:
@@ -204,7 +233,7 @@ def plan():
         base = last["tag_name"] if last else BASE
         git("merge-base", "--is-ancestor", base, "HEAD")
         history = git("log", "--no-merges", "--name-only", "--format=%x1e%h%x00%s%x00%b%x00",
-                      base + "..HEAD", "--", "Scripts", "Templates", "Tools", "Dev/QLab3",
+                      base + "..HEAD", "--", "Scripts", "Templates", "Tools",
                       ".docs", "README.md", "CHANGELOG.md")
         commits = []
         for record in history.split("\x1e"):
@@ -231,12 +260,14 @@ def plan():
         raise ValueError("Managed draft has no qualifying changes. Review before publishing.")
     if tag and git("tag", "--list", tag):
         raise ValueError("Reserved tag before build: " + tag)
+    versions = selected_versions(changed)
     if tag and not draft and not last:
+        versions = "345"
         scripts = True
         suites = list(INPUTS) + ["utilities", "compare"]
     Path("plan.json").write_text(json.dumps(dict(tag=tag, body=body, wanted=wanted,
         draft=draft and draft["id"], last=last and last["id"], sha=git("rev-parse", "HEAD"))))
-    output(build=missing, suites=suites, apple=scripts, release=bool(tag))
+    output(build=missing, suites=suites, apple=scripts, versions=versions, release=bool(tag), tag=tag or "")
 
 
 def upload(draft, path):
@@ -258,7 +289,7 @@ def sync():
         raise ValueError("Unexpected plan commit")
     latest = api("git/ref/heads/master")["object"]["sha"]
     if latest != sha and git("diff", "--name-only", sha, latest, "--", "Tools", "Scripts",
-                             "Dev/QLab3", "Templates", ".github/scripts", ".github/workflows"):
+                             "Templates", ".github/scripts", ".github/workflows"):
         print("Superseded by another push")
         return
     _, last, draft = releases()

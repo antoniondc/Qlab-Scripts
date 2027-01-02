@@ -5,7 +5,6 @@ on:
     branches: [master]
     paths:
       - 'Scripts/**'
-      - 'Dev/QLab3/**'
       - 'Tools/**'
       - 'Templates/**'
       - '.githooks/**'
@@ -13,12 +12,11 @@ on:
       - '.github/scripts/**'
       - '.github/actions/**'
       - '.github/workflows/**'
-      - 'site/**/*.json'
+      - 'site/src/data/scripts.json'
       - '!**/*.md'
   pull_request:
     paths:
       - 'Scripts/**'
-      - 'Dev/QLab3/**'
       - 'Tools/**'
       - 'Templates/**'
       - '.githooks/**'
@@ -26,7 +24,7 @@ on:
       - '.github/scripts/**'
       - '.github/actions/**'
       - '.github/workflows/**'
-      - 'site/**/*.json'
+      - 'site/src/data/scripts.json'
       - '!**/*.md'
 
 permissions:
@@ -44,6 +42,8 @@ jobs:
       build: ${{ steps.plan.outputs.build }}
       suites: ${{ steps.plan.outputs.suites }}
       apple: ${{ steps.plan.outputs.apple }}
+      tag: ${{ steps.plan.outputs.tag }}
+      versions: ${{ steps.plan.outputs.versions }}
       release: ${{ steps.plan.outputs.release }}
     steps:
       - uses: actions/checkout@v6
@@ -63,6 +63,8 @@ jobs:
       build: ${{ steps.plan.outputs.build }}
       suites: ${{ steps.plan.outputs.suites }}
       apple: ${{ steps.plan.outputs.apple }}
+      tag: ${{ steps.plan.outputs.tag }}
+      versions: ${{ steps.plan.outputs.versions }}
       release: ${{ steps.plan.outputs.release }}
     steps:
       - uses: actions/checkout@v6
@@ -94,6 +96,8 @@ jobs:
       build: ${{ needs.distribution.outputs.build || needs.preview.outputs.build }}
       suites: ${{ needs.distribution.outputs.suites || needs.preview.outputs.suites }}
       apple: ${{ needs.distribution.outputs.apple || needs.preview.outputs.apple }}
+      tag: ${{ needs.distribution.outputs.tag || needs.preview.outputs.tag }}
+      versions: ${{ needs.distribution.outputs.versions || needs.preview.outputs.versions }}
       release: ${{ needs.distribution.outputs.release || needs.preview.outputs.release }}
     steps:
       - name: Summarize selected builds
@@ -112,6 +116,8 @@ jobs:
     needs: plan
     if: "!cancelled() && needs.plan.result == 'success' && needs.plan.outputs.apple == 'true'"
     uses: ./.github/workflows/validate-applescript.yml
+    with:
+      qlab_version: ${{ needs.plan.outputs.versions }}
   build:
     needs: [plan, integrity, quality]
     if: >-
@@ -186,3 +192,47 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: python3 .github/scripts/release.py sync
+
+  summary:
+    if: always()
+    permissions:
+      actions: read
+      contents: read
+    needs: [preview, distribution, plan, integrity, quality, apple, build, release]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Summarize checks and distribution
+        env:
+          JOBS: ${{ toJSON(needs) }}
+        run: |
+          python3 - <<'PY'
+          import json, os
+          jobs = json.loads(os.environ["JOBS"])
+          plan = jobs["plan"]["outputs"]
+          with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as out:
+              print("## Build & Release", file=out)
+              print("| Job | Result | Selection |", file=out)
+              print("|---|---|---|", file=out)
+              for job, data in jobs.items():
+                  key = {"quality":"suites", "apple":"versions", "build":"build", "release":"tag"}.get(job)
+                  value = plan.get(key) or ""
+                  if value and key in ("suites", "build"):
+                      value = ", ".join(json.loads(value))
+                  if key == "versions":
+                      value = ", ".join(value)
+                  print(f"| {job} | {data['result']} | {value or '—'} |", file=out)
+              if plan.get("release") == "true" and plan.get("build"):
+                  rebuilt = json.loads(plan["build"])
+                  reused = sorted(set(["manager", "exchange", "logger", "remote"]) - set(rebuilt))
+                  print("Verified for reuse — " + (", ".join(reused) or "none"), file=out)
+          PY
+
+      - name: Include independent workflow results available for this commit
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+          COMMIT: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: |
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs?head_sha=$COMMIT&per_page=100" \
+            --jq '.workflow_runs | unique_by(.workflow_id)[] | select(.path | test("/(pages|documentation|security).yml$")) | "- [\(.name)](\(.html_url)) — \(.conclusion // .status)"' \
+            >> "$GITHUB_STEP_SUMMARY"

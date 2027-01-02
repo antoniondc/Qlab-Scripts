@@ -1,7 +1,7 @@
 --------------------------------------------------------------------------------
 -- 📄 Script metadata
 --------------------------------------------------------------------------------
-property SCRIPT_VERSION : "2.4.2"
+property SCRIPT_VERSION : "2.4.3"
 property SCRIPT_DESCRIPTION : "Removes unwanted file extensions from cue names and optionally renumbers cues."
 property SEPARATE_PROCESS : true
 property SCRIPT_AUTHOR : "Antonio Nunes / Based on Sam Schloegel's work"

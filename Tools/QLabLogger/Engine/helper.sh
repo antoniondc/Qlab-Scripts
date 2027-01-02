@@ -1,6 +1,6 @@
 set -eu
 cd "$(dirname "$0")"
-runtime="$HOME/Library/Application Support/QLab Show Logger"
+runtime="${1:-$HOME/Library/Application Support/QLab Show Logger}"
 app="$runtime/Show Logger Launcher.app"
 install -m 600 project.py "$runtime/project.py"
 osacompile -o "$app" ../Native/OpenProject.applescript

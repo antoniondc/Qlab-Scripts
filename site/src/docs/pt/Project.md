@@ -12,6 +12,6 @@ Cada implementação registra seu autor na seção de fonte expansível. Preserv
 
 ## Licença
 
-A verificação revisada não continha um arquivo de licença root. Verifique o cabeçalho de origem e os termos de upstream aplicáveis antes de redistribuir o trabalho. Pergunte ao mantenedor do projeto sobre os termos em falta.
+Este projeto usa a [licença MIT](https://github.com/antoniondc/Qlab-Scripts/blob/master/LICENSE). Os componentes de terceiros mantêm suas próprias licenças.
 
 [Contribuir](Contributing) · [Próximos passos](Roadmap) · [Release history](https://github.com/antoniondc/Qlab-Scripts/releases)

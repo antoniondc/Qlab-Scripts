@@ -1,6 +1,8 @@
 # Show Logger
 
-Abra **Iniciar.command** para escolher o projeto e iniciar o registro. Consulte o [guia de instalação e uso](Docs/Guia.md) antes de executar **Instalar.command** ou **Configurar Workspace.command**.
+Para o QLab 3.2.15 use o Manager 0.1.30 ou siga as instruções de instalação avulsa no guia. Para selecionar a versão pelo Terminal, use `./Iniciar.command --qlab-version 3`.
+
+No QLab 5, abra **Iniciar.command** para escolher o projeto e iniciar o registro. Consulte o [guia de instalação e uso](Docs/Guia.md) antes de executar **Instalar.command** ou **Configurar Workspace.command**.
 
 - **Engine** contém o gravador, as opções de exportação e os utilitários de instalação.
 - **Native** contém os AppleScripts, o leitor MIDI e o emissor de marcadores.

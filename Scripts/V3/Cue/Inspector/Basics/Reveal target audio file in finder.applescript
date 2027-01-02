@@ -1,7 +1,7 @@
 --------------------------------------------------------------------------------
 -- 📄 Script metadata
 --------------------------------------------------------------------------------
-property SCRIPT_VERSION : "2.3.1"
+property SCRIPT_VERSION : "2.3.2"
 property SCRIPT_DESCRIPTION : "Reveals the selected cue's file in Finder, following one cue target if needed."
 property SEPARATE_PROCESS : true
 property SCRIPT_AUTHOR : "Ben Smith (adapted & refactored by Antonio)"

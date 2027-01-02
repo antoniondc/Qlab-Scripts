@@ -6,14 +6,14 @@ Grave um ensaio, compare os horários da cena e investigue uma cue perdido sem r
 
 ## 🚀 Início rápido
 
-**Seleção** — Um workspace salvo no QLab 4.7 ou 5. Instale o runtime correspondente e habilite o acesso local OSC View.
+**Seleção** — Um workspace salvo no QLab 3.2.15, 4.7 ou 5 com OSC local habilitado.
 
 > [!WARNING]
 > Os relatórios podem conter detalhes do workspace e notas privadas da sessão. Revise-os antes de compartilhar.
 
-1. Salve o workspace no QLab 4.7 ou QLab 5. Habilite o acesso ao OSC View no Mac local. O gravador se conecta ao `127.0.0.1` sobre a porta TCP `53000`. Verifique se Python 3.9 ou posterior está disponível.
-2. Escolha um método de instalação. Com o [Manager](/Qlab-Scripts/pt/docs/Manager/), instale o tempo de execução da sua versão QLab a partir do repositório completo. Para uma instalação independente do QLab 5, use o `Tools/QLabLogger/Instalar.command`. Mantenha as instalações gerenciadas sob o Manager. Para o auxiliar QLab 5, com o workspace na frente, execute o `Configurar Workspace.command` na pasta Registrador uma vez. Ele cria o **Show Logger** listar e preservar uma lista existente desse nome.
-3. Executar **Show Logger - Start**. Durante o ensaio, desencadeie uma cue conhecido e corra **Report**. Verifique para o GO e a atividade cue esperada. Uma conexão só confirma a comunicação.
+1. Salve o workspace e habilite o OSC local na porta TCP `53000` em `127.0.0.1`. No QLab 5, permita o acesso View.
+2. Instale o runtime da sua versão pelo [Manager](/Qlab-Scripts/pt/docs/Manager/) 0.1.30 ou posterior. Para instalação avulsa no QLab 3, instale Utilities 1.24.0 ou posterior e execute `./Instalar.command 3` na pasta do Logger. Use `./Configurar\ Workspace.command 3` para adicionar os seis Recalls no modo Edit sem cues ativas. Use 4 para o QLab 4. A versão padrão é 5. Mantenha as instalações gerenciadas pelo Manager.
+3. Execute **Show Logger - Start**, reproduza uma cue por alguns segundos e confira **Report**. O QLab 3 e o 4 consultam as cues ativas a cada 250 ms. Os horários de início e fim são estimados. Cues curtas podem passar despercebidas e o GO não é registrado. Para gravar diretamente pelo Terminal no QLab 3, use `./Iniciar.command --qlab-version 3`.
 4. Executar **Marker** em uma mudança de cena. Use **Status** para atualizar o resumo da sessão. Executar **Stop** e esperar pelo HTML final e timing CSV em **Show Logs** ao lado do projeto salvo.
 5. Abre o HTML. A repetição começa pausada. Carregue em **K** para jogar, então clique **Sequence** para abrir **Timeline** Inspeccionar os eventos subjacentes.
 
@@ -117,7 +117,7 @@ Relatos mais antigos podem não ter modos de grupo. **Mode unknown** preserva es
 
 **Apenas as alterações salvas estão disponíveis.** Passe sobre o workspace UUID para verificar a origem e a hora. Na exportação final, o registrador lê projetos salvos compatíveis e backups offline. Ele verifica **Backups** e do projeto **… backups** pasta para os IDs workspace correspondentes. Ele usa a versão mais recente elegível no início ou antes do início da sessão e revisões elegíveis durante a sessão. Tempos de modificação do arquivo aproximados quando as alterações entraram em vigor. Edições não salvas e eventos playhead ausentes não podem ser recuperados. Duas gravações de uma mostra podem, portanto, exibir cue lists diferentes.
 
-Use o tempo de execução correspondente QLab 4.7 ou QLab 5 para captura ao vivo. Para reconstruir um relatório de uma gravação SQLite arquivada, forneça um projeto QLab 3, 4 ou 5 gravado explicitamente. Preservar o relatório original antes de reexportar.
+Use o runtime correspondente ao QLab 3.2.15, 4.7 ou 5 para captura ao vivo. Para reconstruir um relatório de uma gravação SQLite arquivada, forneça um projeto QLab 3, 4 ou 5 gravado explicitamente. Preservar o relatório original antes de reexportar.
 
 ```sh
 python3 Engine/logger.py --export "/path/to/session.sqlite" --workspace-file "/path/to/show.qlab5"
@@ -188,6 +188,7 @@ Reveja os arquivos antes de compartilhar. Os relatórios podem conter caminhos l
 
 | Origem | Plataforma | Arquivo instalado |
 |---|---|---|
+| [Show Logger](https://github.com/antoniondc/Qlab-Scripts/blob/master/Scripts/V3/Tools/Show%20Logger.applescript) | QLab 3.2.15 | `Tools/Show Logger.scpt` |
 | [Show Logger](https://github.com/antoniondc/Qlab-Scripts/blob/master/Scripts/V4/Tools/Show%20Logger.applescript) | QLab 4.7+ | `Tools/Show Logger.scpt` |
 | [Show Logger](https://github.com/antoniondc/Qlab-Scripts/blob/master/Scripts/V5/Tools/Show%20Logger.applescript) | QLab 5 | `Tools/Show Logger.scpt` |
 

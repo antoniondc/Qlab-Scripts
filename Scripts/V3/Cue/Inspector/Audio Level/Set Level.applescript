@@ -1,7 +1,7 @@
 --------------------------------------------------------------------------------
 -- 📄 Script metadata
 --------------------------------------------------------------------------------
-property SCRIPT_VERSION : "1.4.0"
+property SCRIPT_VERSION : "1.4.1"
 property SCRIPT_DESCRIPTION : "Sets absolute or relative levels for selected cues and matrix channels."
 property SEPARATE_PROCESS : true
 property SCRIPT_AUTHOR : "Antonio Nunes"

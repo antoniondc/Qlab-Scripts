@@ -51,12 +51,12 @@
 				<key>ActionParameters</key>
 				<dict>
 					<key>source</key>
-					<string>--------------------------------------------------------------------------------"com.figure53.Qlab.5"
+					<string>--------------------------------------------------------------------------------
 -- 📄 Script metadata - QLab Auto Backup
 --------------------------------------------------------------------------------
 property SCRIPT_DESCRIPTION : "Creates an automatic backup of the current QLab workspace in a backup folder, keeping only the most recent X backups."
 property SCRIPT_AUTHOR : "Antonio Nunes"
-property SCRIPT_VERSION : "1.1"
+property SCRIPT_VERSION : "1.1.1"
 property SCRIPT_TESTEDQLAB : "4.7+"
 property SCRIPT_ABOUT : "Backup QLab workspace file with timestamp, prunes old backups. Unicode-safe, compatible with external volumes, handles names with accents and spaces."
 property SCRIPT_DATE : "2025-07-24"
@@ -70,18 +70,21 @@ property BACKUP_KEEP_LIMIT : 10 -- How many backups to keep
 --------------------------------------------------------------------------------
 -- 🛠️ MAIN SCRIPT
 --------------------------------------------------------------------------------
-try
-	-- 1. Detect current workspace/project path
-	tell application id "com.figure53.Qlab.5"
-		set theDoc to document 1
-		save theDoc -- 🟢 Salva o projeto antes do backup!
-		set wsPOSIX to path of theDoc
-	end tell
-on error
-	display dialog "Could not detect the project file path automatically. Please select the QLab project (.qlab4) manually." buttons {"OK"} default button "OK"
-	set wsFile to choose file with prompt "Select your current QLab project file (.qlab4):"
-	set wsPOSIX to POSIX path of wsFile
-end try
+-- 1. An unattended backup must have one unambiguous target.
+on backupWorkspaceID(workspaceIDs)
+	if (count workspaceIDs) is not 1 then error "Open exactly one QLab 4 workspace to run AutoSave."
+	set candidateID to item 1 of workspaceIDs
+	if candidateID is missing value or candidateID is "" then error "Missing workspace ID."
+	return candidateID
+end backupWorkspaceID
+
+tell application id "com.figure53.QLab.4"
+	set backupID to my backupWorkspaceID(unique id of every workspace)
+	set wsPOSIX to path of (first workspace whose unique id is backupID)
+	if wsPOSIX is missing value or wsPOSIX is "" then error "Save the workspace before running AutoSave."
+	save (first workspace whose unique id is backupID)
+	if (path of (first workspace whose unique id is backupID)) is not wsPOSIX then error "Workspace path changed during backup."
+end tell
 
 -- 2. Parse folder, base name, extension
 set wsFolder to do shell script "dirname " &amp; quoted form of wsPOSIX

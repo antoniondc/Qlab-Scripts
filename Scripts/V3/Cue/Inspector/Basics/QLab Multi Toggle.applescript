@@ -1,7 +1,7 @@
 --------------------------------------------------------------------------------
 -- 📄 Script metadata
 --------------------------------------------------------------------------------
-property SCRIPT_VERSION : "2024.11.0"
+property SCRIPT_VERSION : "2024.11.1"
 property SCRIPT_DESCRIPTION : "Toggles armed, flagged or auto-load states for multiple cues."
 property SEPARATE_PROCESS : false
 property SCRIPT_AUTHOR : "Antonio Nunes"

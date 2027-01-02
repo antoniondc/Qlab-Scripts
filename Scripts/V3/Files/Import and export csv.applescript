@@ -1,7 +1,7 @@
 --------------------------------------------------------------------------------
 -- 📄 Script metadata
 --------------------------------------------------------------------------------
-property SCRIPT_VERSION : "2.1.1"
+property SCRIPT_VERSION : "2.1.2"
 property SCRIPT_DESCRIPTION : "Transfers cue data between QLab and delimited text files."
 property SEPARATE_PROCESS : false
 property SCRIPT_AUTHOR : "Antonio Nunes, ChatGPT"

@@ -10,7 +10,7 @@ stage=$(mktemp -d)
 trap 'rm -rf "$stage"' EXIT
 root="$stage/QLab-Scripts"
 mkdir "$root"
-git ls-files -z -- Templates Tools \
+git ls-files -z -- Templates Tools 'Scripts/V*/Tools/Show Logger.applescript' 'Scripts/Recall Script/Show Logger - *.applescript' \
   ':(exclude)Tools/QLab Advanced Scripts Manager /*.app/**' \
   ':(exclude)Tools/QLabRemote/QLab Remote.app/**' | tar -cf - --null -T - | tar -xf - -C "$root"
 cd "$root"
@@ -45,7 +45,9 @@ for component in "$@"; do
       archive QLab-Exchange 'QLab Exchange.app' README.md
       cd "$root"
       ;;
-    logger) archive QLab-Logger Tools/QLabLogger ;;
+    logger)
+      archive QLab-Logger Tools/QLabLogger Scripts/V*/Tools/"Show Logger.applescript" Scripts/"Recall Script"/Show\ Logger\ -\ *.applescript
+      ;;
     *) exit 2 ;;
   esac
 done

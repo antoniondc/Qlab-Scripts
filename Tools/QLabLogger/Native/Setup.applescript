@@ -1,15 +1,23 @@
 -- Install a separate list only in the explicitly chosen idle workspace.
 set labels to {}
+set workspaceIDs to {}
 tell application id "com.figure53.QLab.5"
     repeat with w in workspaces
-        set end of labels to (q number of w as text) & "  •  " & (unique id of w as text)
+        set end of workspaceIDs to unique id of w as text
+        set end of labels to (name of w as text) & "  •  " & (last item of workspaceIDs)
     end repeat
 end tell
 if labels is {} then error "Abra um workspace do QLab 5."
 set chosen to choose from list labels with prompt "Criar seis Script Cues do Show Logger neste projeto?"
 if chosen is false then return
 set choice to item 1 of chosen
-set wid to text -36 thru -1 of choice
+repeat with idx from 1 to count labels
+    if item idx of labels is choice then set wid to item idx of workspaceIDs
+end repeat
+if wid is "" then error "Workspace sem ID."
+repeat with ch in characters of wid
+    if (contents of ch) is not in "abcdefghijklmnopqrstuvwxyz0123456789-" then error "ID inválido."
+end repeat
 set sources to {}
 set ops to {"Start", "Stop", "Marker", "Status", "Report", "Create Marks"}
 set base to (path to library folder from user domain as text) & "Script Libraries:Qlab:Recall Script:Show Logger - "

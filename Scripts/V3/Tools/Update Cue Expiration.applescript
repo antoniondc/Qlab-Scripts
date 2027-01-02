@@ -1,6 +1,6 @@
 global EXP_MOVE_PLAYHEAD
 property SCRIPT_ID : "qlab.tools.update-cue-expiration"
-property SCRIPT_VERSION : "1.4.0"
+property SCRIPT_VERSION : "1.4.1"
 property SCRIPT_DESCRIPTION : "Indexes cues marked EXP:: TRUE and their targets in the EXP.CONFIG Memo."
 property SEPARATE_PROCESS : true
 property SCRIPT_AUTHOR : "Antonio Nunes"

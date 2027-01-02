@@ -1,7 +1,7 @@
 --------------------------------------------------------------------------------
 -- 📄 Script metadata
 --------------------------------------------------------------------------------
-property SCRIPT_VERSION : "1.4.2"
+property SCRIPT_VERSION : "1.4.3"
 property SCRIPT_DESCRIPTION : "Adjusts timing, loops, playback rate and pitch for selected cues."
 property SEPARATE_PROCESS : false
 property SCRIPT_AUTHOR : "Antonio Nunes"

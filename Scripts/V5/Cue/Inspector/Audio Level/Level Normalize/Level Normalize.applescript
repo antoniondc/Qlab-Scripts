@@ -1,7 +1,7 @@
 --------------------------------------------------------------------------------
 -- 📄 Script metadata
 --------------------------------------------------------------------------------
-property SCRIPT_VERSION : "2024.8.0"
+property SCRIPT_VERSION : "2024.8.1"
 property SCRIPT_DESCRIPTION : "Measures loudness and adjusts selected audio and video cues to a reference LUFS level."
 property SEPARATE_PROCESS : false
 property SCRIPT_AUTHOR : "Mic pool + Refatorado por Antonio"
@@ -106,7 +106,7 @@ on supportedAudio(mediaPath, extensionsList)
 end supportedAudio
 
 on audioLUFS(mediaPath)
-	set rawResult to do shell script "LC_ALL=C /usr/local/bin/r128x-cli " & quoted form of mediaPath
+	set rawResult to do shell script ("LC_ALL=C " & my loudnessCommand() & quoted form of mediaPath)
 	if rawResult is "" then error "No audio measurement."
 	set resultLine to last paragraph of rawResult
 	set cmd to "export LC_ALL=C; printf '%s' " & quoted form of resultLine & " | /usr/bin/awk '{for(i=1;i<=NF;i++) if ($i ~ /^-?[0-9]+([.][0-9]+)?$/ && ($i ~ /^-/ || $(i+1) == \"LUFS\")) { printf \"%.0f\", $i*100; exit }}'"
@@ -223,3 +223,23 @@ on applyNormalization(targetCue, gainDB, matrixPairs, useDelta)
 		end try
 	end tell
 end applyNormalization
+
+-- BindRuntime replaces the legacy command when preparing a managed copy.
+on loudnessCommand()
+	set fallbackCommand to "/usr/local/bin/r128x-cli "
+	if fallbackCommand contains "measure-lufs" then return fallbackCommand
+	set scriptFile to POSIX path of (path to me)
+	set resolvedTool to do shell script "scriptFile=" & quoted form of scriptFile & "
+case \"$scriptFile\" in
+  */Scripts/V[345]/Cue/Inspector/'Audio Level'/'Level Normalize'/Level\\ Normalize.*)
+    tool=\"${scriptFile%/Scripts/V*/Cue/Inspector/*}/Tools/Shared/r128x-cli\"
+    if [ -x \"$tool\" ]; then printf '%s' \"$tool\"; exit 0; fi ;;
+esac
+for base in \"$HOME/Library\" /Library; do
+  tool=\"$base/Script Libraries/Qlab/Tools/Shared/r128x-cli\"
+  if [ -x \"$tool\" ]; then printf '%s' \"$tool\"; exit 0; fi
+done
+exit 0"
+	if resolvedTool is not "" then return (quoted form of resolvedTool) & " "
+	return fallbackCommand
+end loudnessCommand

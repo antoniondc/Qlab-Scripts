@@ -14,14 +14,14 @@ Record a rehearsal, compare scene timings and investigate a missed cue without r
 
 ## 🚀 Quick start
 
-**Selection** — A saved QLab 4.7 or QLab 5 workspace. Install the matching runtime and enable local OSC View access.
+**Selection** — A saved QLab 3.2.15, 4.7 or 5 workspace with local OSC enabled.
 
 > [!WARNING]
 > Reports can contain workspace details and private session notes. Review them before sharing.
 
-1. Save the workspace in QLab 4.7 or QLab 5. Enable OSC View access on the local Mac. The recorder connects to `127.0.0.1` over TCP port `53000`. Check that Python 3.9 or later is available.
-2. Choose one installation method. With [Manager](/Qlab-Scripts/docs/Manager/), install the runtime for your QLab version from the complete repository. For a standalone QLab 5 installation, use `Tools/QLabLogger/Instalar.command`. Keep managed installations under Manager. For the QLab 5 helper, with the intended workspace in front, run `Configurar Workspace.command` from the Logger folder once. It creates the **Show Logger** list and preserves an existing list of that name.
-3. Run **Show Logger - Start**. During rehearsal, trigger a known cue and run **Report**. Check for the GO and the expected cue activity. A connection alone only confirms communication.
+1. Save the workspace and enable local OSC on TCP port `53000` at `127.0.0.1`. Allow View access in QLab 5.
+2. Install the matching runtime with [Manager](/Qlab-Scripts/docs/Manager/) 0.1.30 or later. For a standalone QLab 3 installation, install Utilities 1.24.0 or later and run `./Instalar.command 3` in the Logger folder. Use `./Configurar\ Workspace.command 3` to add the six Recalls to an idle workspace in Edit mode. Use 4 for QLab 4. The default is 5. Keep managed installations under Manager.
+3. Run **Show Logger - Start**, play a cue for several seconds and check **Report**. QLab 3 and 4 use active cue snapshots every 250 ms. Start and stop times are estimates. Brief cues can be missed and GO events are unavailable. For direct Terminal capture in QLab 3, use `./Iniciar.command --qlab-version 3`.
 4. Run **Marker** at a scene change. Use **Status** to update the session summary. Run **Stop** and wait for the final HTML and timing CSV in **Show Logs** beside the saved project.
 5. Open the HTML. Replay starts paused. Press **K** to play, then click **Sequence** to open **Timeline** to inspect the underlying events.
 
@@ -125,7 +125,7 @@ Older reports may lack group modes. **Mode unknown** preserves that uncertainty.
 
 **Only saved changes are available.** Hover over the workspace UUID to check the source and timestamp. At final export the logger reads compatible saved projects and backups offline. It checks **Backups** and the project’s **… backups** folder for matching workspace IDs. It uses the latest eligible version at or before session start and eligible revisions during the session. File modification times approximate when changes took effect. Unsaved edits and missing playhead events cannot be recovered. Two recordings of one show can therefore display different cue lists.
 
-Use the matching QLab 4.7 or QLab 5 runtime for live capture. To rebuild a report from an archived SQLite recording, supply a matching saved QLab 3, 4 or 5 project explicitly. Preserve the original report before re-exporting.
+Use the matching QLab 3.2.15, 4.7 or 5 runtime for live capture. To rebuild a report from an archived SQLite recording, supply a matching saved QLab 3, 4 or 5 project explicitly. Preserve the original report before re-exporting.
 
 ```sh
 python3 Engine/logger.py --export "/path/to/session.sqlite" --workspace-file "/path/to/show.qlab5"
@@ -196,6 +196,7 @@ Review files before sharing. Reports may contain local paths, identifiers, opera
 
 | Source | Platform | Installed file |
 |---|---|---|
+| [Show Logger](https://github.com/antoniondc/Qlab-Scripts/blob/master/Scripts/V3/Tools/Show%20Logger.applescript) | QLab 3.2.15 | `Tools/Show Logger.scpt` |
 | [Show Logger](https://github.com/antoniondc/Qlab-Scripts/blob/master/Scripts/V4/Tools/Show%20Logger.applescript) | QLab 4.7+ | `Tools/Show Logger.scpt` |
 | [Show Logger](https://github.com/antoniondc/Qlab-Scripts/blob/master/Scripts/V5/Tools/Show%20Logger.applescript) | QLab 5 | `Tools/Show Logger.scpt` |
 

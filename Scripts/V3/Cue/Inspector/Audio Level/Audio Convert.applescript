@@ -1,7 +1,7 @@
 --------------------------------------------------------------------------------
 -- 📄 Script metadata
 --------------------------------------------------------------------------------
-property SCRIPT_VERSION : "3.0.0"
+property SCRIPT_VERSION : "3.0.1"
 property SCRIPT_DESCRIPTION : "Audio Convert entry point for Media Convert."
 property SEPARATE_PROCESS : false
 property SCRIPT_AUTHOR : "Antonio Nunes"

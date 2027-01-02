@@ -104,7 +104,7 @@ on loadQLabUtilities()
 end loadQLabUtilities
 
 property SCRIPT_ID : "qlab.show-logger"
-property SCRIPT_VERSION : "1.0.1"
+property SCRIPT_VERSION : "1.0.2"
 property SCRIPT_DESCRIPTION : "Controls the recorder for one QLab 3.2.15 workspace."
 property SEPARATE_PROCESS : true
 property SCRIPT_AUTHOR : "Antonio Nunes"

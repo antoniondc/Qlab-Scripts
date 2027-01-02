@@ -1,12 +1,12 @@
-# Show Logger · QLab 5
+# Show Logger · QLab 3, 4 e 5
 
-Manager 0.1.21 can install the complete runtime in the managed library. The existing standalone installer remains available; do not use it to update a managed runtime. Recordings and exports.json remain in Application Support. Configure OSC per workspace; installation does not start recording.
+O Manager 0.1.30 instala o runtime correspondente ao QLab 3.2.15, 4.7 ou 5. The existing standalone installer remains available; do not use it to update a managed runtime. Recordings and exports.json remain in Application Support. Configure OSC per workspace; installation does not start recording.
 
 Gravador local e independente para reconstruir a sequência de operação de um workspace. Usa a porta TCP 53000 em 127.0.0.1. Não altera o showfile, as notas, o playhead ou a reprodução.
 
 ## Uso
 
-1. Abra o projeto no QLab 5 com acesso OSC de leitura (View). Use macOS com Python 3.9 ou superior. Não há pacotes Python externos.
+1. Abra o projeto na versão escolhida e habilite o OSC local. No QLab 5, permita o acesso View. Use macOS com Python 3.9 ou superior. Não há pacotes Python externos.
 2. Abra **Iniciar.command** e escolha o projeto pelo número. O gravador fica vinculado ao UUID escolhido mesmo se outro projeto vier para a frente.
 3. Confira **connected**. Para ver **active_snapshot**, marque o evento no filtro do HTML. A conexão confirma o heartbeat. Antes do espetáculo, confira em ensaio se uma cue de teste gera **cue/start** e **cue/stop**. Use o formato padrão de eventos OSC do QLab.
 4. Para marcar um incidente, digite uma nota no Terminal e pressione Enter. Apenas o texto enviado nesse Terminal é registrado.
@@ -52,6 +52,12 @@ O banco e os relatórios podem conter nomes, caminhos e notas. O operador gerenc
 ## Testes
 
 Execute `PYTHONPATH=Engine python3 -m unittest discover -s ../../.tests/apps/logger` nesta pasta para simular eventos sem abrir o QLab. Para um teste de leitura de cinco segundos, use `python3 Engine/logger.py --seconds 5`. Referência técnica no [dicionário OSC do QLab 5](https://qlab.app/docs/v5/scripting/osc-dictionary-v5/).
+
+## QLab 3.2.15 e 4.7
+
+Instale Utilities 1.24.0 ou posterior e selecione a versão desejada no Manager. Para instalação avulsa, execute `./Instalar.command 3` e depois `./Configurar\ Workspace.command 3` no Terminal, na pasta do Logger. Use 4 para o QLab 4. Não misture a instalação avulsa com uma biblioteca gerenciada. Para iniciar diretamente pelo Terminal, use `./Iniciar.command --qlab-version 3`. Se houver senha, acrescente `--passcode`.
+
+O Logger consulta as cues ativas a cada 250 ms e estima o início e o fim. Uma cue curta pode ocorrer entre duas consultas. Não há registro direto do GO neste modo. Confirme a captura com uma cue de vários segundos antes do espetáculo.
 
 ## Recalls e Workspace Open Cue no QLab 5
 
@@ -119,13 +125,13 @@ Na timeline, Shift e arraste ajusta o intervalo. Clique no intervalo para remov�
 
 O nome da workspace abre o histórico. Mantenha uma sessão pressionada por 420 ms ou pressione Espaço sobre o link para selecionar. Arraste sobre outras sessões ou use Selecionar tudo. Escolha o formato e indique a pasta Show Logs.
 
-O UUID usa o aplicativo local registrado por Instalar.command. O aplicativo procura o projeto nos registros deste Mac e pede confirmação antes de abrir o arquivo no QLab 5.
+O UUID usa o aplicativo local registrado por Instalar.command. O aplicativo procura o projeto nos registros deste Mac e pede confirmação antes de abrir o arquivo na versão correspondente do QLab.
 
 ## Replay › Workspace
 
 Na exportação final, o Logger lê a estrutura salva no arquivo do projeto e nos backups locais das pastas Backups e <nome do projeto> backups. A prévia durante a gravação não lê esses arquivos. O Replay não assina /updates nem consulta /cueLists ou /playheadID. A gravação normal continua recebendo eventos OSC, inclusive playhead.
 
-O leitor deriva do QLab Exchange e aceita arquivos .cues, .qlab4 e .qlab5. A localização automática do projeto pelo Logger continua voltada ao QLab 5. Para indicar um arquivo manualmente ao exportar um banco compatível, use `python3 Engine/logger.py --export sessao.sqlite --workspace-file Show.cues`. O UUID do projeto deve coincidir com o do log.
+O leitor deriva do QLab Exchange e aceita arquivos .cues, .qlab4 e .qlab5. A busca automática usa o UUID do workspace e a extensão da versão selecionada. Para indicar um arquivo manualmente ao exportar um banco compatível, use `python3 Engine/logger.py --export sessao.sqlite --workspace-file Show.cues`. O UUID do projeto deve coincidir com o do log.
 
 O HTML guarda a última versão compatível anterior ao início e as mudanças salvas até o fim da sessão. Os horários vêm da modificação dos arquivos. Cópias com datas alteradas podem distorcer a cronologia. Edições não salvas não são recuperáveis. Se não houver uma versão anterior, a estrutura aparece a partir do primeiro arquivo compatível. Sem versões válidas a aba fica oculta. Reexportar o SQLite depende dos arquivos disponíveis naquele momento. Os HTMLs anteriores que já contêm workspace_tree usam seus próprios registros.
 

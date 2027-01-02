@@ -1,7 +1,7 @@
 --------------------------------------------------------------------------------
 -- 📄 Script metadata
 --------------------------------------------------------------------------------
-property SCRIPT_VERSION : "1.0.2"
+property SCRIPT_VERSION : "1.0.3"
 property SCRIPT_DESCRIPTION : "Starts and stops a target cue at randomized intervals."
 property SEPARATE_PROCESS : true
 property SCRIPT_AUTHOR : "Antonio Nunes"

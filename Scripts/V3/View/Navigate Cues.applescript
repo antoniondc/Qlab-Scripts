@@ -1,7 +1,7 @@
 --------------------------------------------------------------------------------
 -- 📄 Script metadata
 --------------------------------------------------------------------------------
-property SCRIPT_VERSION : "3.6.2"
+property SCRIPT_VERSION : "3.6.3"
 property SCRIPT_DESCRIPTION : "Selects cues by state, color, output or shared target."
 property SEPARATE_PROCESS : false
 property SCRIPT_AUTHOR : "Antonio Nunes"

@@ -1,7 +1,7 @@
 --------------------------------------------------------------------------------
 -- 📄 Script metadata
 --------------------------------------------------------------------------------
-property SCRIPT_VERSION : "4.5.1"
+property SCRIPT_VERSION : "4.5.2"
 property SCRIPT_DESCRIPTION : "Renumbers selected cues with configurable padding, prefixes and suffixes."
 property SEPARATE_PROCESS : false
 property SCRIPT_AUTHOR : "Antonio Nunes"

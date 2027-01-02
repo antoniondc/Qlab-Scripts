@@ -1,7 +1,7 @@
 --------------------------------------------------------------------------------
 -- 📄 Script metadata
 --------------------------------------------------------------------------------
-property SCRIPT_VERSION : "5.1.3"
+property SCRIPT_VERSION : "5.1.4"
 property SCRIPT_DESCRIPTION : "Creates a cue using the configured type, target and cue list."
 property SEPARATE_PROCESS : true
 property SCRIPT_AUTHOR : "Antonio Nunes"

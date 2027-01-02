@@ -1,7 +1,7 @@
 --------------------------------------------------------------------------------
 -- 📄 Script metadata
 --------------------------------------------------------------------------------
-property SCRIPT_VERSION : "1.5"
+property SCRIPT_VERSION : "1.5.1"
 property SCRIPT_DESCRIPTION : "Sends GO and advances past disarmed cues."
 property SEPARATE_PROCESS : true
 property SCRIPT_AUTHOR : "Mic Pool / Refactored by Antonio Nunes"

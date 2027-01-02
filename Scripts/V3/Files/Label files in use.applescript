@@ -1,7 +1,7 @@
 --------------------------------------------------------------------------------
 -- 📄 Script metadata
 --------------------------------------------------------------------------------
-property SCRIPT_VERSION : "1.1.1"
+property SCRIPT_VERSION : "1.1.2"
 property SCRIPT_DESCRIPTION : "Labels files referenced by the workspace in Finder."
 property SEPARATE_PROCESS : true
 property SCRIPT_AUTHOR : "Ben Smith"

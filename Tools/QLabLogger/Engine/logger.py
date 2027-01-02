@@ -1,4 +1,4 @@
-"""QLab 4/5 Show Logger. No transport commands."""
+"""QLab 3/4/5 Show Logger. No transport commands."""
 import subprocess, struct, argparse, csv, datetime, getpass, json, os, re, select, socket, sqlite3, sys, time
 from pathlib import Path
 from contextlib import ExitStack, closing
@@ -11,7 +11,11 @@ from event_writer import Writer, INSERT
 from wire import Stream, message, decode
 
 # Manager installs one runtime per major. Standalone installations remain V5.
-QLAB_MAJOR = 4 if Path(__file__).resolve().parents[2].name == 'V4' else 5
+def runtime_major(path):
+    return {'V3': 3, 'V4': 4, 'V5': 5}.get(path.resolve().parents[2].name, 5)
+
+
+QLAB_MAJOR = runtime_major(Path(__file__))
 
 ROOT = Path.home() / 'Documents' / 'QLab Logs'
 now = time.monotonic
@@ -89,7 +93,7 @@ def project_path(ws):
         value = subprocess.check_output(['/usr/bin/osascript','-e',script],
             timeout=3,stderr=subprocess.DEVNULL,text=True).rstrip('\n')
         path = Path(value)
-        if path.is_absolute() and path.suffix.lower()==f'.qlab{QLAB_MAJOR}' and path.exists():
+        if path.is_absolute() and path.suffix.lower() == ('.cues' if QLAB_MAJOR == 3 else f'.qlab{QLAB_MAJOR}') and path.exists():
             return path
     except (OSError,subprocess.SubprocessError):
         pass
@@ -817,7 +821,7 @@ class Inputs:
                     log.add('MIDI',item.get('event','error' if 'error' in item else 'packet'),details=item)
         return sock in readable
 
-def record_v4_changes(previous, active, log, queries):
+def record_snapshot_changes(previous, active, log, queries):
     """Infer boundaries only between two valid snapshots of the same connection."""
     if previous is None:
         return
@@ -836,13 +840,15 @@ def record_v4_changes(previous, active, log, queries):
 class Queries:
     """Per-connection scheduler. Never catch up missed polls in a burst."""
     HEARTBEAT = 5
-    SNAPSHOT = 0.25 if QLAB_MAJOR == 4 else 10
+    SNAPSHOT = 10
     TIMEOUT = 15
     MEDIA_INTERVAL = 0.5
     CACHE_TTL = 30
     MAX_PENDING = 128
 
     def __init__(self):
+        if QLAB_MAJOR in (3, 4):
+            self.SNAPSHOT = 0.25
         self.heartbeat = self.snapshot = self.lookup = 0
         self.waiting = {}
         self.inflight = {}
@@ -979,8 +985,8 @@ def monitor(log, password, inputs, duration=0):
                     if addr.endswith('/fileTarget'):
                         queries.inflight.pop(addr.split('/')[-2],None)
                     log.add('logger','query_failed',details=addr)
-                    if QLAB_MAJOR == 4 and addr.endswith('/runningOrPausedCues'):
-                        raise ConnectionError('QLab 4 snapshot unavailable')
+                    if QLAB_MAJOR in (3, 4) and addr.endswith('/runningOrPausedCues'):
+                        raise ConnectionError(f'QLab {QLAB_MAJOR} snapshot unavailable')
                     if addr.endswith('/listen'):
                         raise PermissionError('Subscription rejected')
                 elif addr.endswith('/armed'):
@@ -1005,14 +1011,16 @@ def monitor(log, password, inputs, duration=0):
                     active = [{k:c[k] for k in ('uniqueID','number','name','type','isPaused','isRunning') if k in c} for c in data]
                     active.sort(key=lambda c:str(c.get('uniqueID','')))
                     if previous!=active:
-                        if QLAB_MAJOR == 4:
-                            record_v4_changes(previous, active, log, queries)
+                        if QLAB_MAJOR in (3, 4):
+                            record_snapshot_changes(previous, active, log, queries)
                         log.add('QLab','active_snapshot',details=active)
                         previous = active
 
 def main():
+    global QLAB_MAJOR
     os.umask(0o077)
     p = argparse.ArgumentParser()
+    p.add_argument('--qlab-version', type=int, choices=(3, 4, 5), default=QLAB_MAJOR)
     p.add_argument('--workspace')
     p.add_argument('--lock-fd', type=int, help=argparse.SUPPRESS)
     p.add_argument('--passcode',action='store_true')
@@ -1023,6 +1031,7 @@ def main():
     p.add_argument('--workspace-file',type=Path,help='Project salvo para --export')
     p.add_argument('--seconds',type=float,default=0)
     args = p.parse_args()
+    QLAB_MAJOR = args.qlab_version
     if args.workspace_file and not args.export:
         p.error('--workspace-file requer --export')
     if args.export:

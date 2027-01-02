@@ -1,7 +1,7 @@
 --------------------------------------------------------------------------------
 -- 📄 Script metadata
 --------------------------------------------------------------------------------
-property SCRIPT_VERSION : "3.0.1"
+property SCRIPT_VERSION : "3.0.2"
 property SCRIPT_DESCRIPTION : "Saves a new workspace version with an incremented version number."
 property SEPARATE_PROCESS : true
 property SCRIPT_AUTHOR : "Ben Smith"

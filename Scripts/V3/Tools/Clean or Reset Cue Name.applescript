@@ -1,7 +1,7 @@
 --------------------------------------------------------------------------------
 -- 📄 Script metadata
 --------------------------------------------------------------------------------
-property SCRIPT_VERSION : "1.0.1"
+property SCRIPT_VERSION : "1.0.2"
 property SCRIPT_DESCRIPTION : "Cleans cue names or restores their defaults."
 property SEPARATE_PROCESS : false
 property SCRIPT_AUTHOR : "Antonio Nunes"

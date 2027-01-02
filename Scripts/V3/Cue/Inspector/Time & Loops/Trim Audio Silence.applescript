@@ -1,7 +1,7 @@
 --------------------------------------------------------------------------------
 -- 📄 Script metadata
 --------------------------------------------------------------------------------
-property SCRIPT_VERSION : "1.10.1"
+property SCRIPT_VERSION : "1.10.2"
 property SCRIPT_DESCRIPTION : "Trims selected audio and video cues using the first audio track with adaptive or manual thresholds."
 property SEPARATE_PROCESS : false
 property SCRIPT_AUTHOR : "Mic Pool (adapted by Antonio Nunes)"

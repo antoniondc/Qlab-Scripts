@@ -1,7 +1,7 @@
 --------------------------------------------------------------------------------
 -- 📄 Script metadata
 --------------------------------------------------------------------------------
-property SCRIPT_VERSION : "1.2.2"
+property SCRIPT_VERSION : "1.2.3"
 property SCRIPT_DESCRIPTION : "Toggles the active workspace between Show Mode and Edit Mode."
 property SEPARATE_PROCESS : true
 property SCRIPT_AUTHOR : "Antonio Nunes"
