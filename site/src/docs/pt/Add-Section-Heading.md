@@ -19,7 +19,7 @@ Molde uma seção da lista de cues com Memo cues.
 
 Uma Memo é inserida em cada extremidade da seleção. O QLab 4 acrescenta **(START)** e **(END)** para **Act II**. O QLab 5 usa **Act II** para ambos.
 
-![Add Section Heading in use](/Qlab-Scripts/wiki/Imagens/QLab%20GIFs/Gravacao-182657.gif)
+![Add Section Heading in use](/Qlab-Scripts/images/add-section-heading.gif)
 
 ## Como funciona
 

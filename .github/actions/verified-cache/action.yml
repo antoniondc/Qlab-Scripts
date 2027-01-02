@@ -24,7 +24,7 @@ runs:
         if [[ "$GROUP" == python ]]; then
           QLAB_PYTHON_CACHE="$RUNNER_TEMP/archives/python" bash Tools/QLabExchange/Engine/runtime.sh --download-only
         else
-          python3 -B .tests/prefetch.py "$GROUP"
+          python3 -B .github/scripts/prefetch.py "$GROUP"
         fi
     - uses: actions/cache/save@v5
       if: steps.restore.outputs.cache-hit != 'true'

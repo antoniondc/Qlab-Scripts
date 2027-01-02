@@ -2,7 +2,7 @@
 
 # 🎹 Keyboard shortcuts and triggers
 
-![QLab Triggers tab with Hotkey Trigger still off](/Imagens/Screenshots/triggers.svg)
+![QLab Triggers tab with Hotkey Trigger still off](/Qlab-Scripts/images/keyboard-triggers.svg)
 
 1. Select the imported Script Cue. In the Inspector, add a keyboard or hotkey trigger and record an unused combination.
 2. Select a different, harmless target cue. Press the shortcut once in Edit Mode and verify that the intended target changes exactly once.

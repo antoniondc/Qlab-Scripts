@@ -21,7 +21,7 @@ Siga o workspace selecionado de um navegador ou dê acesso ao operador a control
 
 O navegador mostra o workspace escolhido. O monitor segue as alterações sem enviar um GO.
 
-![QLab Remote in use](/Qlab-Scripts/wiki/Imagens/QLab%20GIFs/Gravacao-232606.gif)
+![QLab Remote in use](/Qlab-Scripts/images/qlab-remote.gif)
 
 ## Como funciona
 

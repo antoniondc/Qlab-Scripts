@@ -5,7 +5,7 @@ QLab Advanced Scripts — Histórico de alterações
 ---------------------------------------
 
 - O Pages CMS permite editar textos da página inicial, descrições de scripts e aplicativos, guias em Markdown, imagens, marca, rodapé e CHANGELOG.md.
-- A documentação publicada passa a ser editada em site/src/wiki. A importação da wiki gera uma prévia em site/.wiki-import para comparação, preservando as edições do CMS.
+- A documentação publicada passa a ser editada em site/src/docs/en. A importação da wiki gera uma prévia em site/.wiki-import para comparação, preservando as edições do CMS.
 - O fluxo de publicação usa checkout e setup-node v6, upload-pages-artifact e deploy-pages v5 para substituir as Actions baseadas em Node.js 20.
 
 31/12/2026 — Ferramentas para QLab 4.7, Manager e site
@@ -49,7 +49,7 @@ Alterações
 
 Atualização de instalações existentes
 
-- Para usar o [Show Selection](Docs/Show-Selection.md), selecione o repositório completo no Manager e execute **Install / Update** para instalar as bibliotecas e o ShowCuePicker. Se o workspace contém uma cópia do Recall de Show Selection, atualize-a também.
+- Para usar o [Show Selection](.docs/development/show-selection.md), selecione o repositório completo no Manager e execute **Install / Update** para instalar as bibliotecas e o ShowCuePicker. Se o workspace contém uma cópia do Recall de Show Selection, atualize-a também.
 - Atualize referências diretas de `Scripts/MediaTools.py` para `Tools/Shared/MediaTools.py`.
 
 Histórico Git anterior, do mais recente ao mais antigo
@@ -76,7 +76,7 @@ Histórico Git anterior, do mais recente ao mais antigo
 
 ### Atualização de instalações existentes
 
-- Para usar o [Show Selection](Docs/Show-Selection.md), selecione o repositório completo no Manager e execute **Install / Update** para instalar as bibliotecas e o ShowCuePicker. Se o workspace contém uma cópia do Recall de Show Selection, atualize-a também.
+- Para usar o [Show Selection](.docs/development/show-selection.md), selecione o repositório completo no Manager e execute **Install / Update** para instalar as bibliotecas e o ShowCuePicker. Se o workspace contém uma cópia do Recall de Show Selection, atualize-a também.
 - Atualize referências diretas de `Scripts/MediaTools.py` para `Tools/Shared/MediaTools.py`.
 
 

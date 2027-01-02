@@ -1,51 +1,76 @@
-[Scripts](Scripts) → Tools → Show Logger
+---
+title: "Show Logger"
+type: script
+category: Tools
+status: in-review
+tags: [qlab, script, tools]
+---
 
-Use Show Logger to review a rehearsal, compare scene timings or investigate a missed cue. The recorder follows one workspace by UUID. The HTML report replays recorded events visually without playing media or sending show commands.
+[Home](/Qlab-Scripts/docs/Home/) › [Scripts](/Qlab-Scripts/docs/Scripts/) › [Tools](/Qlab-Scripts/docs/Scripts/#tools)
 
-## Record a first session
+# 🛠️ Show Logger
 
-1. Save the workspace in QLab 5. Enable OSC View access on the local Mac. The recorder connects to `127.0.0.1` over TCP port `53000`. Check that Python 3.9 or later is available.
-2. From `Tools/Show Logger` in the project checkout, run `Instalar.command`. Keep the surrounding Scripts directory in place. With the intended workspace in front, run `Configurar Workspace.command` once. Setup creates a **Show Logger** cue list and leaves an existing list of that name intact.
+Record a rehearsal, compare scene timings and investigate a missed cue without replaying media.
+
+## 🚀 Quick start
+
+**Selection** — A saved QLab 4.7 or QLab 5 workspace. Install the matching runtime and enable local OSC View access.
+
+> [!WARNING]
+> Reports can contain workspace details and private session notes. Review them before sharing.
+
+1. Save the workspace in QLab 4.7 or QLab 5. Enable OSC View access on the local Mac. The recorder connects to `127.0.0.1` over TCP port `53000`. Check that Python 3.9 or later is available.
+2. Choose one installation method. With [Manager](/Qlab-Scripts/docs/Manager/), install the runtime for your QLab version from the complete repository. For a standalone QLab 5 installation, use `Tools/QLabLogger/Instalar.command`. Keep managed installations under Manager. For the QLab 5 helper, with the intended workspace in front, run `Configurar Workspace.command` from the Logger folder once. It creates the **Show Logger** list and preserves an existing list of that name.
 3. Run **Show Logger - Start**. During rehearsal, trigger a known cue and run **Report**. Check for the GO and the expected cue activity. A connection alone only confirms communication.
 4. Run **Marker** at a scene change. Use **Status** to update the session summary. Run **Stop** and wait for the final HTML and timing CSV in **Show Logs** beside the saved project.
 5. Open the HTML. Replay starts paused. Press **K** to play, then click **Sequence** to open **Timeline** to inspect the underlying events.
 
-### Operator cues
+**Expected result**
 
-| Show Logger cue | When to use it |
-|---|---|
-| Start | Begin recording before the first action you need to review. |
-| Marker | Record a named point. Set `LOG_LABEL` in a copy of the Marker recall for a reusable label. |
-| Create Marks | Generate numbered marker cues in advance. Use the pair option for timed sections. |
-| Status | Refresh the Show Log group and its session Memos, including earlier recordings. |
-| Report | Generate a preview while recording or export the latest recording when idle. |
-| Stop | Request finalization. Allow the recorder to finish writing before moving the files. |
+The HTML report and timing CSV appear in **Show Logs** beside the project after finalization. Verify a recorded event, not just the connection.
 
-**Status writes to the workspace.** It locates the group by cue number `LOG.History` even if you move or rename it. Keep that number unique. If the group is missing, Status creates it in **Script Files**, creating the list if necessary. Avoid duplicate lists with that name. Repeated updates reuse the session Memo and leave the Status cue name intact. The separate [Show Selection](Show-Selection) tool uses `CAST.Current` for Current Cast.
+## How it works
+
+The recorder follows one workspace by UUID. HTML replay displays recorded events without sending commands to QLab.
+
+## 🧪 Examples and configuration
+
+### Time a scene with two markers
+
+In a rehearsal workspace, [duplicate the Recall](/Qlab-Scripts/docs/Recalls/#customize-a-preset) **Show Logger - Marker**. In the **Script** tab, edit these settings above the library call. Remove the leading `--` from commented assignments and compile the copy.
+
+```applescript
+set LOG_ACTION to "marker"
+set LOG_LABEL to "Act 1 START"
+```
+
+Use **Show Logger - Marker**. Duplicate the configured Recall and change the second label to `"Act 1 END"`. Trigger the pair at the scene boundaries, then generate a report. Compare the measured section across runs.
+
+**Status writes to the workspace.** It locates the group by cue number `LOG.History` even if you move or rename it. Keep that number unique. If the group is missing, Status creates it in **Script Files**, creating the list if necessary. Avoid duplicate lists with that name. Repeated updates reuse the session Memo and leave the Status cue name intact. The separate [Show Selection](/Qlab-Scripts/docs/Show-Selection/) tool uses `CAST.Current` for Current Cast.
 
 A Memo title shows `YY/MM/DD - HH:MM:SS` with duration rounded up. Report rows retain milliseconds. Use **SHOW START** and **SHOW END** to measure the performance within a longer recording. Pair **Act 1 START** with **Act 1 END** to measure that section. Reuse labels across runs to compare splits. A missing matching start leaves the duration unknown.
 
 ### Terminal alternative
 
-Run `Iniciar.command`, select the workspace and type a note followed by Return to add a marker. Press Control+C to finish. For a protected workspace, run the following from the tool directory and enter the passcode at the hidden prompt.
+For a session without operator cues, open `Tools/QLabLogger/Iniciar.command`, select the workspace and type a note followed by Return to add a marker. Verify that a test cue produces start and stop events. Press Control+C to finish. Look in **Show Logs** beside the project, or `~/Documents/QLab Logs` if that destination is unavailable. For a protected workspace, run the following from the tool directory and enter the passcode at the hidden prompt.
 
 ```sh
-python3 logger.py --workspace UUID --passcode
+python3 Engine/logger.py --workspace UUID --passcode
 ```
 
-For optional MIDI capture, list inputs with `swift midi.swift` and pass the chosen index to the recorder with `--midi 0` for the first input.
+For optional MIDI capture, list inputs with `swift Native/midi.swift` and pass the chosen index to the recorder with `--midi 0` for the first input.
 
 ## Review the recording
 
 The main button reads **Sequence** in Replay and **Events** in the detailed Timeline. Click it to switch views. Its **Timeline** tab follows the filtered sequence in time order. **Triggers** isolates recorded actions such as GO, trigger messages and eligible control cues when available. A trigger alone cannot establish who pressed a button. **Workspace** shows the saved cue hierarchy when available.
 
-![Replay with the second GO and active audio in the example session](/Imagens/Screenshots/show-logger-replay.png)
+![Replay with the second GO and active audio in the example session](/Qlab-Scripts/images/show-logger-replay.png)
 
 ### Timeline and Events
 
 The **Timeline** heading above **Events** identifies the detailed table. Read the event number, local 24-hour clock, elapsed time, source, event, cue and details together. A GO can start a control cue that targets an Audio cue. Look for the Audio cue’s own `cue/start` and `cue/stop` to check its reported activity. A playhead change only tells you where the next cue was positioned. Dimmed cues indicate a disarmed state. Older marker associations labelled probable are estimates.
 
-![Timeline with the Events button and chronological cue activity](/Imagens/Screenshots/show-logger-timeline.png)
+![Timeline with the Events button and chronological cue activity](/Qlab-Scripts/images/show-logger-timeline.png)
 
 | Preset | Use it to inspect |
 |---|---|
@@ -82,7 +107,7 @@ Read number, type, cue, target, pre-wait, duration, post-wait and continue in cu
 
 ### Group cues
 
-![Five group modes with their child cues, saved targets and playhead in a demo workspace](/Imagens/Screenshots/show-logger-workspace.png)
+![Five group modes with their child cues, saved targets and playhead in a demo workspace](/Qlab-Scripts/images/show-logger-workspace.png)
 
 Click a Group row to collapse or expand its children. With the row focused, use Return or Space. The outline encloses the whole group. **Continue** shows the saved group mode alongside any continuation arrow. **Target** stays available for cue and file references. Compare the two blue groups in the example.
 
@@ -100,10 +125,10 @@ Older reports may lack group modes. **Mode unknown** preserves that uncertainty.
 
 **Only saved changes are available.** Hover over the workspace UUID to check the source and timestamp. At final export the logger reads compatible saved projects and backups offline. It checks **Backups** and the project’s **… backups** folder for matching workspace IDs. It uses the latest eligible version at or before session start and eligible revisions during the session. File modification times approximate when changes took effect. Unsaved edits and missing playhead events cannot be recovered. Two recordings of one show can therefore display different cue lists.
 
-Live capture and automatic project lookup use QLab 5. To rebuild a report from an archived SQLite recording, supply a matching saved QLab 3, 4 or 5 project explicitly. Preserve the original report before re-exporting.
+Use the matching QLab 4.7 or QLab 5 runtime for live capture. To rebuild a report from an archived SQLite recording, supply a matching saved QLab 3, 4 or 5 project explicitly. Preserve the original report before re-exporting.
 
 ```sh
-python3 logger.py --export "/path/to/session.sqlite" --workspace-file "/path/to/show.qlab5"
+python3 Engine/logger.py --export "/path/to/session.sqlite" --workspace-file "/path/to/show.qlab5"
 ```
 
 ## Investigate an interruption
@@ -149,6 +174,39 @@ The runtime lives in `~/Library/Application Support/QLab Show Logger/`. Set `EXP
 Review files before sharing. Reports may contain local paths, identifiers, operator notes and saved cues that never ran. The visual replay does not require the original media.
 
 
-## Manager installation
+## 🔗 Recall presets
 
-Use Manager 0.1.25 with the complete repository. Runtime is managed in the library; existing Sessions and customized exports.json are preserved. QLab 5 only; configure OSC and test the recorder per workspace.
+| Recall | Action | Execution mode | Preset settings |
+| --- | --- | --- | --- |
+| [Show Logger - Create Marks](https://github.com/antoniondc/Qlab-Scripts/blob/master/Scripts/Recall%20Script/Show%20Logger%20-%20Create%20Marks.applescript) | Create numbered markers or timed pairs. | Edit Mode only | `LOG_ACTION="create_marks"`<br>`LOG_LABEL=""` |
+| [Show Logger - Marker](https://github.com/antoniondc/Qlab-Scripts/blob/master/Scripts/Recall%20Script/Show%20Logger%20-%20Marker.applescript) | Insert a named event. | Edit or Show Mode | `LOG_ACTION="marker"`<br>`LOG_LABEL="Marcador"` |
+| [Show Logger - Report](https://github.com/antoniondc/Qlab-Scripts/blob/master/Scripts/Recall%20Script/Show%20Logger%20-%20Report.applescript) | Preview or export a recording. | Edit or Show Mode | `LOG_ACTION="report"`<br>`LOG_LABEL=""` |
+| [Show Logger - Start](https://github.com/antoniondc/Qlab-Scripts/blob/master/Scripts/Recall%20Script/Show%20Logger%20-%20Start.applescript) | Begin recording. | Edit or Show Mode | `LOG_ACTION="start"`<br>`LOG_LABEL=""` |
+| [Show Logger - Status](https://github.com/antoniondc/Qlab-Scripts/blob/master/Scripts/Recall%20Script/Show%20Logger%20-%20Status.applescript) | Refresh session Memos. | Edit or Show Mode | `LOG_ACTION="status"`<br>`LOG_LABEL=""` |
+| [Show Logger - Stop](https://github.com/antoniondc/Qlab-Scripts/blob/master/Scripts/Recall%20Script/Show%20Logger%20-%20Stop.applescript) | Finalize the session and write reports. | Edit or Show Mode | `LOG_ACTION="stop"`<br>`LOG_LABEL=""` |
+
+## Troubleshooting
+
+**The report contains no cue events.** Check the selected UUID, OSC View access and the runtime for the active QLab version. Test a known GO before recording a full rehearsal.
+
+## 🛠️ Source files and credits
+
+<details>
+<summary><strong>View source files, credits and installation paths</strong></summary>
+
+| Source | Platform | Installed file |
+|---|---|---|
+| [Show Logger](https://github.com/antoniondc/Qlab-Scripts/blob/master/Scripts/V4/Tools/Show%20Logger.applescript) | QLab 4.7+ | `Tools/Show Logger.scpt` |
+| [Show Logger](https://github.com/antoniondc/Qlab-Scripts/blob/master/Scripts/V5/Tools/Show%20Logger.applescript) | QLab 5 | `Tools/Show Logger.scpt` |
+
+Credits · Antonio Nunes
+
+</details>
+
+## Related scripts
+
+[Show Selection](/Qlab-Scripts/docs/Show-Selection/) · [Show Mode](/Qlab-Scripts/docs/Show-Mode/)
+
+---
+
+[Script reference](/Qlab-Scripts/docs/Scripts/) · [Customize a preset](/Qlab-Scripts/docs/Recalls/#customize-a-preset) · [Troubleshooting](/Qlab-Scripts/docs/Recovery/) · [Compatibility](/Qlab-Scripts/docs/Compatibility/)

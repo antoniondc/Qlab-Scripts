@@ -19,7 +19,7 @@ Pare a sequência GO anterior e cancelar esperas pendentes, sempre que possível
 
 O início pendente deverá ser cancelado. Verifique a sequência armada anterior antes de carregar novamente no GO.
 
-![Using Undo Go after a playback action](/Qlab-Scripts/wiki/Imagens/QLab%20GIFs/Undo%20Go.gif)
+![Using Undo Go after a playback action](/Qlab-Scripts/images/undo-go.gif)
 
 ## Como funciona
 

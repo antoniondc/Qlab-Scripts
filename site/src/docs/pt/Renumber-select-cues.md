@@ -19,7 +19,7 @@ Construa uma sequência numerada em toda a seleção.
 
 Os números cue lêem 10, 20 e 30 quando nenhum prefixo ou sufixo é aplicado.
 
-![Renumber select cues in use](/Qlab-Scripts/wiki/Imagens/QLab%20GIFs/Gravacao-000020.gif)
+![Renumber select cues in use](/Qlab-Scripts/images/renumber-selected-cues.gif)
 
 ## Como funciona
 

@@ -20,7 +20,7 @@ Compila uma sequência de verificação de linha a partir dos nomes de saída co
 
 O grupo contém uma sequência para os canais configurados. Verifique a primeira e última rotas contra o patch.
 
-![Creating a set of line check cues](/Qlab-Scripts/wiki/Imagens/QLab%20GIFs/Check%20line.gif)
+![Creating a set of line check cues](/Qlab-Scripts/images/create-line-check-cues.gif)
 
 ## Como funciona
 

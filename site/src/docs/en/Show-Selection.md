@@ -1,65 +1,85 @@
-[Home](Home)  ›  [Scripts](Scripts)
+---
+title: "Show Selection"
+type: script
+category: Tools
+status: in-review
+tags: [qlab, script, tools]
+---
+
+[Home](/Qlab-Scripts/docs/Home/) › [Scripts](/Qlab-Scripts/docs/Scripts/) › [Tools](/Qlab-Scripts/docs/Scripts/#tools)
 
 # 🛠️ Show Selection
 
-Selects show cue lists or cast members and updates control cue targets.
-
-`QLab 4` `QLab 5` · `v1.2.1` · [Unclassified](Compatibility)
-
-| Before you run | Setup |
-|---|---|
-| 🎯 Scope | Show and cast control groups |
-| ▶️ Entry | [Show Selection](Recalls) |
-| ⚙️ Separate Process | true |
-| 📦 Requires | See the implementation table below for each QLab version. |
+Select a show list or assign cast members to character controls.
 
 ## 🚀 Quick start
 
-1. Check `Script Files`, `Show Select`, `Character`, `Cast` and `Current Cast` against the configured names.
-2. Choose a show or cast and inspect the updated control targets and status Memo.
+**Selection** — A configured workspace. List mode needs eligible cue lists. Cast mode uses the show’s character and cast groups.
 
-> ⚠️ Check a representative character before proceeding. Preserve status Notes when editing the template.
+> [!WARNING]
+> Check a representative character before proceeding. Preserve status Notes when editing the template.
 
+1. Use the list-mode copy below in Edit Mode.
+2. Trigger **Show Selection** and choose a rehearsal list.
+3. Confirm the current list before GO.
+
+**Expected result**
+
+The chosen list becomes current. The supplied cast preset remains available separately.
+
+![Choosing cues in Show Selection](/Qlab-Scripts/images/show-selection.gif)
+
+## How it works
+
+Mode A works with cue lists. Mode B updates control targets for the cast. The supplied Recall uses B and AUTO. Keep **Script Files**, **Show Select**, **Character**, **Cast** and **Current Cast** consistent with the template.
+
+## 🧪 Examples and configuration
+
+### Choose a list manually
+
+In a rehearsal workspace, [duplicate the Recall](/Qlab-Scripts/docs/Recalls/#customize-a-preset) **Show Selection**. In the **Script** tab, edit these settings above the library call. Remove the leading `--` from commented assignments and compile the copy.
+
+```applescript
+set SHOW_SEL_MODE to "A"
+set RUN_MODE_DEFAULT to "MANUAL"
+set SHOW_CUE_INPUT_MODE to "PROMPT"
+```
+
+For cast changes switch to `"B"` and try one character. Verify the control target and status Memo. Use `"LIST"` for ShowCuePicker or `"MANUAL"` for cue-number entry where offered. Use `SHOW_EXCLUDED_LISTS` to hide utility lists.
+
+## 🔗 Recall
+
+**Execution mode** — Edit Mode only.
+
+Recall source · [Show Selection](https://github.com/antoniondc/Qlab-Scripts/blob/master/Scripts/Recall%20Script/Show%20Selection.applescript)
+
+Preset settings
+
+- `SHOW_SEL_MODE` = `"B"`
+- `RUN_MODE_DEFAULT` = `"AUTO"`
+
+## Troubleshooting
+
+**A show or actor is missing.** Check excluded lists, cast entries and schedule matching. Preserve the status Notes and the reserved `CAST.Current` group.
+
+## 🛠️ Source files and credits
 
 <details>
-<summary><strong>🔗 Recall settings · 1</strong></summary>
+<summary><strong>View source files, credits and installation paths</strong></summary>
 
-| Source | Policy | Explicit values |
+| Source | Platform | Installed file |
 |---|---|---|
-| [Show Selection](https://github.com/antoniondc/Qlab-Scripts/blob/master/Scripts/Recall%20Script/Show%20Selection.applescript) | Inherited | `SHOW_SEL_MODE="B", RUN_MODE_DEFAULT="AUTO"` |
+| [Show Selection](https://github.com/antoniondc/Qlab-Scripts/blob/master/Scripts/V4/Tools/Show%20Selection.applescript) | QLab 4 | `Tools/Show Selection.scpt` |
+| [Show Selection](https://github.com/antoniondc/Qlab-Scripts/blob/master/Scripts/V5/Tools/Show%20Selection.applescript) | QLab 5 | `Tools/Show Selection.scpt` |
+
+Credits · Antonio Nunes
 
 </details>
 
-<details>
-<summary><strong>⚙️ Configuration</strong></summary>
+## Related scripts
 
-[Library defaults](Configuration) for shared keys. A script or Recall can override them. Check the preset above before editing.
+[Add Section Heading](/Qlab-Scripts/docs/Add-Section-Heading/) · [Clean or Reset Cue Name](/Qlab-Scripts/docs/Clean-or-Reset-Cue-Name/) · [Create Line Check Cues](/Qlab-Scripts/docs/Create-Line-Check-Cues/) · [Move to Cut List](/Qlab-Scripts/docs/Move-to-Cut-List/) · [Renumber select cues](/Qlab-Scripts/docs/Renumber-select-cues/) · [SET COLOR BY TYPE](/Qlab-Scripts/docs/SET-COLOR-BY-TYPE/) · [Sanitize Q Name](/Qlab-Scripts/docs/Sanitize-Q-Name/) · [Speaker Polarity Check](/Qlab-Scripts/docs/Speaker-Polarity-Check/)
 
-| Key | Library value | Purpose |
-|---|---|---|
-| `SHOW_SEL_MODE` | `"B"` | Show selection mode |
-| `RUN_MODE_DEFAULT` | `"PROMPT"` | Initial prompt or run behavior |
+---
 
-</details>
-
-<details>
-<summary><strong>🛠️ Implementation and requirements</strong></summary>
-
-| Source | Version | Separate | Permissions | Dependencies |
-|---|---|---|---|---|
-| [QLab 4](https://github.com/antoniondc/Qlab-Scripts/blob/master/Scripts/V4/Tools/Show%20Selection.applescript) | 1.2.1 | true | Automation (QLab) | Applescript Utilities.scpt 1.11.0+ |
-| [QLab 5](https://github.com/antoniondc/Qlab-Scripts/blob/master/Scripts/V5/Tools/Show%20Selection.applescript) | 1.2.1 | true | Automation (QLab) | Applescript Utilities.scpt 1.11.0+ |
-
-Author credits · Antonio Nunes
-
-Installed file · `Tools/Show Selection.scpt`
-
-Initializers · `initShowSelectionConfig()`
-
-</details>
-
-## 🔗 Related
-
-[Add Section Heading](Add-Section-Heading) · [Clean or Reset Cue Name](Clean-or-Reset-Cue-Name) · [Create Line Check Cues](Create-Line-Check-Cues) · [Move to Cut List](Move-to-Cut-List) · [Renumber select cues](Renumber-select-cues) · [SET COLOR BY TYPE](SET-COLOR-BY-TYPE) · [Sanitize Q Name](Sanitize-Q-Name) · [Speaker Polarity Check](Speaker-Polarity-Check)
-
-[Running scripts](Running-Scripts) · [Configuration](Configuration) · [Troubleshooting](Troubleshooting) · [Contribute](Contributing)
+[Script reference](/Qlab-Scripts/docs/Scripts/) · [Customize a preset](/Qlab-Scripts/docs/Recalls/#customize-a-preset) · [Troubleshooting](/Qlab-Scripts/docs/Recovery/) · [Compatibility](/Qlab-Scripts/docs/Compatibility/)

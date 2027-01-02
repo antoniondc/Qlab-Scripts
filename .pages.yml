@@ -1,11 +1,11 @@
 media:
-  input: site/public/wiki/Imagens
-  output: /Qlab-Scripts/wiki/Imagens
+  input: site/public/images
+  output: /Qlab-Scripts/images
 content:
   - name: home
     label: Página inicial
     type: file
-    path: site/src/home.json
+    path: site/src/data/home.json
     fields:
       - {name: title, label: Título, type: string, required: true}
       - {name: lead, label: Introdução, type: text, required: true}
@@ -16,7 +16,7 @@ content:
   - name: guides
     label: Documentação
     type: collection
-    path: site/src/wiki
+    path: site/src/docs/en
     format: yaml-frontmatter
     filename: "{primary}.md"
     operations: false
@@ -30,7 +30,7 @@ content:
   - name: catalog
     label: Catálogo de scripts
     type: file
-    path: site/src/descriptions.json
+    path: site/src/data/descriptions.json
     list: true
     fields:
       - {name: script, label: Nome exato do script, type: string, required: true}
@@ -38,7 +38,7 @@ content:
   - name: apps
     label: Aplicativos
     type: file
-    path: site/src/apps.json
+    path: site/src/data/apps.json
     fields:
       - {name: Manager, label: Scripts Manager, type: text, required: true}
       - {name: Remote, label: QLab Remote, type: text, required: true}
@@ -47,7 +47,7 @@ content:
   - name: settings
     label: Configurações gerais
     type: file
-    path: site/src/settings.json
+    path: site/src/data/settings.json
     fields:
       - {name: brand, label: Nome no cabeçalho, type: string, required: true}
       - {name: footer, label: Rodapé, type: string, required: true}

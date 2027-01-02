@@ -26,7 +26,7 @@ O software não reconecta uma interface perdida, não troca cabos e não garante
 
 ## Manager A/B
 
-Abra Backup B → Configuração A/B no QLab Remote.app com a engine iniciada. A simulação inicial exibe um exemplo fixo sem consultar as máquinas. Os testes automatizados em Tools/Tests/test_remote_manager.py usam dados fictícios para testar troca e reversão.
+Abra Backup B → Configuração A/B no QLab Remote.app com a engine iniciada. A simulação inicial exibe um exemplo fixo sem consultar as máquinas. Os testes automatizados em .tests/applescript/test_remote_manager.py usam dados fictícios para testar troca e reversão.
 
 Informe IPs, UUIDs e nome do patch em B. O navegador guarda os campos. Desmarcar Simulação e clicar em Monitorar inicia leituras periódicas. O painel compara as máquinas enquanto a página estiver ativa e tenta ler novamente após uma falha. Não copia mídias, não substitui workspaces e não move o cursor automaticamente. Use o procedimento alinhar-B para reposicionar o backup parado.
 

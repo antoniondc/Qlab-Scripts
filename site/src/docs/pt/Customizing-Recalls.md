@@ -14,7 +14,7 @@ set FADE_DURATION to 10
 3. Compile o script. Atribua um [atalho](Shortcuts) exclusivo, selecione uma cue Audio de ensaio e acione a cópia. Confira se o Fade criado dura dez segundos.
 4. Mantenha a fonte em seu fork ou um backup separado. [Proteja](Updates) o Recall instalado correspondente antes da substituição em massa, quando apropriado.
 
-![Script Inspector com a compilação do Fade de dez segundos concluída](/Imagens/Screenshots/recall.svg)
+![Script Inspector com a compilação do Fade de dez segundos concluída](/Qlab-Scripts/images/recall-settings.svg)
 
 * Este é um exemplo personalizado. A compilação verifica a sintaxe. Teste o resultado separadamente num ensaio workspace.*
 

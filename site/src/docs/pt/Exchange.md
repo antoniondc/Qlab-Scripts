@@ -20,7 +20,7 @@ Converta uma cópia de um workspace offline entre QLab 3 (`.cues`), QLab 4 (`.ql
 
 Um workspace separado é escrito para a versão escolhida. Abra-o na versão QLab alvo e confirme a lista de cues esperada.
 
-![QLab Exchange in use](/Qlab-Scripts/wiki/Imagens/Captura%20de%20Tela%202026-12-30%20%C3%A0s%2023.13.18.png)
+![QLab Exchange in use](/Qlab-Scripts/images/qlab-exchange.png)
 
 ## Como funciona
 

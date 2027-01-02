@@ -15,7 +15,7 @@ jobs:
       - uses: actions/checkout@v6
         with:
           persist-credentials: false
-      - run: python3 .tests/docs.py
+      - run: python3 .github/scripts/docs.py
   external:
     if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
@@ -28,5 +28,5 @@ jobs:
           args: >-
             --exclude-all-private --scheme https --scheme http
             --max-concurrency 4 --max-retries 2
-            README.md './Docs/**/*.md' './Tools/**/*.md' './site/src/wiki/**/*.md'
+            README.md './.docs/**/*.md' './Tools/**/*.md' './site/src/docs/**/*.md'
           fail: true

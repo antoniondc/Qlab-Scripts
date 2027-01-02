@@ -19,7 +19,7 @@ Selecione uma lista de apresentação ou atribua membros do elenco aos controles
 
 A lista escolhida torna-se atual. O elenco preset fornecido permanece disponível separadamente.
 
-![Choosing cues in Show Selection](/Qlab-Scripts/wiki/Imagens/QLab%20GIFs/Show%20Selection.gif)
+![Choosing cues in Show Selection](/Qlab-Scripts/images/show-selection.gif)
 
 ## Como funciona
 

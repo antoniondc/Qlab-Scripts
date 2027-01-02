@@ -1,55 +1,82 @@
-[Home](Home)  ›  [Scripts](Scripts)
+---
+title: "Re-Target Files"
+type: script
+category: Cue
+status: in-review
+tags: [qlab, script, cue]
+---
+
+[Home](/Qlab-Scripts/docs/Home/) › [Scripts](/Qlab-Scripts/docs/Scripts/) › [Cue](/Qlab-Scripts/docs/Scripts/#cue)
 
 # 🎬 Re-Target Files
 
-Updates audio and video cue targets to use a new file path.
-
-`QLab 4` `QLab 5` · `v2.1.0` · [Unclassified](Compatibility)
-
-| Before you run | Setup |
-|---|---|
-| 🎯 Scope | Audio or video file targets |
-| ▶️ Entry | [Re-Target Files](Recalls) · Edit only |
-| ⚙️ Separate Process | false |
-| 📦 Requires | See the implementation table below for each QLab version. |
-
-## Replacement files
-
-REPLACE copies the chosen media into the saved project’s audio or video folder before relinking. Identical content at the destination is reused. Different content gets a numbered filename such as `Voice (2).wav`. RELINK searches existing files.
+Replace media or reconnect existing files without rebuilding the cue list.
 
 ## 🚀 Quick start
 
-1. Work on a saved duplicate. Identify a replacement folder with distinct filenames.
-2. Run the Recall, choose the replacement location and inspect each new path in the Inspector.
+**Selection** — Audio or Video cues, or controllers that resolve to them, in a saved workspace.
 
-> ⚠️ Review duplicate filenames in the recursive folder search. REPLACE uses a replacement file. RELINK searches a folder. ALL_INSTANCES extends the scope to matching media type and full path. Audition the results before saving.
+> [!WARNING]
+> Review duplicate filenames in the recursive folder search. REPLACE uses a replacement file. RELINK searches a folder. ALL_INSTANCES extends the scope to matching media type and full path. Audition the results before saving.
 
+1. Work in a duplicate project.
+2. Run **Re-Target Files** and choose **RELINK**.
+3. Choose the folder with the original media and inspect the resulting file path.
+
+**Expected result**
+
+Matched cues point to the located files. Check each match when filenames repeat.
+
+## How it works
+
+RELINK searches existing files recursively. REPLACE copies the chosen media into the project’s audio or video folder. Identical files can be reused and conflicting names receive a numbered suffix.
+
+## 🧪 Examples and configuration
+
+### Restrict a relink to the selection
+
+In a rehearsal workspace, [duplicate the Recall](/Qlab-Scripts/docs/Recalls/#customize-a-preset) **Re-Target Files**. In the **Script** tab, edit these settings above the library call. Remove the leading `--` from commented assignments and compile the copy.
+
+```applescript
+set RETARGET_MODE to "RELINK"
+set RETARGET_SCOPE to "SELECTED"
+```
+
+Select one cue with a known original path and leave another unselected. Choose the search folder and confirm only the selected target changes. Restore `"ASK"` to choose the operation each time.
+
+## 🔗 Recall
+
+**Execution mode** — Edit Mode only.
+
+Recall source · [Re-Target Files](https://github.com/antoniondc/Qlab-Scripts/blob/master/Scripts/Recall%20Script/Re-Target%20Files.applescript)
+
+Preset settings
+
+- `RETARGET_MODE` = `"ASK"`
+- `RETARGET_SCOPE` = `"SELECTED"`
+
+## Troubleshooting
+
+**A cue points to the wrong recording.** Check duplicate filenames in subfolders. Retry with a narrower search folder in a clean copy.
+
+## 🛠️ Source files and credits
 
 <details>
-<summary><strong>🔗 Recall settings · 1</strong></summary>
+<summary><strong>View source files, credits and installation paths</strong></summary>
 
-| Source | Policy | Explicit values |
+| Source | Platform | Installed file |
 |---|---|---|
-| [Re-Target Files](https://github.com/antoniondc/Qlab-Scripts/blob/master/Scripts/Recall%20Script/Re-Target%20Files.applescript) | Edit only | RETARGET_MODE = ASK, RETARGET_SCOPE = SELECTED |
+| [Re-Target Files](https://github.com/antoniondc/Qlab-Scripts/blob/master/Scripts/V4/Cue/Inspector/Basics/Re-Target%20Files.applescript) | QLab 4 | `Cue/Inspector/Basics/Re-Target Files.scpt` |
+| [Re-Target Files](https://github.com/antoniondc/Qlab-Scripts/blob/master/Scripts/V5/Cue/Inspector/Basics/Re-Target%20Files.applescript) | QLab 5 | `Cue/Inspector/Basics/Re-Target Files.scpt` |
+
+Credits · Antonio Nunes
 
 </details>
 
-<details>
-<summary><strong>🛠️ Implementation and requirements</strong></summary>
+## Related scripts
 
-| Source | Version | Separate | Permissions | Dependencies |
-|---|---|---|---|---|
-| [QLab 4](https://github.com/antoniondc/Qlab-Scripts/blob/master/Scripts/V4/Cue/Inspector/Basics/Re-Target%20Files.applescript) | 2.1.0 | false | Automation (QLab) | Applescript Utilities.scpt 1.16.0+, MediaTools.py, Python 3 |
-| [QLab 5](https://github.com/antoniondc/Qlab-Scripts/blob/master/Scripts/V5/Cue/Inspector/Basics/Re-Target%20Files.applescript) | 2.1.0 | false | Automation (QLab) | Applescript Utilities.scpt 1.16.0+, MediaTools.py, Python 3 |
+[QLab Multi Toggle](/Qlab-Scripts/docs/QLab-Multi-Toggle/) · [Reveal target audio file in finder](/Qlab-Scripts/docs/Reveal-target-audio-file-in-finder/) · [Set Color](/Qlab-Scripts/docs/Set-Color/) · [Skip Disarmed Cues](/Qlab-Scripts/docs/Skip-Disarmed-Cues/)
 
-Author credits · Antonio Nunes
+---
 
-Installed file · `Cue/Inspector/Basics/Re-Target Files.scpt`
-
-</details>
-
-## 🔗 Related
-
-[QLab Multi Toggle](QLab-Multi-Toggle) · [Reveal target audio file in finder](Reveal-target-audio-file-in-finder) · [Set Color](Set-Color) · [Skip Disarmed Cues](Skip-Disarmed-Cues)
-
-[Running scripts](Running-Scripts) · [Configuration](Configuration) · [Troubleshooting](Troubleshooting) · [Contribute](Contributing)
+[Script reference](/Qlab-Scripts/docs/Scripts/) · [Customize a preset](/Qlab-Scripts/docs/Recalls/#customize-a-preset) · [Troubleshooting](/Qlab-Scripts/docs/Recovery/) · [Compatibility](/Qlab-Scripts/docs/Compatibility/)

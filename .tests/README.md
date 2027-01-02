@@ -3,7 +3,7 @@
 **Build & Release** runs on relevant master pushes, matching pull requests and manual previews. Manual previews build all four components. Pull requests select components using the merge diff. Only pushes to master can modify the managed draft. No workflow sets a custom job timeout.
 
 - **Repository Integrity** verifies templates, Recall targets, script IDs and Utilities requirements. Download the script-inventory artifact for all versions.
-- **Code Quality & Tests** checks Python, Bash, ShellCheck and JSON on Linux. On macOS it checks Zsh, property lists and translations and selects Remote, Logger, Exchange, Utilities and Compare suites by changed inputs.
+- **Code Quality & Tests** checks Python, Bash, ShellCheck and JSON on Linux. On macOS it checks Zsh, property lists and translations and selects Manager, Remote, Logger, Exchange, Utilities and Compare suites by changed inputs.
 - **AppleScript Validation** runs through Build & Release when scripts or shared checks change. It supports independent manual runs by QLab version. Logic Pro and VLC scripts are skipped when the apps are unavailable.
 - **Website Deployment** publishes Astro after site, V4 or V5 changes or manual dispatch.
 - **Documentation Validation** checks repository-relative inline Markdown links outside the Astro content tree. Missing script descriptions, versions and stale catalog mappings appear in the job summary. Lychee checks external HTTP links on Tuesdays and manual runs. Astro checks internal site links and anchors during the Pages build.
@@ -18,7 +18,7 @@ The workflow owns the draft identified by the qlab-managed-draft-v1 HTML comment
 
 The release contains Manager (internal version from Info.plist), Remote (Intel), Exchange, Logger, inventory.json, build-manifest.json and SHA256SUMS.txt. GitHub supplies source archives after publication. No separate script ZIPs are built. Signatures are ad hoc without Apple notarization.
 
-Each component is fingerprinted from the Git index including packaging instructions and shared dependencies. A matching ZIP from the draft or latest matching published release must pass SHA-256 verification before reuse. Missing or corrupt packages are rebuilt. The QLab-packages artifact contains only newly built ZIPs and is retained for 14 days. The release-plan artifact holds the plan and verified reused ZIPs. For a local incremental build pass component names after the destination, e.g. bash .tests/package.sh /tmp/qlab-build logger exchange.
+Each component is fingerprinted from the Git index including packaging instructions and shared dependencies. A matching ZIP from the draft or latest matching published release must pass SHA-256 verification before reuse. Missing or corrupt packages are rebuilt. The QLab-packages artifact contains only newly built ZIPs and is retained for 14 days. The release-plan artifact holds the plan and verified reused ZIPs. For a local incremental build pass component names after the destination, e.g. bash .github/scripts/package.sh /tmp/qlab-build logger exchange.
 
 The release job inspects ZIPs before changing the draft, including reused packages. The manifest records bundle versions and declared macOS minimums when available, plus individual Mach-O deployment targets. Manager and Exchange launchers and native helpers must contain Intel and Apple Silicon slices. Remote targets Intel. ExchangeUI requires macOS 13 and is separate from the fallback launcher. Logger is checked as an installer. These static checks complement signing verification during packaging and cannot establish runtime compatibility on every macOS version.
 
@@ -34,25 +34,30 @@ The Remote listener binds a numeric IPv4 address without waiting for reverse DNS
 
 On startup failure the supervisor reports the startup stages and traceback locations from engine.log to stderr. This keeps diagnostics visible after the tests delete their temporary homes. Workspace details and access files are not uploaded.
 
-Run a single suite with `bash .tests/test_tools.sh remote`, replacing `remote` with `logger`, `exchange`, `utilities` or `compare` as needed. Without arguments all suites run, even after a failure. In Actions each suite has its own step. A failed test keeps the job red and blocks distribution.
+Run a single suite with `bash .github/scripts/test_tools.sh remote`, replacing `remote` with `manager`, `logger`, `exchange`, `utilities` or `compare` as needed. Without arguments all suites run, even after a failure. In Actions each suite has its own step. A failed test keeps the job red and blocks distribution.
 
 ## Local checks
 
 Run from the repository root on macOS with command line developer tools, Python, Node, ShellCheck, FFmpeg and QLab 5 installed at /Applications/QLab.app.
 
 ```sh
-python3 .tests/quality.py
-python3 -B .tests/test_release.py
-python3 -B .tests/test_maintenance.py
-python3 .tests/sensitive.py
-python3 .tests/docs.py
-python3 .tests/catalog.py /tmp/qlab-inventory.json
+python3 .github/scripts/quality.py
+python3 -B -m unittest discover -s .tests
+python3 .github/scripts/sensitive.py
+python3 .github/scripts/docs.py
+python3 .github/scripts/catalog.py /tmp/qlab-inventory.json
 bash .githooks/pre-commit
-bash .tests/test_tools.sh
-python3 -B .tests/run_qlab_ci.py all
-bash .tests/package.sh "$(mktemp -d)/packages"
+bash .github/scripts/test_tools.sh
+python3 -B .github/scripts/run_qlab_ci.py all
+bash .github/scripts/package.sh "$(mktemp -d)/packages"
 ```
 
 Packaging uses the working copies of tracked files in a temporary tree. It downloads the pinned Python packages for Exchange. The AppleScript check downloads verified QLab archives. Neither command installs QLab locally. The hosted setup helper is restricted to GitHub-hosted runners.
 
 Exchange tests for 5.0, V3 and the six conversion directions require files under Tools/QLabExchange/Modelos locais. They run when the corresponding templates exist. Keep these private files out of Git and release archives. The optional Set Level banner test applies only to sources containing that JavaScript handler.
+
+## Test locations
+
+Application tests live under `.tests/apps/<app>`. Utility and Compare tests live under `.tests/applescript`. CI entry points live in `.github/scripts`. Test-only changes select the relevant suite without adding test files to the application fingerprints.
+
+The standalone modules `workspace_binding.py`, `add_cue.py` and `global_options.py` still expect older AppleScript handlers and declarations. They are outside the automated `test_*.py` suite. Keep these checks separate until their expectations are reviewed.

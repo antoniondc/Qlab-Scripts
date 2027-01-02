@@ -1,0 +1,15 @@
+---
+import Appearance from '../components/Appearance.astro'
+import '../styles/style.css'
+const {pt,title,guide=false}=Astro.props
+---
+<!doctype html>
+<html lang={pt?'pt-BR':'en'}>
+<head>
+  <Appearance/>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width"/>
+  <title>{title}</title>
+</head>
+<body class={guide?'guide':undefined} id={guide?'top':'inicio'}><slot/></body>
+</html>

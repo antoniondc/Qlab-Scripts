@@ -1,71 +1,83 @@
-[Home](Home)  ›  [Scripts](Scripts)
+---
+title: "Move to Cut List"
+type: script
+category: Tools
+status: in-review
+tags: [qlab, script, tools]
+---
+
+[Home](/Qlab-Scripts/docs/Home/) › [Scripts](/Qlab-Scripts/docs/Scripts/) › [Tools](/Qlab-Scripts/docs/Scripts/#tools)
 
 # 🛠️ Move to Cut List
 
-Moves selected cues to the cut list and disables their triggers.
-
-`QLab 4` `QLab 5` · `v5.2.0` · [Unclassified](Compatibility)
-
-| Before you run | Setup |
-|---|---|
-| 🎯 Scope | Selected cues |
-| ▶️ Entry | [Move to Cut List](Recalls) · Edit only |
-| ⚙️ Separate Process | false |
-| 📦 Requires | See the implementation table below for each QLab version. |
-
-## Restoring a cue
-
-Run the Recall on a cue in the Cut List to restore it. The script uses the saved list and group IDs, then the following sibling, preceding sibling or stored index to locate the insertion point. If the original group is missing, the cue stays in the Cut List. A conflicting cue number also blocks the move.
-
-Keep the `ORIG_` fields in Notes. They include the armed state and enable flags for MIDI, hotkey, timecode and wall clock. Check the position and triggers before GO. If saved flags are missing, the cue is armed and unknown trigger states are left unchanged.
+Move cues out of a running order and restore them later.
 
 ## 🚀 Quick start
 
-1. Use a duplicate workspace. Select a cue with a recognizable number and trigger.
-2. Move it to the cut list and inspect its trigger state. Test restoration in the duplicate.
+**Selection** — One or more cues in their original list, or previously moved cues in the cut list.
 
-> ⚠️ Keep the `ORIG_` fields in Notes. Verify the original list, number and triggers after restoration.
+> [!WARNING]
+> Keep the `ORIG_` fields in Notes. Verify the original list, number and triggers after restoration.
 
+1. In a duplicate workspace select a numbered cue between two known neighbors.
+2. Run **Move to Cut List**.
+3. Find the cue in **Cut List** and inspect Notes.
+
+**Expected result**
+
+The cue moves to the cut list with restoration data in its Notes.
+
+![Move to Cut List in use](/Qlab-Scripts/images/move-to-cut-list.gif)
+
+## How it works
+
+The script records the original list, parent and neighboring cues. Preserve `ORIG_` fields, including the stored armed and trigger states.
+
+## 🧪 Examples and configuration
+
+### Use a dedicated list for rehearsal cuts
+
+In a rehearsal workspace, [duplicate the Recall](/Qlab-Scripts/docs/Recalls/#customize-a-preset) **Move to Cut List**. In the **Script** tab, edit these settings above the library call. Remove the leading `--` from commented assignments and compile the copy.
+
+```applescript
+set TARGET_LIST_NAME to "Rehearsal cuts"
+set COLOR_NAME to "red"
+```
+
+Use the same configured Recall to move and restore a test cue. Select the moved cue in **Rehearsal cuts** and run it again. Check the original list, number, group and triggers. Restoration uses the following sibling, preceding sibling or stored index.
+
+## 🔗 Recall
+
+**Execution mode** — Edit Mode only.
+
+Recall source · [Move to Cut List](https://github.com/antoniondc/Qlab-Scripts/blob/master/Scripts/Recall%20Script/Move%20to%20Cut%20List.applescript)
+
+Preset settings
+
+- `TARGET_LIST_NAME` = `"Cut List"`
+
+## Troubleshooting
+
+**A cue stays in the cut list.** Check for a missing parent group or a number already used in the destination. Preserve the original Notes while resolving the conflict.
+
+## 🛠️ Source files and credits
 
 <details>
-<summary><strong>🔗 Recall settings · 1</strong></summary>
+<summary><strong>View source files, credits and installation paths</strong></summary>
 
-| Source | Policy | Explicit values |
+| Source | Platform | Installed file |
 |---|---|---|
-| [Move to Cut List](https://github.com/antoniondc/Qlab-Scripts/blob/master/Scripts/Recall%20Script/Move%20to%20Cut%20List.applescript) | Edit only | `TARGET_LIST_NAME="Cut List"` |
+| [Move to Cut List](https://github.com/antoniondc/Qlab-Scripts/blob/master/Scripts/V4/Tools/Move%20to%20Cut%20List.applescript) | QLab 4 | `Tools/Move to Cut List.scpt` |
+| [Move to Cut List](https://github.com/antoniondc/Qlab-Scripts/blob/master/Scripts/V5/Tools/Move%20to%20Cut%20List.applescript) | QLab 5 | `Tools/Move to Cut List.scpt` |
+
+Credits · Antonio Nunes
 
 </details>
 
-<details>
-<summary><strong>⚙️ Configuration</strong></summary>
+## Related scripts
 
-[Library defaults](Configuration) for shared keys. A script or Recall can override them. Check the preset above before editing.
+[Add Section Heading](/Qlab-Scripts/docs/Add-Section-Heading/) · [Clean or Reset Cue Name](/Qlab-Scripts/docs/Clean-or-Reset-Cue-Name/) · [Create Line Check Cues](/Qlab-Scripts/docs/Create-Line-Check-Cues/) · [Renumber select cues](/Qlab-Scripts/docs/Renumber-select-cues/) · [SET COLOR BY TYPE](/Qlab-Scripts/docs/SET-COLOR-BY-TYPE/) · [Sanitize Q Name](/Qlab-Scripts/docs/Sanitize-Q-Name/) · [Show Selection](/Qlab-Scripts/docs/Show-Selection/) · [Speaker Polarity Check](/Qlab-Scripts/docs/Speaker-Polarity-Check/)
 
-| Key | Library value | Purpose |
-|---|---|---|
-| `TARGET_LIST_NAME` | `""` | The Recall sets Cut List. A name is required. |
-| `COLOR_NAME` | `"red"` | Named cue color |
+---
 
-</details>
-
-<details>
-<summary><strong>🛠️ Implementation and requirements</strong></summary>
-
-| Source | Version | Separate | Permissions | Dependencies |
-|---|---|---|---|---|
-| [QLab 4](https://github.com/antoniondc/Qlab-Scripts/blob/master/Scripts/V4/Tools/Move%20to%20Cut%20List.applescript) | 5.2.0 | false | Automation (QLab) | Applescript Utilities.scpt 1.16.0+ |
-| [QLab 5](https://github.com/antoniondc/Qlab-Scripts/blob/master/Scripts/V5/Tools/Move%20to%20Cut%20List.applescript) | 5.2.0 | false | Automation (QLab) | Applescript Utilities.scpt 1.16.0+ |
-
-Author credits · Antonio Nunes
-
-Installed file · `Tools/Move to Cut List.scpt`
-
-Initializers · `initColorConfig()`, `initCueConfig()`
-
-</details>
-
-## 🔗 Related
-
-[Add Section Heading](Add-Section-Heading) · [Clean or Reset Cue Name](Clean-or-Reset-Cue-Name) · [Create Line Check Cues](Create-Line-Check-Cues) · [Renumber select cues](Renumber-select-cues) · [SET COLOR BY TYPE](SET-COLOR-BY-TYPE) · [Sanitize Q Name](Sanitize-Q-Name) · [Show Selection](Show-Selection) · [Speaker Polarity Check](Speaker-Polarity-Check)
-
-[Running scripts](Running-Scripts) · [Configuration](Configuration) · [Troubleshooting](Troubleshooting) · [Contribute](Contributing)
+[Script reference](/Qlab-Scripts/docs/Scripts/) · [Customize a preset](/Qlab-Scripts/docs/Recalls/#customize-a-preset) · [Troubleshooting](/Qlab-Scripts/docs/Recovery/) · [Compatibility](/Qlab-Scripts/docs/Compatibility/)

@@ -1,74 +1,89 @@
-[Home](Home)  ›  [Scripts](Scripts)
+---
+title: "QLab Multi Toggle"
+type: script
+category: Cue
+status: in-review
+tags: [qlab, script, cue]
+---
+
+[Home](/Qlab-Scripts/docs/Home/) › [Scripts](/Qlab-Scripts/docs/Scripts/) › [Cue](/Qlab-Scripts/docs/Scripts/#cue)
 
 # 🎬 QLab Multi Toggle
 
-Toggles armed, flagged or auto-load states for multiple cues.
-
-`QLab 4` `QLab 5` · `v2024.11.0` · [Unclassified](Compatibility)
-
-| Before you run | Setup |
-|---|---|
-| 🎯 Scope | Selected or matching cues |
-| ▶️ Entry | [3 presets](Recalls) |
-| ⚙️ Separate Process | false |
-| 📦 Requires | See the implementation table below for each QLab version. |
-
-## Search by number
-
-With `MULTITOGGLE_POPUP` enabled, enter `021,022,Teste3,Q93,AMB_399` to match exact cue numbers, including leading zeroes. A single number takes priority over a name. A single unmatched value uses the configured name search. The selection-only option limits both searches.
+Change arm, flag or auto-load states across a selection or search result.
 
 ## 🚀 Quick start
 
-1. Select two test cues. Choose Toggle Arm, Toggle Flag or Toggle Autoload.
-2. Compare both states in the Inspector. Check the search scope before applying a change to a full list.
+**Selection** — One or more cues. QLab 5 also supports Skip If Disarmed.
 
-> ⚠️ Set `MULTITOGGLE_SCOPE_SELECTED_ONLY` to restrict the match. Review mixed states before changing armed status.
+> [!WARNING]
+> Set `MULTITOGGLE_SCOPE_SELECTED_ONLY` to restrict the match. Review mixed states before changing armed status.
 
+1. Select two unflagged test cues.
+2. Run **Toggle Flag** with the search popup off.
+3. Run it a second time.
+
+**Expected result**
+
+Both cues are flagged on the first pass and cleared on the second.
+
+![Running Multi Toggle on a cue list](/Qlab-Scripts/images/qlab-multi-toggle.gif)
+
+## How it works
+
+With relative mode off, any enabled cue makes the entire batch turn off. If all are off, the batch turns on. Relative mode reverses each cue individually.
+
+## 🧪 Examples and configuration
+
+### Invert a mixed selection by number
+
+In a rehearsal workspace, [duplicate the Recall](/Qlab-Scripts/docs/Recalls/#customize-a-preset) **Toggle Flag**. In the **Script** tab, edit these settings above the library call. Remove the leading `--` from commented assignments and compile the copy.
+
+```applescript
+set CUE_PROPERTY to "flagged"
+set RELATIVE_MODE to true
+set MULTITOGGLE_POPUP to true
+set MULTITOGGLE_EXACT_MATCH to true
+set MULTITOGGLE_SCOPE_SELECTED_ONLY to true
+```
+
+Use **Toggle Flag**. Select cues **021** and **022** with opposite flag states. Enter `021,022` in the prompt. Check that the flags swap. Keep leading zeros. A single exact number takes priority over a name search.
+
+### Check the QLab 5 preset
+
+In **Toggle Skip If Disarmed**, the current source reads `EDIT_ONLY to true` without the assignment keyword. Before relying on the restriction, use `set EDIT_ONLY to true` in a test copy and verify the mode. The QLab 4 implementation does not support this property.
+
+## 🔗 Recall presets
+
+| Recall | Action | Execution mode | Preset settings |
+| --- | --- | --- | --- |
+| [Toggle Arm](https://github.com/antoniondc/Qlab-Scripts/blob/master/Scripts/Recall%20Script/Toggle%20Arm.applescript) | Toggle Arm. | Workspace policy | `CUE_PROPERTY="armed"`<br>`RELATIVE_MODE=false` |
+| [Toggle Autoload](https://github.com/antoniondc/Qlab-Scripts/blob/master/Scripts/Recall%20Script/Toggle%20Autoload.applescript) | Toggle Autoload. | Workspace policy | `CUE_PROPERTY="autoload"`<br>`RELATIVE_MODE=false` |
+| [Toggle Flag](https://github.com/antoniondc/Qlab-Scripts/blob/master/Scripts/Recall%20Script/Toggle%20Flag.applescript) | Toggle Flag. | Workspace policy | `CUE_PROPERTY="flagged"`<br>`RELATIVE_MODE=false` |
+| [Toggle Skip If Disarmed](https://github.com/antoniondc/Qlab-Scripts/blob/master/Scripts/Recall%20Script/Toggle%20Skip%20If%20Disarmed.applescript) | Toggle Skip If Disarmed in QLab 5 only. | Check Edit Mode setting | `CUE_PROPERTY="skipdiarm"`<br>`RELATIVE_MODE=false` |
+
+## Troubleshooting
+
+**The wrong cues match.** Check the selection-only switch and exact matching. Unrestricted searches can affect cues outside the selection.
+
+## 🛠️ Source files and credits
 
 <details>
-<summary><strong>🔗 Recall settings · 3</strong></summary>
+<summary><strong>View source files, credits and installation paths</strong></summary>
 
-| Source | Policy | Explicit values |
+| Source | Platform | Installed file |
 |---|---|---|
-| [Toggle Arm](https://github.com/antoniondc/Qlab-Scripts/blob/master/Scripts/Recall%20Script/Toggle%20Arm.applescript) | Inherited | `CUE_PROPERTY="armed", RELATIVE_MODE=false` |
-| [Toggle Autoload](https://github.com/antoniondc/Qlab-Scripts/blob/master/Scripts/Recall%20Script/Toggle%20Autoload.applescript) | Inherited | `CUE_PROPERTY="autoload", RELATIVE_MODE=false` |
-| [Toggle Flag](https://github.com/antoniondc/Qlab-Scripts/blob/master/Scripts/Recall%20Script/Toggle%20Flag.applescript) | Inherited | `CUE_PROPERTY="flagged", RELATIVE_MODE=false` |
+| [QLab Multi Toggle](https://github.com/antoniondc/Qlab-Scripts/blob/master/Scripts/V4/Cue/Inspector/Basics/QLab%20Multi%20Toggle.applescript) | QLab 4 | `Cue/Inspector/Basics/QLab Multi Toggle.scpt` |
+| [QLab Multi Toggle](https://github.com/antoniondc/Qlab-Scripts/blob/master/Scripts/V5/Cue/Inspector/Basics/QLab%20Multi%20Toggle.applescript) | QLab 5 | `Cue/Inspector/Basics/QLab Multi Toggle.scpt` |
+
+Credits · Antonio Nunes
 
 </details>
 
-<details>
-<summary><strong>⚙️ Configuration</strong></summary>
+## Related scripts
 
-[Library defaults](Configuration) for shared keys. A script or Recall can override them. Check the preset above before editing.
+[Re-Target Files](/Qlab-Scripts/docs/Re-Target-Files/) · [Reveal target audio file in finder](/Qlab-Scripts/docs/Reveal-target-audio-file-in-finder/) · [Set Color](/Qlab-Scripts/docs/Set-Color/) · [Skip Disarmed Cues](/Qlab-Scripts/docs/Skip-Disarmed-Cues/)
 
-| Key | Library value | Purpose |
-|---|---|---|
-| `RELATIVE_MODE` | `false` | Apply a change relative to existing values |
-| `CUE_PROPERTY` | `"armed"` | Select armed, flagged or autoload |
-| `MULTITOGGLE_POPUP` | `false` | Ask for a search string |
-| `MULTITOGGLE_EXACT_MATCH` | `false` | Require a full match instead of a substring |
-| `MULTITOGGLE_SCOPE_SELECTED_ONLY` | `true` | Restrict changes to selected cues |
+---
 
-</details>
-
-<details>
-<summary><strong>🛠️ Implementation and requirements</strong></summary>
-
-| Source | Version | Separate | Permissions | Dependencies |
-|---|---|---|---|---|
-| [QLab 4](https://github.com/antoniondc/Qlab-Scripts/blob/master/Scripts/V4/Cue/Inspector/Basics/QLab%20Multi%20Toggle.applescript) | 2024.11.0 | false | Automation (QLab) | Applescript Utilities.scpt 1.16.0+ |
-| [QLab 5](https://github.com/antoniondc/Qlab-Scripts/blob/master/Scripts/V5/Cue/Inspector/Basics/QLab%20Multi%20Toggle.applescript) | 2024.11.0 | false | Automation (QLab) | Applescript Utilities.scpt 1.16.0+ |
-
-Author credits · Antonio Nunes
-
-Installed file · `Cue/Inspector/Basics/QLab Multi Toggle.scpt`
-
-Initializers · `initLevelConfig()`, `initToggleConfig()`
-
-</details>
-
-## 🔗 Related
-
-[Re-Target Files](Re-Target-Files) · [Reveal target audio file in finder](Reveal-target-audio-file-in-finder) · [Set Color](Set-Color) · [Skip Disarmed Cues](Skip-Disarmed-Cues)
-
-[Running scripts](Running-Scripts) · [Configuration](Configuration) · [Troubleshooting](Troubleshooting) · [Contribute](Contributing)
+[Script reference](/Qlab-Scripts/docs/Scripts/) · [Customize a preset](/Qlab-Scripts/docs/Recalls/#customize-a-preset) · [Troubleshooting](/Qlab-Scripts/docs/Recovery/) · [Compatibility](/Qlab-Scripts/docs/Compatibility/)

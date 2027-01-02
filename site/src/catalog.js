@@ -1,8 +1,8 @@
-import metadata from './scripts.json' with {type:'json'}
+import metadata from './data/scripts.json' with {type:'json'}
 import {readdirSync,readFileSync} from 'node:fs'
 export const repo='https://github.com/antoniondc/Qlab-Scripts'
 export const groups={'Control':'Controle','Cue':'Cues','Files':'Arquivos','SFX Variations':'Variações de efeitos','Tools':'Ferramentas','View':'Visualização'}
-import descriptions from './descriptions.json' with {type:'json'}
+import descriptions from './data/descriptions.json' with {type:'json'}
 const overrides=new Map(descriptions.map(({script,description})=>[script,description?.trim()]))
 if(overrides.size!==descriptions.length)throw Error('Duplicate script in descriptions.json')
 const items=new Map()

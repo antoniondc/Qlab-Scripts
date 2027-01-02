@@ -1,47 +1,71 @@
-[Home](Home)  ›  [Scripts](Scripts)
+---
+title: "Cue Adjust Selection"
+type: script
+category: Cue
+status: in-review
+tags: [qlab, script, cue]
+---
+
+[Home](/Qlab-Scripts/docs/Home/) › [Scripts](/Qlab-Scripts/docs/Scripts/) › [Cue](/Qlab-Scripts/docs/Scripts/#cue)
 
 # 🎬 Cue Adjust Selection
 
-Adjusts properties of selected cues in a batch.
-
-`QLab 4` `QLab 5` · `v1.0.1` · [Unclassified](Compatibility)
-
-| Before you run | Setup |
-|---|---|
-| 🎯 Scope | Batch selection |
-| ▶️ Entry | [Cue Adjust Selection](Recalls) |
-| ⚙️ Separate Process | true |
-| 📦 Requires | See the implementation table below for each QLab version. |
+Change one property across a batch of cues using the adjustment menu.
 
 ## 🚀 Quick start
 
-1. Duplicate the test cues and select the copies.
-2. Choose a property and operation. Compare the first and last edited cues.
+**Selection** — At least one cue. Available properties depend on cue type.
 
-> ⚠️ Text replacement and clearing Notes can remove metadata. Save the original text first.
+> [!WARNING]
+> Text replacement and clearing Notes can remove metadata. Save the original text first.
 
+1. Select two armed test cues.
+2. Trigger **Cue Adjust Selection**.
+3. Choose **Armed**, then **Disarmed**.
+4. Finish the adjustment session.
+
+**Expected result**
+
+Both selected cues are disarmed. Unselected cues retain their state.
+
+## How it works
+
+The menu can apply multiple operations in one session. The all-cues option expands the scope beyond the original selection. Back up Notes before changing text.
+
+## 🧪 Examples and configuration
+
+### Restore the test selection
+
+Keep the same two cues selected. Choose **Armed** and then **Armed** again in the value list. Confirm both states in the Inspector. Use the menu to choose Auto-load or Continue Mode for other edits.
+
+## 🔗 Recall
+
+**Execution mode** — Workspace policy.
+
+Recall source · [Cue Adjust Selection](https://github.com/antoniondc/Qlab-Scripts/blob/master/Scripts/Recall%20Script/Cue%20Adjust%20Selection.applescript)
+
+## Troubleshooting
+
+**Unexpected cues changed.** Check whether processing all cues was enabled. Restore the test workspace before continuing.
+
+## 🛠️ Source files and credits
 
 <details>
-<summary><strong>🔗 Recall settings · 1</strong></summary>
+<summary><strong>View source files, credits and installation paths</strong></summary>
 
-| Source | Policy | Explicit values |
+| Source | Platform | Installed file |
 |---|---|---|
-| [Cue Adjust Selection](https://github.com/antoniondc/Qlab-Scripts/blob/master/Scripts/Recall%20Script/Cue%20Adjust%20Selection.applescript) | Inherited | Library or script defaults |
+| [Cue Adjust Selection](https://github.com/antoniondc/Qlab-Scripts/blob/master/Scripts/V4/Cue/Inspector/Cue%20Adjust%20Selection.applescript) | QLab 4 | `Cue/Inspector/Cue Adjust Selection.scpt` |
+| [Cue Adjust Selection](https://github.com/antoniondc/Qlab-Scripts/blob/master/Scripts/V5/Cue/Inspector/Cue%20Adjust%20Selection.applescript) | QLab 5 | `Cue/Inspector/Cue Adjust Selection.scpt` |
+
+Credits · Unknown
 
 </details>
 
-<details>
-<summary><strong>🛠️ Implementation and requirements</strong></summary>
+## Related scripts
 
-| Source | Version | Separate | Permissions | Dependencies |
-|---|---|---|---|---|
-| [QLab 4](https://github.com/antoniondc/Qlab-Scripts/blob/master/Scripts/V4/Cue/Inspector/Cue%20Adjust%20Selection.applescript) | 1.0.1 | true | Automation (QLab) | Applescript Utilities.scpt 1.11.0+ |
-| [QLab 5](https://github.com/antoniondc/Qlab-Scripts/blob/master/Scripts/V5/Cue/Inspector/Cue%20Adjust%20Selection.applescript) | 1.0.1 | true | Automation (QLab) | Applescript Utilities.scpt 1.11.0+ |
+[QLab Multi Toggle](/Qlab-Scripts/docs/QLab-Multi-Toggle/) · [Set Color](/Qlab-Scripts/docs/Set-Color/)
 
-Author credits · Unknown
+---
 
-Installed file · `Cue/Inspector/Cue Adjust Selection.scpt`
-
-</details>
-
-[Running scripts](Running-Scripts) · [Configuration](Configuration) · [Troubleshooting](Troubleshooting) · [Contribute](Contributing)
+[Script reference](/Qlab-Scripts/docs/Scripts/) · [Customize a preset](/Qlab-Scripts/docs/Recalls/#customize-a-preset) · [Troubleshooting](/Qlab-Scripts/docs/Recovery/) · [Compatibility](/Qlab-Scripts/docs/Compatibility/)

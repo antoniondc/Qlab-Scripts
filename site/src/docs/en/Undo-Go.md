@@ -1,51 +1,72 @@
-[Home](Home)  ›  [Scripts](Scripts)
+---
+title: "Undo Go"
+type: script
+category: View
+status: in-review
+tags: [qlab, script, view]
+---
+
+[Home](/Qlab-Scripts/docs/Home/) › [Scripts](/Qlab-Scripts/docs/Scripts/) › [View](/Qlab-Scripts/docs/Scripts/#view)
 
 # 👁️ Undo Go
 
-Stops the previous GO sequence and cancels active pre-waits.
-
-`QLab 4` `QLab 5` · `v5.10.2` · [Unclassified](Compatibility)
-
-| Before you run | Setup |
-|---|---|
-| 🎯 Scope | Previous GO sequence and pre-waits |
-| ▶️ Entry | [Undo Go](Recalls) |
-| ⚙️ Separate Process | false |
-| 📦 Requires | See the implementation table below for each QLab version. |
+Stop the preceding GO sequence and cancel pending waits where possible.
 
 ## 🚀 Quick start
 
-1. Test a sequence containing a pre-wait on an isolated output.
-2. Trigger **Undo Go** and check active cues, pending waits and selection.
+**Selection** — The current playback sequence. Use an isolated rehearsal list.
 
-> ⚠️ Stop and panic actions may interrupt running cues. This cannot reverse external actions already sent.
+> [!WARNING]
+> Stop and panic actions may interrupt running cues. This cannot reverse external actions already sent.
 
+1. Create a short Audio cue with a five-second pre-wait.
+2. Press GO and trigger **Undo Go** during the wait.
+3. Watch the active cues and list position.
+
+**Expected result**
+
+The pending start should be canceled. Verify the previous armed sequence before pressing GO again.
+
+![Using Undo Go after a playback action](/Qlab-Scripts/images/undo-go.gif)
+
+## How it works
+
+The script searches backward for an armed sequence and evaluates waits, running targets and fades. It may stop or panic affected cues. External commands already sent cannot be recalled.
+
+## 🧪 Examples and configuration
+
+### Test a linked sequence
+
+Use two harmless rehearsal cues with auto-continue and a delayed second action. Trigger GO once and undo during the delay. Check both active cues and the playback position. Keep external triggers disconnected.
+
+## 🔗 Recall
+
+**Execution mode** — Workspace policy.
+
+Recall source · [Undo Go](https://github.com/antoniondc/Qlab-Scripts/blob/master/Scripts/Recall%20Script/Undo%20Go.applescript)
+
+## Troubleshooting
+
+**The original position remains.** Check whether an earlier armed sequence exists. Inspect active targets and waits before attempting another GO.
+
+## 🛠️ Source files and credits
 
 <details>
-<summary><strong>🔗 Recall settings · 1</strong></summary>
+<summary><strong>View source files, credits and installation paths</strong></summary>
 
-| Source | Policy | Explicit values |
+| Source | Platform | Installed file |
 |---|---|---|
-| [Undo Go](https://github.com/antoniondc/Qlab-Scripts/blob/master/Scripts/Recall%20Script/Undo%20Go.applescript) | Inherited | Library or script defaults |
+| [Undo Go](https://github.com/antoniondc/Qlab-Scripts/blob/master/Scripts/V4/View/Undo%20Go.applescript) | QLab 4 | `View/Undo Go.scpt` |
+| [Undo Go](https://github.com/antoniondc/Qlab-Scripts/blob/master/Scripts/V5/View/Undo%20Go.applescript) | QLab 5 | `View/Undo Go.scpt` |
+
+Credits · Antonio Nunes
 
 </details>
 
-<details>
-<summary><strong>🛠️ Implementation and requirements</strong></summary>
+## Related scripts
 
-| Source | Version | Separate | Permissions | Dependencies |
-|---|---|---|---|---|
-| [QLab 4](https://github.com/antoniondc/Qlab-Scripts/blob/master/Scripts/V4/View/Undo%20Go.applescript) | 5.10.2 | false | Automation (QLab) | Applescript Utilities.scpt 1.11.0+ |
-| [QLab 5](https://github.com/antoniondc/Qlab-Scripts/blob/master/Scripts/V5/View/Undo%20Go.applescript) | 5.10.2 | false | Automation (QLab) | Applescript Utilities.scpt 1.11.0+ |
+[Jump to End](/Qlab-Scripts/docs/Jump-to-End/) · [Navigate Cues](/Qlab-Scripts/docs/Navigate-Cues/) · [Show Mode](/Qlab-Scripts/docs/Show-Mode/) · [Switch List Cue](/Qlab-Scripts/docs/Switch-List-Cue/)
 
-Author credits · Antonio Nunes
+---
 
-Installed file · `View/Undo Go.scpt`
-
-</details>
-
-## 🔗 Related
-
-[Jump to End](Jump-to-End) · [Navigate Cues](Navigate-Cues) · [Show Mode](Show-Mode) · [Switch List Cue](Switch-List-Cue)
-
-[Running scripts](Running-Scripts) · [Configuration](Configuration) · [Troubleshooting](Troubleshooting) · [Contribute](Contributing)
+[Script reference](/Qlab-Scripts/docs/Scripts/) · [Customize a preset](/Qlab-Scripts/docs/Recalls/#customize-a-preset) · [Troubleshooting](/Qlab-Scripts/docs/Recovery/) · [Compatibility](/Qlab-Scripts/docs/Compatibility/)

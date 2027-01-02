@@ -17,7 +17,7 @@ A **Recall** é um QLab Script Cue que armazena um preset no seu workspace. Quan
 
 O novo Fade visa a cue de áudio. Sua duração é de seis segundos, sua configuração master é -120 dB e **Stop target when done** está ativado. Verifique o modo Fade antes da reprodução. A criação do Fade não inicia o áudio.
 
-![A Recall selected in QLab with its source visible in the Script tab](/Qlab-Scripts/wiki/Imagens/DEMO/07-script.png)
+![A Recall selected in QLab with its source visible in the Script tab](/Qlab-Scripts/images/quick-start-script.png)
 
 ## Como funciona
 
@@ -42,7 +42,7 @@ set FADE_MODE to "absolute"
 
 O Recall original ainda deve sugerir seis segundos. Se você deixar o `FADE_MODE` comentado, o novo Fade mantém o modo do modelo workspace.
 
-![Recall settings above the call to the installed script](/Qlab-Scripts/wiki/Imagens/Guia%20Recall/EN/02-recall-template.png)
+![Recall settings above the call to the installed script](/Qlab-Scripts/images/recall-template.png)
 
 ### Escolha uma lista de destino
 

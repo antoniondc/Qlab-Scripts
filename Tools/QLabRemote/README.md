@@ -15,15 +15,15 @@ Under **Access**, choose **View** or **Edit** for Projection or Volume, then use
 - **Native** contains the macOS interface, audio meters, icon and waveform decoder.
 - **Engine** contains the Python server, QLab bridge and optional iPad layout.
 - **Web** contains the login and dashboard.
-- **Tests** contains the isolated engine, keyboard and layout tests.
+- **.tests/apps/remote** contains the isolated engine, keyboard and layout tests.
 - **Docs** contains the original Portuguese guides.
 
 Run `./Build.command` from this directory to rebuild the app. On macOS, run the following checks from here.
 
 ```sh
-PYTHONPATH=Engine python3 -m unittest discover -s Tests -p 'test_*.py'
-node Tests/test_keys.js
-swift Tests/TestLayout.swift
+PYTHONPATH=Engine python3 -m unittest discover -s ../../.tests/apps/remote -p 'test_*.py'
+node ../../.tests/apps/remote/test_keys.js
+swift ../../.tests/apps/remote/TestLayout.swift
 ```
 
 ## Network and login

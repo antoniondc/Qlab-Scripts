@@ -3,7 +3,7 @@ import json
 import plistlib
 from pathlib import Path
 
-scripts = json.loads(Path("src/scripts.json").read_text())
+scripts = json.loads(Path("src/data/scripts.json").read_text())
 aliases = {s.lower(): s for s in scripts}
 aliases.update({"level normalization": "Level Normalize", "toggle arm": "QLab Multi Toggle",
                 "toggle autoload": "QLab Multi Toggle", "toggle flag": "QLab Multi Toggle",
@@ -45,4 +45,4 @@ def scan(value, version):
 
 for v in (4,5):
     scan(plistlib.loads(Path(f"../Templates/Default v{v}.qlab{v}").read_bytes()),v)
-Path("src/hotkeys.json").write_text(json.dumps(keys,ensure_ascii=False,indent=2)+"\n")
+Path("src/data/hotkeys.json").write_text(json.dumps(keys,ensure_ascii=False,indent=2)+"\n")

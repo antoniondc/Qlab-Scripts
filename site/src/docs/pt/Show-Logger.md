@@ -56,13 +56,13 @@ Para captura opcional MIDI, listar entradas com `swift Native/midi.swift` e pass
 
 O botão principal é lido **Sequence** em Repetir e **Events** na linha do tempo detalhada. Clique nele para alternar as vistas. **Timeline** tab segue a sequência filtrada em ordem de tempo. **Triggers** isola as ações gravadas, como GO, aciona as mensagens e o controle elegível cues quando disponível. Um gatilho sozinho não pode estabelecer quem carregou em um botão. **Workspace** mostra a hierarquia cue gravada quando disponível.
 
-![Replay with the second GO and active audio in the example session](/Qlab-Scripts/wiki/Imagens/Screenshots/show-logger-replay.png)
+![Replay with the second GO and active audio in the example session](/Qlab-Scripts/images/show-logger-replay.png)
 
 ### Timeline e Events
 
 A **Timeline** a seguir para cima **Events** identifica a tabela detalhada. Leia o número do evento, relógio local de 24 horas, tempo decorrido, fonte, evento, cue e detalhes juntos. A GO pode iniciar um controle cue que tem como alvo uma cue de áudio- Procurem a cue de áudioA própria `cue/start` e `cue/stop` verificar a sua atividade notificada. A playhead A mudança só lhe diz onde se encontra a próxima cue foi posicionado. cues As associações de marcadores mais antigas rotuladas como prováveis são estimativas.
 
-![Timeline with the Events button and chronological cue activity](/Qlab-Scripts/wiki/Imagens/Screenshots/show-logger-timeline.png)
+![Timeline with the Events button and chronological cue activity](/Qlab-Scripts/images/show-logger-timeline.png)
 
 | Predefinição | Use-o para inspecionar |
 |---|---|
@@ -99,7 +99,7 @@ Ler o número, tipo, cue, destino, pré- espera, duração, pós- espera e conti
 
 ### Cues Group
 
-![Five group modes with their child cues, saved targets and playhead in a demo workspace](/Qlab-Scripts/wiki/Imagens/Screenshots/show-logger-workspace.png)
+![Five group modes with their child cues, saved targets and playhead in a demo workspace](/Qlab-Scripts/images/show-logger-workspace.png)
 
 Clique em uma linha Group para colapsar ou expandir seus filhos. Com a linha focada, use Return ou Space. O contorno envolve todo o grupo. **Continue** mostra o modo de grupo salvo ao lado de qualquer seta de continuação. **Target** fica disponível para cue e referências de arquivos. Compare os dois grupos azuis no exemplo.
 

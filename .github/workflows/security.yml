@@ -38,7 +38,7 @@ jobs:
         with:
           persist-credentials: false
       - name: Reject sensitive tracked files
-        run: python3 -B .tests/sensitive.py
+        run: python3 -B .github/scripts/sensitive.py
       - name: Scan working tree with redacted results
         run: |
           archive=gitleaks_8.24.3_linux_x64.tar.gz

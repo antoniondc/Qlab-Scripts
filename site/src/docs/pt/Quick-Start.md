@@ -10,7 +10,7 @@ Você precisa da [biblioteca instalada](/Qlab-Scripts/pt/docs/Installation/) e d
 
 Em um workspace de ensaio, mude para **Edit Mode** e selecione uma cue de áudio com um arquivo vinculado. Vamos chamá-la de **DEMO**, mas você pode manter o nome original.
 
-![DEMO selected in Time & Loops with the Recall above it](/Qlab-Scripts/wiki/Imagens/DEMO/01-demo.png)
+![DEMO selected in Time & Loops with the Recall above it](/Qlab-Scripts/images/quick-start-demo.png)
 
 ## 2. Acione o Recall
 
@@ -28,9 +28,9 @@ Selecione o Fade criado. Antes de iniciar a reprodução, confira no Inspector s
 | **Fade Mode e Levels** | Escolha **Absolute** para definir o master em **−120 dB**. |
 | **Curve** | Confirme que **Stop target when done** está ativado. |
 
-![Inspecting a manually configured Fade in Basics, Levels and Curve](/Qlab-Scripts/wiki/Imagens/DEMO/02-check-fade.gif)
+![Inspecting a manually configured Fade in Basics, Levels and Curve](/Qlab-Scripts/images/quick-start-check-fade.gif)
 
-[Basics](/Qlab-Scripts/wiki/Imagens/DEMO/03-target.png) · [Levels](/Qlab-Scripts/wiki/Imagens/DEMO/04-level.png) · [Curve](/Qlab-Scripts/wiki/Imagens/DEMO/05-curve.png)
+[Basics](/Qlab-Scripts/images/quick-start-target.png) · [Levels](/Qlab-Scripts/images/quick-start-levels.png) · [Curve](/Qlab-Scripts/images/quick-start-fade-curve.png)
 
 *Este Fade de referência foi configurado manualmente. A imagem de Levels mostra o fader no mínimo (−INF). O Recall solicita −120 dB.*
 
@@ -39,7 +39,7 @@ Selecione o Fade criado. Antes de iniciar a reprodução, confira no Inspector s
 
 A gravação usa uma cue de áudio chamada **Demo**. Procure **FadeOut and Stop**. As demais cues vêm de outros presets.
 
-![Add Cue presets creating several cues from Demo, including FadeOut and Stop](/Qlab-Scripts/wiki/Imagens/QLab%20GIFs/Add%20Cue.gif)
+![Add Cue presets creating several cues from Demo, including FadeOut and Stop](/Qlab-Scripts/images/add-cue.gif)
 
 </details>
 
@@ -51,7 +51,7 @@ Quer um fade mais lento? Duplique o Recall e abra a aba **Script** da cópia. Su
 set FADE_DURATION to 10
 ```
 
-![Changing FADE_DURATION from 6 to 10 in the Script tab](/Qlab-Scripts/wiki/Imagens/DEMO/08-change-duration.gif)
+![Changing FADE_DURATION from 6 to 10 in the Script tab](/Qlab-Scripts/images/quick-start-change-duration.gif)
 
 Compile a cópia, atribua outro atalho e teste em **DEMO**. O novo atalho deve sugerir **10 segundos**.
 

@@ -1,4 +1,9 @@
-[Home](Home)  ›  [Guide index](Contents)
+---
+title: "Contributing"
+type: "developer"
+---
+
+[Home](/Qlab-Scripts/docs/Home/) › [Contents](/Qlab-Scripts/docs/Contents/) › Development
 
 # 🤝 Contribute to QLab Advanced Scripts
 
@@ -14,8 +19,8 @@ cd Qlab-Scripts
 git switch -c recall/master-minus-three
 ```
 
-2. Follow [Creating a Recall](Creating-a-Recall) or [First script](First-Script). In Manager choose **Local Folder** to test uncommitted changes. For a published branch choose GitHub, enter your fork URL, refresh and select the branch.
+2. Follow [Creating a Recall](/Qlab-Scripts/docs/Creating-a-Recall/) or [First script](/Qlab-Scripts/docs/First-Script/). In Manager choose **Local Folder** to test uncommitted changes. For a published branch choose GitHub, enter your fork URL, refresh and select the branch.
 3. Review `git diff` and `git status`. Stage only your intended files. Commit and push your branch to your fork.
-4. [Open a pull request](https://github.com/antoniondc/Qlab-Scripts/compare) against the project. Include the behavior change, affected majors, dependencies, [tests](Testing), risks and documentation changes.
+4. [Open a pull request](https://github.com/antoniondc/Qlab-Scripts/compare) against the project. Include the behavior change, affected majors, dependencies, [tests](/Qlab-Scripts/docs/Testing/), risks and documentation changes.
 
-The Wiki has a separate Git history. Attach proposed Markdown or link a documentation issue from the code PR. Preserve original attribution and follow the [coding standards](Coding-Standards).
+The wiki has a separate Git history. Follow the [documentation checklist](/Qlab-Scripts/docs/Documentation/) for screenshots and examples. Attach proposed Markdown or link a documentation issue from the code PR. Preserve original attribution and follow the [coding standards](/Qlab-Scripts/docs/Coding-Standards/).

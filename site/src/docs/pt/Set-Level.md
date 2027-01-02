@@ -19,7 +19,7 @@ Ajuste o ganho cue por uma quantidade fixa ou defina um nível exato. Use as alt
 
 A partir de −10 dB e −6 dB, o ajuste relativo produz −12,5 dB e −8,5 dB. O ajuste absoluto define-se em −10 dB.
 
-![Adjusting cue levels in QLab](/Qlab-Scripts/wiki/Imagens/QLab%20GIFs/Gravacao-000709.gif)
+![Adjusting cue levels in QLab](/Qlab-Scripts/images/set-level.gif)
 
 ## Como funciona
 

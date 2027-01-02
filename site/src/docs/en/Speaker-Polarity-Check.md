@@ -1,41 +1,67 @@
-[Home](Home)  ›  [Scripts](Scripts)
+---
+title: "Speaker Polarity Check"
+type: script
+category: Tools
+status: in-review
+tags: [qlab, script, tools]
+---
+
+[Home](/Qlab-Scripts/docs/Home/) › [Scripts](/Qlab-Scripts/docs/Scripts/) › [Tools](/Qlab-Scripts/docs/Scripts/#tools)
 
 # 🛠️ Speaker Polarity Check
 
-Runs a speaker polarity check using test audio.
-
-`QLab 4` · `v1.0.1` · [Unclassified](Compatibility)
-
-| Before you run | Setup |
-|---|---|
-| 🎯 Scope | QLab 4 test setup |
-| ▶️ Entry | [Direct execution](Running-Scripts) |
-| ⚙️ Separate Process | true |
-| 📦 Requires | See the implementation table below for each QLab version. |
+Compare normal and inverted test samples in a prepared QLab 4 workspace.
 
 ## 🚀 Quick start
 
-1. Verify the test media, cue `SPC` and the intended speaker path with output muted.
-2. Choose a sample and compare the inversion options at a controlled level.
+**Selection** — The numbered test cues and **SPC** control in the polarity template. No cue selection is needed.
 
-> ⚠️ This can play test audio. Stop the sample before switching the output path.
+> [!WARNING]
+> This can play test audio. Stop the sample before switching the output path.
 
+1. Mute the outputs and verify routing.
+2. Run **Speaker Polarity Check**, choose **80 Hz** and decline inversion.
+3. Use **STOP** before switching paths.
+
+**Expected result**
+
+The normal selection addresses cue **n80**. Confirm the intended output before listening at a controlled level.
+
+## How it works
+
+The sample determines the cue number suffix. Normal polarity uses the prefix **n** and inverted polarity uses **i**. The stop option addresses **SPC**.
+
+## 🧪 Examples and configuration
+
+### Compare the same sample twice
+
+Check that **n80** and **i80** exist and share the intended route. Repeat the 80 Hz test with inversion enabled. Verify **i80**, then stop the test.
+
+## 🔗 Recall
+
+Run the QLab 4 implementation directly. The suite does not include a Recall for this script.
+
+## Troubleshooting
+
+**The wrong sample starts.** Check the cue numbers, the **SPC** group and the selected frequency. Stop the test before changing routing.
+
+## 🛠️ Source files and credits
 
 <details>
-<summary><strong>🛠️ Implementation and requirements</strong></summary>
+<summary><strong>View source files, credits and installation paths</strong></summary>
 
-| Source | Version | Separate | Permissions | Dependencies |
-|---|---|---|---|---|
-| [QLab 4](https://github.com/antoniondc/Qlab-Scripts/blob/master/Scripts/V4/Tools/Speaker%20Polarity%20Check.applescript) | 1.0.1 | true | Automation (QLab) | Applescript Utilities.scpt 1.11.0+, Polarity test audio, Polarity Checker |
+| Source | Platform | Installed file |
+|---|---|---|
+| [Speaker Polarity Check](https://github.com/antoniondc/Qlab-Scripts/blob/master/Scripts/V4/Tools/Speaker%20Polarity%20Check.applescript) | QLab 4 | `Tools/Speaker Polarity Check.scpt` |
 
-Author credits · Ben Smith
-
-Installed file · `Tools/Speaker Polarity Check.scpt`
+Credits · Ben Smith
 
 </details>
 
-## 🔗 Related
+## Related scripts
 
-[Add Section Heading](Add-Section-Heading) · [Clean or Reset Cue Name](Clean-or-Reset-Cue-Name) · [Create Line Check Cues](Create-Line-Check-Cues) · [Move to Cut List](Move-to-Cut-List) · [Renumber select cues](Renumber-select-cues) · [SET COLOR BY TYPE](SET-COLOR-BY-TYPE) · [Sanitize Q Name](Sanitize-Q-Name) · [Show Selection](Show-Selection)
+[Add Section Heading](/Qlab-Scripts/docs/Add-Section-Heading/) · [Clean or Reset Cue Name](/Qlab-Scripts/docs/Clean-or-Reset-Cue-Name/) · [Create Line Check Cues](/Qlab-Scripts/docs/Create-Line-Check-Cues/) · [Move to Cut List](/Qlab-Scripts/docs/Move-to-Cut-List/) · [Renumber select cues](/Qlab-Scripts/docs/Renumber-select-cues/) · [SET COLOR BY TYPE](/Qlab-Scripts/docs/SET-COLOR-BY-TYPE/) · [Sanitize Q Name](/Qlab-Scripts/docs/Sanitize-Q-Name/) · [Show Selection](/Qlab-Scripts/docs/Show-Selection/)
 
-[Running scripts](Running-Scripts) · [Configuration](Configuration) · [Troubleshooting](Troubleshooting) · [Contribute](Contributing)
+---
+
+[Script reference](/Qlab-Scripts/docs/Scripts/) · [Customize a preset](/Qlab-Scripts/docs/Recalls/#customize-a-preset) · [Troubleshooting](/Qlab-Scripts/docs/Recovery/) · [Compatibility](/Qlab-Scripts/docs/Compatibility/)

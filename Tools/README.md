@@ -121,9 +121,9 @@ O comportamento de 0.1.2 foi preservado: o executável é copiado para seu camin
 - Validação da 0.1.4 em 16/12/2026: aplicativo oficial abriu, sem erro de preferências, e reconheceu os 113 scripts da biblioteca existente. A biblioteca real não foi modificada.
 - Na cópia de teste com biblioteca, estado e preferências isolados: preparação com um script válido, um inválido e um Recall; relatório de revisão correto; filtros de severidade e categoria combinados; pesquisa por `-2741`; exportação filtrada verificada com os dois registros correspondentes; Reset Filters, alternância de Auto-scroll, Clear sem apagar logs em disco e persistência do filtro INFO desmarcado após reabrir.
 - Não foram validados nesta sessão: conteúdo da área de transferência de Copy Errors, exportação de todos os registros e comportamento de Auto-scroll durante uma compilação longa. Na 0.1.3 foram validados também Settings, branch/tag em Git de teste, confirmação de instalação, aplicação em biblioteca temporária e preview de Uninstall.
-- Tests/source-and-templates.sh verifica a seleção da origem e os templates por versão.
-- Tests/partial-compilation.sh: compila após falhas, preserva versões gerenciadas e legadas e instala somente scripts válidos.
-- Tests/settings-and-git.sh: repositório Git local isolado com redirecionamento de URL, distingue branch/tag com mesmo nome, filtra tag anotada, testa Recall opcional, recusa plano obsoleto, desinstala e restaura. O acesso ao GitHub real não foi validado neste ambiente.
+- .tests/apps/manager/source-and-templates.sh verifica a seleção da origem e os templates por versão.
+- .tests/apps/manager/partial-compilation.sh: compila após falhas, preserva versões gerenciadas e legadas e instala somente scripts válidos.
+- .tests/apps/manager/settings-and-git.sh: repositório Git local isolado com redirecionamento de URL, distingue branch/tag com mesmo nome, filtra tag anotada, testa Recall opcional, recusa plano obsoleto, desinstala e restaura. O acesso ao GitHub real não foi validado neste ambiente.
 - Workspace: QLab 5 em /Applications/QLab.app. O recurso continua experimental e não foi validado em uma workspace real. Bloqueia Show Mode e cues ativas, revalida identidade e código antes de escrever.
 - O instalador não atualiza automaticamente uma workspace ativa. A biblioteca compartilhada requer todas as versões de QLab fechadas para Uninstall ou Restore.
 - O manifesto registra caminho relativo e hashes da origem e do item instalado. Gerencia scripts compilados, fontes Recall, .app e r128x-cli. Templates e áudio auxiliar são copiados à parte e preservados em desinstalações.
@@ -137,7 +137,7 @@ O comportamento de 0.1.2 foi preservado: o executável é copiado para seu camin
 - QLab Advanced Scripts Manager.applescript — interface e operações de workspace.
 - ManagerBackend.sh — snapshots, compilação, manifesto, backups e transações.
 - Build.sh — recompila e assina a aplicação localmente.
-- Tests — testes automatizados com bibliotecas descartáveis.
+- .tests/apps/manager — testes automatizados com bibliotecas descartáveis.
 
 ### Run in separate process
 

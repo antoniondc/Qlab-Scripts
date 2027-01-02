@@ -1,7 +1,10 @@
 import {readFileSync,writeFileSync,readdirSync,mkdirSync,copyFileSync,existsSync,mkdtempSync} from 'node:fs'
 import {resolve,relative,dirname,basename,join} from 'node:path'
 const root=resolve(process.argv[2]||'../../Qlab-Scripts.wiki')
-const pages=new Map(), media=new Set()
+import {createHash} from 'node:crypto'
+const pages=new Map(), media=new Map()
+const digest=file=>createHash('sha256').update(readFileSync(file)).digest('hex')
+const known=new Map(readdirSync('public/images').map(name=>[digest(join('public/images',name)),name]))
 const names={'Installation and update':'Installation','Recovery and Troubleshooting':'Recovery','Recall Scripts':'Recalls','QLab Show-Logger':'Show-Logger','QLab Exchange':'Exchange','QLab Remote':'Remote'}
 for(const folder of ['','Scripts','Coding']){
  for(const file of readdirSync(join(root,folder))){
@@ -18,8 +21,10 @@ function link(file,url){
  const local=relative(root,resolve(root,dirname(file),decodeURIComponent(path)))
  const suffix=hash?'#'+hash:''
  if(local.startsWith('Imagens/')&&existsSync(join(root,local))){
-  media.add(local)
-  return '/Qlab-Scripts/wiki/'+local.normalize('NFC').split('/').map(encodeURIComponent).join('/')+suffix
+  const hash=digest(join(root,local))
+  const name=known.get(hash)||'review-'+hash.slice(0,16)+'.'+local.split('.').pop().toLowerCase()
+  media.set(local,name)
+  return '/Qlab-Scripts/images/'+name+suffix
  }
  const slug=pages.get(local)||pages.get('Scripts/'+basename(local))
  if(!slug)throw Error(file+' -> '+url)
@@ -46,10 +51,10 @@ for(const [file,slug] of pages){
 // Keep CMS-managed files intact. Review and merge the import separately.
 mkdirSync('.wiki-import',{recursive:true})
 const preview=mkdtempSync('.wiki-import/review-')
-mkdirSync(join(preview,'src/wiki'),{recursive:true})
-for(const [slug,md] of output)writeFileSync(join(preview,'src/wiki',slug+'.md'),md)
-for(const file of media){
- const dest=join(preview,'public/wiki',file.normalize('NFC'))
+mkdirSync(join(preview,'src/docs/en'),{recursive:true})
+for(const [slug,md] of output)writeFileSync(join(preview,'src/docs/en',slug+'.md'),md)
+for(const [file,name] of media){
+ const dest=join(preview,'public/images',name)
  mkdirSync(dirname(dest),{recursive:true})
  copyFileSync(join(root,file),dest)
 }

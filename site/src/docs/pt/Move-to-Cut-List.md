@@ -19,7 +19,7 @@ Mover cues para fora de uma ordem em execução e restaurá-los mais tarde.
 
 A cue se move para a lista de cortes com dados de restauração em suas Notas.
 
-![Move to Cut List in use](/Qlab-Scripts/wiki/Imagens/QLab%20GIFs/Gravacao-231010.gif)
+![Move to Cut List in use](/Qlab-Scripts/images/move-to-cut-list.gif)
 
 ## Como funciona
 

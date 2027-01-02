@@ -4,7 +4,7 @@ on:
     inputs:
       suites:
         type: string
-        default: '["remote","logger","exchange","utilities","compare"]'
+        default: '["manager","remote","logger","exchange","utilities","compare"]'
   workflow_dispatch:
 
 permissions:
@@ -24,12 +24,12 @@ jobs:
         uses: ./.github/actions/verified-cache
         with:
           group: shellcheck
-          key: shellcheck-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('.tests/dependencies.py') }}
+          key: shellcheck-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('.github/scripts/dependencies.py') }}
       - name: Install verified ShellCheck
-        run: python3 -B .tests/dependencies.py shellcheck
+        run: python3 -B .github/scripts/dependencies.py shellcheck
       - name: Check Python, Bash and JSON
         run: |
-          python3 .tests/quality.py portable
+          python3 .github/scripts/quality.py portable
           python3 -B .tests/test_dependencies.py
           python3 -B .tests/test_release.py
           python3 -B .tests/test_maintenance.py
@@ -46,27 +46,27 @@ jobs:
         with:
           python-version: '3.13'
       - name: Check Zsh, plists and translations
-        run: python3 .tests/quality.py macos
+        run: python3 .github/scripts/quality.py macos
       - name: Cache QLab 5 archives
         if: inputs.suites == '' || contains(inputs.suites, 'utilities') || contains(inputs.suites, 'remote')
         uses: ./.github/actions/verified-cache
         with:
           group: qlab5
-          key: qlab5-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('.tests/run_qlab_ci.py') }}
+          key: qlab5-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('.github/scripts/run_qlab_ci.py') }}
       - name: Cache media archives
         if: inputs.suites == '' || contains(inputs.suites, 'utilities') || contains(inputs.suites, 'remote')
         uses: ./.github/actions/verified-cache
         with:
           group: media
-          key: media-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('.tests/dependencies.py') }}
+          key: media-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('.github/scripts/dependencies.py') }}
       - name: Prepare QLab 5 dictionary and verified media tools
         if: inputs.suites == '' || contains(inputs.suites, 'utilities') || contains(inputs.suites, 'remote')
         id: native
         env:
           QLAB_RUNNER: ${{ runner.environment }}
         run: |
-          python3 -B .tests/prepare_qlab5.py
-          python3 -B .tests/dependencies.py media
+          python3 -B .github/scripts/prepare_qlab5.py
+          python3 -B .github/scripts/dependencies.py media
       - name: Build Waveform for the runner architecture
         if: inputs.suites == '' || contains(inputs.suites, 'remote')
         working-directory: Tools/QLabRemote
@@ -74,20 +74,23 @@ jobs:
           helper="QLab Remote.app/Contents/Helpers/Waveform"
           swiftc -O -target "$(uname -m)-apple-macosx13.0" Native/Waveform.swift -o "$helper"
           codesign --force -s - "$helper"
+      - name: Test Manager
+        if: inputs.suites == '' || contains(inputs.suites, 'manager')
+        run: bash .github/scripts/test_tools.sh manager
       - name: Test QLab Remote
         if: inputs.suites == '' || contains(inputs.suites, 'remote')
         env:
           QLAB_REMOTE_START_TIMEOUT: '45'
-        run: bash .tests/test_tools.sh remote
+        run: bash .github/scripts/test_tools.sh remote
       - name: Test QLab Logger
         if: inputs.suites == '' || contains(inputs.suites, 'logger')
-        run: bash .tests/test_tools.sh logger
+        run: bash .github/scripts/test_tools.sh logger
       - name: Test QLab Exchange
         if: inputs.suites == '' || contains(inputs.suites, 'exchange')
-        run: bash .tests/test_tools.sh exchange
+        run: bash .github/scripts/test_tools.sh exchange
       - name: Test Utilities and Recalls
         if: inputs.suites == '' || contains(inputs.suites, 'utilities')
-        run: bash .tests/test_tools.sh utilities
+        run: bash .github/scripts/test_tools.sh utilities
       - name: Test Compare
         if: inputs.suites == '' || contains(inputs.suites, 'compare')
-        run: bash .tests/test_tools.sh compare
+        run: bash .github/scripts/test_tools.sh compare

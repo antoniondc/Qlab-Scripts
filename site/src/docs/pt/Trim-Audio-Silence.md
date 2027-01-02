@@ -16,7 +16,7 @@ Limites do Trim cue usando a primeira faixa de áudio, sem reproduzir a mídia.
 
 Com o exemplo abaixo, o início pode avançar enquanto o fim permanece inalterado. O arquivo permanece intacto.
 
-![Trimming silence from an audio cue](/Qlab-Scripts/wiki/Imagens/QLab%20GIFs/trim%20audio.gif)
+![Trimming silence from an audio cue](/Qlab-Scripts/images/trim-audio-silence.gif)
 
 ## Como funciona
 

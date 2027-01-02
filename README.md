@@ -7,9 +7,9 @@
 
 ## Local source map
 
-[Inventory and migration review](Docs/Inventario.md) · [Bundle & organize](site/src/wiki/Bundle-organize.md) · [QLab Remote](Tools/QLabRemote/README.md)
+[Inventory and migration review](.docs/archive/inventory-2026-12-25.md) · [Bundle & organize](site/src/docs/en/Bundle-organize.md) · [QLab Remote](Tools/QLabRemote/README.md)
 
-Open [Manager 0.1.26](Tools/QLab%20Advanced%20Scripts%20Manager%20/QLab%20Advanced%20Scripts%20Manager%200.1.26.app) or [build from source](Tools/QLab%20Advanced%20Scripts%20Manager%20/Source). First setup downloads verified private copies of Python, FFmpeg and FFprobe. See the [pre-validation log](Docs/Registro-de-testes.md) for reported issues.
+Open [Manager 0.1.26](Tools/QLab%20Advanced%20Scripts%20Manager%20/QLab%20Advanced%20Scripts%20Manager%200.1.26.app) or [build from source](Tools/QLab%20Advanced%20Scripts%20Manager%20/Source). First setup downloads verified private copies of Python, FFmpeg and FFprobe. See the [pre-validation log](.docs/testing/test-history.md) for reported issues.
 
 ## Introduction
 

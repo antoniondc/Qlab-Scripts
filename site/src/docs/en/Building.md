@@ -1,17 +1,23 @@
-[Home](Home)  ›  [Guide index](Contents)
+---
+title: "Building"
+type: "developer"
+---
+
+[Home](/Qlab-Scripts/docs/Home/) › [Contents](/Qlab-Scripts/docs/Contents/) › Development
 
 # 🏗️ Build and test Manager
 
 Build Manager from the source directory below. Use a new output path. The interface requires the QLab 5 dictionary at `/Applications/QLab.app`.
 
-From the repository root, inspect `Build.sh` and run the relevant commands.
+The Manager directory name ends with a space. Keep it inside the quotes. From the repository root, inspect `Build.sh` and run the relevant commands.
 
 ```sh
-cd "Tools/QLab Advanced Scripts Manager 0.1.20/Source"
-bash Tests/settings-and-git.sh
-bash Tests/source-and-templates.sh
-bash Tests/partial-compilation.sh
-bash Build.sh
+cd "Tools/QLab Advanced Scripts Manager /Source"
+bash ../../../.tests/apps/manager/settings-and-git.sh
+bash ../../../.tests/apps/manager/source-and-templates.sh
+bash ../../../.tests/apps/manager/partial-compilation.sh
+bash ../../../.tests/apps/manager/workspace-versions.sh
+bash Build.sh "$(mktemp -d)/QLab Advanced Scripts Manager.app"
 ```
 
 | File | Responsibility |

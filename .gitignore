@@ -62,3 +62,4 @@ Thumbs.db
 
 # Local pnpm cache
 /.pnpm-store/
+/.obsidian

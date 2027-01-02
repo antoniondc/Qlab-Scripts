@@ -1,72 +1,79 @@
-[Home](Home)  ›  [Scripts](Scripts)
+---
+title: "Trim Audio Silence"
+type: script
+category: Cue
+status: in-review
+tags: [qlab, script, cue]
+---
+
+[Home](/Qlab-Scripts/docs/Home/) › [Scripts](/Qlab-Scripts/docs/Scripts/) › [Cue](/Qlab-Scripts/docs/Scripts/#cue)
 
 # 🎬 Trim Audio Silence
 
-Trims selected audio cues with adaptive or manual thresholds.
-
-`QLab 4` `QLab 5` · `v1.10.0` · [Unclassified](Compatibility)
-
-| Before you run | Setup |
-|---|---|
-| 🎯 Scope | Audio cues |
-| ▶️ Entry | [Trim Audio Silence](Recalls) · Edit only |
-| ⚙️ Separate Process (Recall) | false |
-| 📦 Requires | See the implementation table below for each QLab version. |
-
-## Before analysis
-
-Check the count of selected Audio and Video cues in the confirmation. Lower monitoring levels before proceeding. Cancel leaves the selection unprocessed.
+Trim cue boundaries using the first audio track, without playing the media.
 
 ## 🚀 Quick start
 
-1. Select a recording with a clean pause. Start with the adaptive threshold.
-2. Compare the waveform boundaries. Adjust start and end padding separately if consonants are lost.
+**Selection** — Selected Audio or Video cues with an audio track. Install FFmpeg on the Mac.
 
-> ⚠️ QLab 4 uses workspace analysis cues. QLab 5 uses FFmpeg. Check quiet tails and intentional silence.
+1. Duplicate a cue with a quiet lead-in.
+2. Trigger **Trim Audio Silence**, review the media count and confirm analysis.
+3. Compare start and end times.
 
+**Expected result**
+
+With the example below the start can move forward while the end stays unchanged. The file remains intact.
+
+![Trimming silence from an audio cue](/Qlab-Scripts/images/trim-audio-silence.gif)
+
+## How it works
+
+FFmpeg analyzes the media offline. Adaptive analysis estimates a threshold. Manual mode uses the configured thresholds and padding. Check quiet attacks and long tails by ear.
+
+## 🧪 Examples and configuration
+
+### Trim the start and keep the tail
+
+In a rehearsal workspace, [duplicate the Recall](/Qlab-Scripts/docs/Recalls/#customize-a-preset) **Trim Audio Silence**. In the **Script** tab, edit these settings above the library call. Remove the leading `--` from commented assignments and compile the copy.
+
+```applescript
+set AUTO_THRESHOLD to false
+set TRIM_START_ENABLED to true
+set TRIM_END_ENABLED to false
+set START_THRESHOLD_DB to -40
+set START_PAD_MS to 100
+```
+
+The test keeps up to 100 ms before the detected sound. To test the tail on a second copy, enable `TRIM_END_ENABLED` and set `END_THRESHOLD_DB` to −45 and `END_PAD_MS` to 2000.
+
+## 🔗 Recall
+
+**Execution mode** — Edit Mode only.
+
+Recall source · [Trim Audio Silence](https://github.com/antoniondc/Qlab-Scripts/blob/master/Scripts/Recall%20Script/Trim%20Audio%20Silence.applescript)
+
+## Troubleshooting
+
+**The start did not move.** Check whether the first audio track has leading silence below the threshold. Verify FFmpeg availability and the original trim range.
+
+## 🛠️ Source files and credits
 
 <details>
-<summary><strong>🔗 Recall settings · 1</strong></summary>
+<summary><strong>View source files, credits and installation paths</strong></summary>
 
-| Source | Policy | Explicit values |
+| Source | Platform | Installed file |
 |---|---|---|
-| [Trim Audio Silence](https://github.com/antoniondc/Qlab-Scripts/blob/master/Scripts/Recall%20Script/Trim%20Audio%20Silence.applescript) | Edit only | Library or script defaults |
+| [Trim Audio Silence](https://github.com/antoniondc/Qlab-Scripts/blob/master/Scripts/V4/Cue/Inspector/Time%20%26%20Loops/Trim%20Audio%20Silence.applescript) | QLab 4.7+ | `Cue/Inspector/Time & Loops/Trim Audio Silence.scpt` |
+| [Trim Audio Silence](https://github.com/antoniondc/Qlab-Scripts/blob/master/Scripts/V5/Cue/Inspector/Time%20%26%20Loops/Trim%20Audio%20Silence.applescript) | QLab 5 | `Cue/Inspector/Time & Loops/Trim Audio Silence.scpt` |
+
+Credits · Mic Pool (adapted by Antonio Nunes)
 
 </details>
 
-<details>
-<summary><strong>⚙️ Configuration</strong></summary>
+## Related scripts
 
-[Library defaults](Configuration) for shared keys. A script or Recall can override them. Check the preset above before editing.
+[QLab Time Loops Multi Toggle](/Qlab-Scripts/docs/QLab-Time-Loops-Multi-Toggle/) · [SPLIT selected Audio Cue at waveform cursor](/Qlab-Scripts/docs/SPLIT-selected-Audio-Cue-at-waveform-cursor/) · [U load nest of cues to waveform CURSOR](/Qlab-Scripts/docs/U-load-nest-of-cues-to-waveform-CURSOR/)
 
-| Key | Library value | Purpose |
-|---|---|---|
-| `AUTO_THRESHOLD` | `true` | Estimate silence boundaries automatically |
-| `TRIM_START_ENABLED` | `true` | Trim the leading edge |
-| `TRIM_END_ENABLED` | `true` | Trim the trailing edge |
-| `START_PAD_MS` | `1` | Keep this many milliseconds before detected audio |
-| `END_PAD_MS` | `50` | Keep this many milliseconds after detected audio |
-| `START_THRESHOLD_DB` | `-40` | Manual start detection level in dB |
-| `END_THRESHOLD_DB` | `-45` | Manual end detection level in dB |
+---
 
-</details>
-
-<details>
-<summary><strong>🛠️ Implementation and requirements</strong></summary>
-
-| Source | Version | Separate | Permissions | Dependencies |
-|---|---|---|---|---|
-| [QLab 4](https://github.com/antoniondc/Qlab-Scripts/blob/master/Scripts/V4/Cue/Inspector/Time%20%26%20Loops/Trim%20Audio%20Silence.applescript) | 1.10.0 | false | Automation (QLab) | Applescript Utilities.scpt 1.16.0+, Workspace cues DETECT and RMS, ffmpeg (video) |
-| [QLab 5](https://github.com/antoniondc/Qlab-Scripts/blob/master/Scripts/V5/Cue/Inspector/Time%20%26%20Loops/Trim%20Audio%20Silence.applescript) | 1.10.0 | false | Automation (QLab) | Applescript Utilities.scpt 1.16.0+, FFmpeg |
-
-Author credits · Mic Pool (adapted by Antonio Nunes)
-
-Installed file · `Cue/Inspector/Time & Loops/Trim Audio Silence.scpt`
-
-</details>
-
-## 🔗 Related
-
-[QLab Time & Loops Multi Toggle](QLab-Time-Loops-Multi-Toggle) · [SPLIT selected Audio Cue at waveform cursor](SPLIT-selected-Audio-Cue-at-waveform-cursor) · [U- load nest of cues to waveform CURSOR](U-load-nest-of-cues-to-waveform-CURSOR)
-
-[Running scripts](Running-Scripts) · [Configuration](Configuration) · [Troubleshooting](Troubleshooting) · [Contribute](Contributing)
+[Script reference](/Qlab-Scripts/docs/Scripts/) · [Customize a preset](/Qlab-Scripts/docs/Recalls/#customize-a-preset) · [Troubleshooting](/Qlab-Scripts/docs/Recovery/) · [Compatibility](/Qlab-Scripts/docs/Compatibility/)

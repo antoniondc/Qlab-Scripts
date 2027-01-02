@@ -1,69 +1,83 @@
-[Home](Home)  ›  [Scripts](Scripts)
+---
+title: "Renumber select cues"
+type: script
+category: Tools
+status: in-review
+tags: [qlab, script, tools]
+---
+
+[Home](/Qlab-Scripts/docs/Home/) › [Scripts](/Qlab-Scripts/docs/Scripts/) › [Tools](/Qlab-Scripts/docs/Scripts/#tools)
 
 # 🛠️ Renumber select cues
 
-Renumbers selected cues with configurable padding, prefixes and suffixes.
-
-`QLab 4` `QLab 5` · `v4.5.1` · [Unclassified](Compatibility)
-
-| Before you run | Setup |
-|---|---|
-| 🎯 Scope | Ordered selection |
-| ▶️ Entry | [Renumber Select Cues](Recalls) · Edit only |
-| ⚙️ Separate Process | false |
-| 📦 Requires | See the implementation table below for each QLab version. |
+Build a numbered sequence across the selection.
 
 ## 🚀 Quick start
 
-1. Select cues in the intended sequence. Choose an increment, prefix and suffix.
-2. Inspect the first and last numbers and check for collisions.
+**Selection** — Cues in the intended order. Start with ungrouped copies.
 
-> ⚠️ Update external OSC commands and scripts that refer to literal cue numbers.
+> [!WARNING]
+> Update external OSC commands and scripts that refer to literal cue numbers.
 
+1. Select three test cues.
+2. Run **Renumber Select Cues**.
+3. Choose a starting value of 10 and an increment of 10 with the settings below.
+
+**Expected result**
+
+The cue numbers read 10, 20 and 30 when no prefix or suffix is applied.
+
+![Renumber select cues in use](/Qlab-Scripts/images/renumber-selected-cues.gif)
+
+## How it works
+
+The script can write either cue numbers or cue names. Group suffixes change how children are numbered. Check external controls that refer to literal numbers.
+
+## 🧪 Examples and configuration
+
+### Leave room between cues
+
+In a rehearsal workspace, [duplicate the Recall](/Qlab-Scripts/docs/Recalls/#customize-a-preset) **Renumber Select Cues**. In the **Script** tab, edit these settings above the library call. Remove the leading `--` from commented assignments and compile the copy.
+
+```applescript
+set APPLY_TO to "q number"
+set DEFAULT_INCREMENT to 10
+set INCREMENT_POPUP to true
+set PREFIX_POPUP to false
+set SUFFIX_POPUP to false
+set USE_GROUP_SUFFIX to false
+```
+
+Insert a fourth cue between 10 and 20 and number it 15. If only labels should change, set `APPLY_TO` to `"q name"` in a separate copy.
+
+## 🔗 Recall
+
+**Execution mode** — Edit Mode only.
+
+Recall source · [Renumber Select Cues](https://github.com/antoniondc/Qlab-Scripts/blob/master/Scripts/Recall%20Script/Renumber%20Select%20Cues.applescript)
+
+## Troubleshooting
+
+**Names changed instead of numbers.** Check the destination property and restore the original labels from the rehearsal copy.
+
+## 🛠️ Source files and credits
 
 <details>
-<summary><strong>🔗 Recall settings · 1</strong></summary>
+<summary><strong>View source files, credits and installation paths</strong></summary>
 
-| Source | Policy | Explicit values |
+| Source | Platform | Installed file |
 |---|---|---|
-| [Renumber Select Cues](https://github.com/antoniondc/Qlab-Scripts/blob/master/Scripts/Recall%20Script/Renumber%20Select%20Cues.applescript) | Edit only | Library or script defaults |
+| [Renumber select cues](https://github.com/antoniondc/Qlab-Scripts/blob/master/Scripts/V4/Tools/Renumber%20select%20cues.applescript) | QLab 4 | `Tools/Renumber select cues.scpt` |
+| [Renumber select cues](https://github.com/antoniondc/Qlab-Scripts/blob/master/Scripts/V5/Tools/Renumber%20select%20cues.applescript) | QLab 5 | `Tools/Renumber select cues.scpt` |
+
+Credits · Antonio Nunes
 
 </details>
 
-<details>
-<summary><strong>⚙️ Configuration</strong></summary>
+## Related scripts
 
-[Library defaults](Configuration) for shared keys. A script or Recall can override them. Check the preset above before editing.
+[Add Section Heading](/Qlab-Scripts/docs/Add-Section-Heading/) · [Clean or Reset Cue Name](/Qlab-Scripts/docs/Clean-or-Reset-Cue-Name/) · [Create Line Check Cues](/Qlab-Scripts/docs/Create-Line-Check-Cues/) · [Move to Cut List](/Qlab-Scripts/docs/Move-to-Cut-List/) · [SET COLOR BY TYPE](/Qlab-Scripts/docs/SET-COLOR-BY-TYPE/) · [Sanitize Q Name](/Qlab-Scripts/docs/Sanitize-Q-Name/) · [Show Selection](/Qlab-Scripts/docs/Show-Selection/) · [Speaker Polarity Check](/Qlab-Scripts/docs/Speaker-Polarity-Check/)
 
-| Key | Library value | Purpose |
-|---|---|---|
-| `APPLY_TO` | `"q number"` | Cue field to modify |
-| `DEFAULT_INCREMENT` | `1` | Distance between successive numbers |
-| `PREFIX_POPUP` | `true` | Ask for leading text |
-| `SUFFIX_POPUP` | `false` | Ask for trailing text |
-| `INCREMENT_POPUP` | `false` | Ask for the numbering interval |
-| `USE_GROUP_SUFFIX` | `true` | Apply group suffix rules |
+---
 
-</details>
-
-<details>
-<summary><strong>🛠️ Implementation and requirements</strong></summary>
-
-| Source | Version | Separate | Permissions | Dependencies |
-|---|---|---|---|---|
-| [QLab 4](https://github.com/antoniondc/Qlab-Scripts/blob/master/Scripts/V4/Tools/Renumber%20select%20cues.applescript) | 4.5.1 | false | Automation (QLab) | Applescript Utilities.scpt 1.11.0+ |
-| [QLab 5](https://github.com/antoniondc/Qlab-Scripts/blob/master/Scripts/V5/Tools/Renumber%20select%20cues.applescript) | 4.5.1 | false | Automation (QLab) | Applescript Utilities.scpt 1.11.0+ |
-
-Author credits · Antonio Nunes
-
-Installed file · `Tools/Renumber select cues.scpt`
-
-Initializers · `initNamingConfig()`, `initRenumberConfig()`
-
-</details>
-
-## 🔗 Related
-
-[Add Section Heading](Add-Section-Heading) · [Clean or Reset Cue Name](Clean-or-Reset-Cue-Name) · [Create Line Check Cues](Create-Line-Check-Cues) · [Move to Cut List](Move-to-Cut-List) · [SET COLOR BY TYPE](SET-COLOR-BY-TYPE) · [Sanitize Q Name](Sanitize-Q-Name) · [Show Selection](Show-Selection) · [Speaker Polarity Check](Speaker-Polarity-Check)
-
-[Running scripts](Running-Scripts) · [Configuration](Configuration) · [Troubleshooting](Troubleshooting) · [Contribute](Contributing)
+[Script reference](/Qlab-Scripts/docs/Scripts/) · [Customize a preset](/Qlab-Scripts/docs/Recalls/#customize-a-preset) · [Troubleshooting](/Qlab-Scripts/docs/Recovery/) · [Compatibility](/Qlab-Scripts/docs/Compatibility/)

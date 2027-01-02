@@ -1,4 +1,9 @@
-[Home](Home)  ›  [Guide index](Contents)
+---
+title: "Configuration precedence"
+type: "developer"
+---
+
+[Home](/Qlab-Scripts/docs/Home/) › [Contents](/Qlab-Scripts/docs/Contents/) › Development
 
 # ⚙️ Configuration precedence
 
@@ -6,10 +11,16 @@ For keys using a shared initializer, the first applicable value wins.
 
 1. Explicit caller assignment, including `false`, `0` and `""`.
 2. A typed `WORKSPACE_DEFAULTS` entry with the matching workspace ID.
-3. The library fallback in [Default values](Defaults).
+3. The library fallback in [Applescript Utilities](/Qlab-Scripts/docs/Utilities/).
 
-Add Cue inherits `TARGET_LIST_NAME` from the workspace. The default `""` keeps the current list. Switch List Cue 1 through 7 explicitly set `""` to use the index.
+See [Create a Recall](/Qlab-Scripts/docs/Creating-a-Recall/) for a preset example.
 
-The optional developer profile has the form `{wsID, {{"LEVEL_POPUP", false}}}`. Supply the actual captured ID. An incompatible value can raise an error. A user-facing editor is [planned](Roadmap). There is no general Memo scan on each GO.
+## How Add Cue chooses a destination
 
-Keep configuration Notes distinct from script metadata and state such as the restoration fields used by [Move to Cut List](Move-to-Cut-List).
+In **Add Cue - Audio**, `--set TARGET_LIST_NAME to ""` is commented out. The Recall leaves the destination unset, so Utilities checks the workspace profile and falls back to `""` (the current list).
+
+If the workspace sets `TARGET_LIST_NAME` to `"Show"`, the unchanged Recall uses **Show**. Uncomment `set TARGET_LIST_NAME to ""` to force the current list. Without a workspace override, both cases use the current list.
+
+The optional developer profile has the form `{wsID, {{"LEVEL_POPUP", false}}}`. Supply the actual captured ID. An incompatible value can raise an error. There is no general Memo scan on each GO.
+
+Keep configuration Notes distinct from script metadata and state such as the restoration fields used by [Move to Cut List](/Qlab-Scripts/docs/Move-to-Cut-List/).

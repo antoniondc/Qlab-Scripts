@@ -13,10 +13,10 @@ if(!script||!input||!shortcut||!existsSync(input)){
  console.error('node tools/demo.mjs Add-Cue "/path/to/recording.mov" "7" "Add Cue - Fade Out"')
  process.exit(1)
 }
-const target='public/demos/'+slug
-mkdirSync('public/demos',{recursive:true})
+const target='public/images/demo-'+slug.toLowerCase()
+mkdirSync('public/images',{recursive:true})
 if(existsSync(target+'.gif'))throw Error('GIF already exists: '+target+'.gif')
-const tmp=mkdtempSync('public/demos/.convert-')
+const tmp=mkdtempSync('public/images/.convert-')
 try{
  const filter='fps=12,scale=min(960\\,iw):-2:flags=lanczos,split[a][b];[a]palettegen=stats_mode=diff[p];[b][p]paletteuse=dither=bayer'
  const result=spawnSync('ffmpeg',['-loglevel','error','-nostdin','-i',resolve(input),'-an','-filter_complex',filter,'-loop','0',tmp+'/out.gif'],{stdio:'inherit'})

@@ -18,7 +18,7 @@ Escolha uma cor para vários cues ou a lista de cues atual.
 
 As cues selecionadas partilham a cor escolhida. Os outros cues mantêm as suas etiquetas.
 
-![Set Color in use](/Qlab-Scripts/wiki/Imagens/Captura%20de%20Tela%202026-12-31%20%C3%A0s%2000.02.49.png)
+![Set Color in use](/Qlab-Scripts/images/set-color.png)
 
 ## Como funciona
 

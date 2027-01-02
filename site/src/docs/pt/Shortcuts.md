@@ -2,7 +2,7 @@
 
 # 🎹 Atalhos de teclado e gatilhos
 
-![Aba Triggers do QLab com Hotkey Trigger desativado](/Imagens/Screenshots/triggers.svg)
+![Aba Triggers do QLab com Hotkey Trigger desativado](/Qlab-Scripts/images/keyboard-triggers.svg)
 
 1. Selecione a Script Cue importada. No Inspector, abra Triggers, adicione um Keyboard Trigger ou Hotkey Trigger e registre uma combinação ainda não utilizada.
 2. Selecione outra cue que possa ser alterada com segurança. Em Edit Mode, pressione o atalho uma vez e confirme que apenas o alvo esperado mudou, uma única vez.

@@ -19,7 +19,7 @@ Medir o volume e aplicar um ajuste de ganho em posições de matriz selecionadas
 
 A correção de medição e ganho aparece em Notas para uma cue analisado com sucesso.
 
-![Level Normalize in use](/Qlab-Scripts/wiki/Imagens/QLab%20GIFs/Gravacao-230355.gif)
+![Level Normalize in use](/Qlab-Scripts/images/level-normalize.gif)
 
 ## Como funciona
 

@@ -1,41 +1,67 @@
-[Home](Home)  ›  [Scripts](Scripts)
+---
+title: "Label files in use"
+type: script
+category: Files
+status: in-review
+tags: [qlab, script, files]
+---
+
+[Home](/Qlab-Scripts/docs/Home/) › [Scripts](/Qlab-Scripts/docs/Scripts/) › [Files](/Qlab-Scripts/docs/Scripts/#files)
 
 # 📁 Label files in use
 
-Labels files referenced by the workspace in Finder.
-
-`QLab 4` · `v1.1.1` · [Unclassified](Compatibility)
-
-| Before you run | Setup |
-|---|---|
-| 🎯 Scope | Files referenced by the workspace |
-| ▶️ Entry | [Direct execution](Running-Scripts) |
-| ⚙️ Separate Process | true |
-| 📦 Requires | See the implementation table below for each QLab version. |
+Label referenced media in Finder from a QLab 4 workspace.
 
 ## 🚀 Quick start
 
-1. Open a QLab 4 project using disposable media.
-2. Run the script and inspect the file labels in Finder.
+**Selection** — Workspace Audio and Video files. Individual cue selection does not limit the operation.
 
-> ⚠️ This changes Finder metadata on the referenced files. Check shared media first.
+> [!WARNING]
+> This changes Finder metadata on the referenced files. Check shared media first.
 
+1. Open a test workspace containing copies of media.
+2. Run **Label files in use** from the QLab 4 library.
+3. Pick a color and check Finder.
+
+**Expected result**
+
+Accessible referenced Audio and Video files receive the chosen Finder label.
+
+## How it works
+
+The script sets each file’s Finder label index. The change is visible to other projects using the same file.
+
+## 🧪 Examples and configuration
+
+### Mark a test project’s media
+
+Choose **Green** and inspect a referenced recording and an unrelated file. Only the referenced file should change. **No color** clears the label and cannot recover its previous value.
+
+## 🔗 Recall
+
+Run the QLab 4 implementation directly. The suite does not include a Recall for this script.
+
+## Troubleshooting
+
+**A label did not change.** Verify the target exists, the volume is writable and Finder automation is allowed.
+
+## 🛠️ Source files and credits
 
 <details>
-<summary><strong>🛠️ Implementation and requirements</strong></summary>
+<summary><strong>View source files, credits and installation paths</strong></summary>
 
-| Source | Version | Separate | Permissions | Dependencies |
-|---|---|---|---|---|
-| [QLab 4](https://github.com/antoniondc/Qlab-Scripts/blob/master/Scripts/V4/Files/Label%20files%20in%20use.applescript) | 1.1.1 | true | Automation (QLab), Automation (Finder), Read/write access to project files | Applescript Utilities.scpt 1.11.0+ |
+| Source | Platform | Installed file |
+|---|---|---|
+| [Label files in use](https://github.com/antoniondc/Qlab-Scripts/blob/master/Scripts/V4/Files/Label%20files%20in%20use.applescript) | QLab 4 | `Files/Label files in use.scpt` |
 
-Author credits · Ben Smith
-
-Installed file · `Files/Label files in use.scpt`
+Credits · Ben Smith
 
 </details>
 
-## 🔗 Related
+## Related scripts
 
-[Bundle & organize](Bundle-organize) · [Import and export csv](Import-and-export-csv) · [Save New Version](Save-New-Version)
+[Bundle organize](/Qlab-Scripts/docs/Bundle-organize/) · [Import and export csv](/Qlab-Scripts/docs/Import-and-export-csv/) · [Save New Version](/Qlab-Scripts/docs/Save-New-Version/)
 
-[Running scripts](Running-Scripts) · [Configuration](Configuration) · [Troubleshooting](Troubleshooting) · [Contribute](Contributing)
+---
+
+[Script reference](/Qlab-Scripts/docs/Scripts/) · [Customize a preset](/Qlab-Scripts/docs/Recalls/#customize-a-preset) · [Troubleshooting](/Qlab-Scripts/docs/Recovery/) · [Compatibility](/Qlab-Scripts/docs/Compatibility/)

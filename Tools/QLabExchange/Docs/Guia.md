@@ -29,7 +29,7 @@ A base orienta a seleção de campos. Uma classe ausente pode conservar dados da
 
 Para reproduzir os testes, forneça três sessões próprias
 
-    PYTHONPATH=Engine python3 Tests/test_matrix.py "Base.cues" "Base.qlab4" "Base.qlab5"
+    PYTHONPATH=Engine python3 ../../.tests/apps/exchange/test_matrix.py "Base.cues" "Base.qlab4" "Base.qlab5"
 
 Exemplo de versão 3 usado no desenvolvimento: Captain Slog, Two-act play, do [QLab Cookbook](https://qlab.app/cookbook/captain-slog/). Os projetos de teste e as mídias não estão no pacote.
 

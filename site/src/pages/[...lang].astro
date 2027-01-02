@@ -1,19 +1,18 @@
 ---
-import Contents from '../Contents.astro'
-import Start from '../Start.astro'
-import Theme from '../Theme.astro'
-import Appearance from '../Appearance.astro'
-import Logo from '../Logo.astro'
+import Contents from '../components/Contents.astro'
+import Start from '../components/Start.astro'
+import Theme from '../components/Theme.astro'
+import Page from '../layouts/Page.astro'
+import Logo from '../components/Logo.astro'
 import '@fontsource-variable/manrope'
 import '@fontsource/ibm-plex-mono/400.css'
-import '../style.css'
 
 import {groups,repo,scripts} from '../catalog'
 import {ArrowUpRight,Search,ChevronDown,Monitor,Radio,ClipboardList,RefreshCw} from 'lucide-astro'
-import appsEN from '../apps.json'
-import homeEN from '../home.json'
-import settings from '../settings.json'
-import Languages from '../Languages.astro'
+import appsEN from '../data/apps.json'
+import homeEN from '../data/home.json'
+import settings from '../data/settings.json'
+import Languages from '../components/Languages.astro'
 import {homePT,appsPT} from '../portuguese'
 export function getStaticPaths(){return [{params:{lang:undefined}},{params:{lang:'pt'}}]}
 const pt=Astro.params.lang==='pt'
@@ -27,9 +26,7 @@ const apps=[
  [ClipboardList,'Show Logger','Show-Logger'],
  [RefreshCw,'QLab Exchange','Exchange']]
 ---
-<!doctype html>
-<html lang={pt?'pt-BR':'en'}><head><Appearance/><meta charset="utf-8"/><meta name="viewport" content="width=device-width"/><title>{home.title}</title></head>
-<body id="inicio">
+<Page {pt} title={home.title}>
 <Contents {pt}/>
 <header><div class="wrap bar">
 <Logo {base}/>
@@ -103,4 +100,4 @@ search.oninput=version.onchange=()=>update()
 more.addEventListener('click',()=>{limit+=9;update(false)})
 update(false)
 </script>
-</body></html>
+</Page>

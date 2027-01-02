@@ -19,7 +19,7 @@ Crie uma cue a partir da seleção atual. Use **Add Cue** para escolher o tipo o
 
 Com o destino padrão, as novas cues aparecem na lista atual. A maioria dos presets cria uma cue para cada cue selecionada. **Add Cue - Group** cria um Group com toda a seleção.
 
-![Creating a cue in QLab](/Qlab-Scripts/wiki/Imagens/QLab%20GIFs/Add%20Cue.gif)
+![Creating a cue in QLab](/Qlab-Scripts/images/add-cue.gif)
 
 ## Como funciona
 

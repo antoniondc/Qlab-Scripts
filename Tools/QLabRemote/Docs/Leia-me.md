@@ -163,7 +163,7 @@ O Remote usa o roteamento informado pelo patch para localizar os canais do fluxo
 
 ### Teste de interface
 
-No macOS, execute `swift Tests/TestLayout.swift` nesta pasta. O teste usa dados simulados no WebKit e verifica o botão Fechar, a rolagem, os grupos, os contadores, o ajuste do texto, a posição do seletor compacto e a leitura de volume.
+No macOS, execute `swift ../../.tests/apps/remote/TestLayout.swift` nesta pasta. O teste usa dados simulados no WebKit e verifica o botão Fechar, a rolagem, os grupos, os contadores, o ajuste do texto, a posição do seletor compacto e a leitura de volume.
 
 
 ### Carts e Set Level Delta

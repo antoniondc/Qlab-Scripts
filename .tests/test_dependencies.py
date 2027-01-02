@@ -1,11 +1,13 @@
 """Exercise cache hits, replacement and checksum failures without network access."""
+import sys
+from pathlib import Path
 import hashlib
 import os
-from pathlib import Path
 import tempfile
 import unittest
 from unittest.mock import patch
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / '.github/scripts'))
 from dependencies import download
 
 

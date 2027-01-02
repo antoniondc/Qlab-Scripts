@@ -23,11 +23,11 @@ Se usar o QLab 4 e o 5, repita a instalação para a outra versão. A biblioteca
 <details>
 <summary>Veja Overview, Settings e o plano de atualização</summary>
 
-![Manager Overview with library status and Install / Update](/Qlab-Scripts/wiki/Imagens/Manager%20print/EN/01-overview.png)
+![Manager Overview with library status and Install / Update](/Qlab-Scripts/images/manager-overview.png)
 
-![Manager settings for source, QLab version and Recalls](/Qlab-Scripts/wiki/Imagens/Manager%20print/EN/04-settings.png)
+![Manager settings for source, QLab version and Recalls](/Qlab-Scripts/images/manager-settings.png)
 
-![Manager update plan with proposed library changes](/Qlab-Scripts/wiki/Imagens/Manager%20print/EN/02-plano.png)
+![Manager update plan with proposed library changes](/Qlab-Scripts/images/manager-update-plan.png)
 
 </details>
 
@@ -78,7 +78,7 @@ Repita as [etapas de instalação](#instalar-a-biblioteca) com um plano novo. Co
 
 Se a revisão do workspace estiver indisponível, compare o código incorporado com o arquivo do Recall instalado e reaplique as configurações personalizadas manualmente. No QLab 4, confira **Run in separate process** no Inspector.
 
-![Workspace review of embedded Recalls](/Qlab-Scripts/wiki/Imagens/Manager%20print/EN/03-workspace.png)
+![Workspace review of embedded Recalls](/Qlab-Scripts/images/manager-workspace.png)
 
 ### Revisar presets existentes
 

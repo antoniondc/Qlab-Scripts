@@ -1,71 +1,84 @@
-[Home](Home)  ›  [Scripts](Scripts)
+---
+title: "Media player control"
+type: script
+category: Control
+status: in-review
+tags: [qlab, script, control]
+---
+
+[Home](/Qlab-Scripts/docs/Home/) › [Scripts](/Qlab-Scripts/docs/Scripts/) › [Control](/Qlab-Scripts/docs/Scripts/#control)
 
 # 🎛️ Media player control
 
-Controls playback in the selected media player.
-
-`QLab 4` `QLab 5` · `v2.6.1` · [Unclassified](Compatibility)
-
-| Before you run | Setup |
-|---|---|
-| 🎯 Scope | External player |
-| ▶️ Entry | [Universal QLab Media Controller](Recalls) |
-| ⚙️ Separate Process | false |
-| 📦 Requires | See the implementation table below for each QLab version. |
+Control an external player from a QLab Script Cue.
 
 ## 🚀 Quick start
 
-1. Choose the player in `USER_APP` and a supported action in `ACTION_TO_PERFORM`.
-2. Test pause on a stopped rehearsal playlist before trying a fade or playback.
+**Selection** — No cue selection. Open the intended player and verify its output device.
 
-> ⚠️ Volume ranges and available actions vary by player. Check the output device before playback.
+> [!WARNING]
+> Volume ranges and available actions vary by player. Check the output device before playback.
 
+1. Change the supplied Toggle action to Pause as shown below.
+2. Start a test track at a safe level.
+3. Trigger **Universal QLab Media Controller**.
+
+**Expected result**
+
+The selected player pauses. A second Pause should leave it paused.
+
+## How it works
+
+The Recall passes the player and action to a player-specific handler. Toggle depends on the current transport state. Menu names, volume ranges and available actions vary by player.
+
+## 🧪 Examples and configuration
+
+### Use a predictable pause command
+
+In a rehearsal workspace, [duplicate the Recall](/Qlab-Scripts/docs/Recalls/#customize-a-preset) **Universal QLab Media Controller**. In the **Script** tab, edit these settings above the library call. Remove the leading `--` from commented assignments and compile the copy.
+
+```applescript
+set USER_APP to "Spotify"
+set ACTION_TO_PERFORM to "pause"
+```
+
+Try the command both during playback and while paused. Use `"Toggle"` only when the same control should alternate between play and pause. For playlist actions, check `SPOTIFY_ARG` or `PLAYLIST_NAME`. Other player-specific options include `SHUFFLE_PLAYLIST`, `REPEAT_PLAYLIST`, `SET_VOLUME` and `ENABLE_EQ`. For TIDAL menu labels, check `SCRIPT_LANG`. The supplied preset also sets `USER_MODE` to `"complete"` and `FADE_TIME` to 30.
+
+## 🔗 Recall
+
+**Execution mode** — Workspace policy.
+
+Recall source · [Universal QLab Media Controller](https://github.com/antoniondc/Qlab-Scripts/blob/master/Scripts/Recall%20Script/Universal%20QLab%20Media%20Controller.applescript)
+
+Preset settings
+
+- `USER_APP` = `"Spotify"`
+- `USER_MODE` = `"complete"`
+- `ACTION_TO_PERFORM` = `"Toggle"`
+- `FADE_TIME` = `30`
+
+## Troubleshooting
+
+**The player does not respond.** Check the app name, the supported action and Automation permissions. Menu-driven controls may also need Accessibility access.
+
+## 🛠️ Source files and credits
 
 <details>
-<summary><strong>🔗 Recall settings · 1</strong></summary>
+<summary><strong>View source files, credits and installation paths</strong></summary>
 
-| Source | Policy | Explicit values |
+| Source | Platform | Installed file |
 |---|---|---|
-| [Universal QLab Media Controller](https://github.com/antoniondc/Qlab-Scripts/blob/master/Scripts/Recall%20Script/Universal%20QLab%20Media%20Controller.applescript) | Inherited | `USER_APP="Spotify", USER_MODE="complete", ACTION_TO_PERFORM="Toggle", FADE_TIME=30` |
+| [Media player control](https://github.com/antoniondc/Qlab-Scripts/blob/master/Scripts/V4/Control/Applications/Media%20player%20control.applescript) | QLab 4 | `Control/Applications/Media player control.scpt` |
+| [Media player control](https://github.com/antoniondc/Qlab-Scripts/blob/master/Scripts/V5/Control/Applications/Media%20player%20control.applescript) | QLab 5 | `Control/Applications/Media player control.scpt` |
+
+Credits · Antonio Nunes
 
 </details>
 
-<details>
-<summary><strong>⚙️ Configuration</strong></summary>
+## Related scripts
 
-[Library defaults](Configuration) for shared keys. A script or Recall can override them. Check the preset above before editing.
+[Record logic](/Qlab-Scripts/docs/Record-logic/) · [Show Mode](/Qlab-Scripts/docs/Show-Mode/)
 
-| Key | Library value | Purpose |
-|---|---|---|
-| `USER_APP` | `"None"` | Player to control |
-| `USER_MODE` | `"complete"` | Simple or complete control interface |
-| `ACTION_TO_PERFORM` | `"fadein"` | Player command such as play, pause or fadein |
-| `FADE_TIME` | `3` | Player fade duration |
-| `SPOTIFY_ARG` | `""` | Media URI, file or URL for the selected action |
-| `SEARCH_TERM` | `""` | Player search query |
-| `PLAYLIST_NAME` | `"My Top Rated"` | Playlist to open |
-| `ENABLE_EQ` | `false` | Enable player equalization where available |
-| `SHUFFLE_PLAYLIST` | `true` | Request shuffled playback |
-| `REPEAT_PLAYLIST` | `true` | Request playlist repeat |
-| `SET_VOLUME` | `0` | Player volume value |
-| `SCRIPT_LANG` | `"pt"` | Language for supported script prompts |
+---
 
-</details>
-
-<details>
-<summary><strong>🛠️ Implementation and requirements</strong></summary>
-
-| Source | Version | Separate | Permissions | Dependencies |
-|---|---|---|---|---|
-| [QLab 4](https://github.com/antoniondc/Qlab-Scripts/blob/master/Scripts/V4/Control/Applications/Media%20player%20control.applescript) | 2.6.1 | false | Automation (QLab), Automation (System Events), Accessibility, Automation (Spotify, TIDAL, VLC or Music) | Applescript Utilities.scpt 1.11.0+, Spotify, TIDAL, VLC or Music |
-| [QLab 5](https://github.com/antoniondc/Qlab-Scripts/blob/master/Scripts/V5/Control/Applications/Media%20player%20control.applescript) | 2.6.1 | false | Automation (QLab), Automation (System Events), Accessibility, Automation (Spotify, TIDAL, VLC or Music) | Applescript Utilities.scpt 1.11.0+, Spotify, TIDAL, VLC or Music |
-
-Author credits · Antonio Nunes
-
-Installed file · `Control/Applications/Media player control.scpt`
-
-Initializers · `initMediaConfig()`
-
-</details>
-
-[Running scripts](Running-Scripts) · [Configuration](Configuration) · [Troubleshooting](Troubleshooting) · [Contribute](Contributing)
+[Script reference](/Qlab-Scripts/docs/Scripts/) · [Customize a preset](/Qlab-Scripts/docs/Recalls/#customize-a-preset) · [Troubleshooting](/Qlab-Scripts/docs/Recovery/) · [Compatibility](/Qlab-Scripts/docs/Compatibility/)

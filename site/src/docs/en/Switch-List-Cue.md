@@ -1,73 +1,86 @@
-[Home](Home)  ›  [Scripts](Scripts)
+---
+title: "Switch List Cue"
+type: script
+category: View
+status: in-review
+tags: [qlab, script, view]
+---
+
+[Home](/Qlab-Scripts/docs/Home/) › [Scripts](/Qlab-Scripts/docs/Scripts/) › [View](/Qlab-Scripts/docs/Scripts/#view)
 
 # 👁️ Switch List Cue
 
-Switches to a cue list by name or index.
-
-`QLab 4` `QLab 5` · `v1.1.1` · [Unclassified](Compatibility)
-
-| Before you run | Setup |
-|---|---|
-| 🎯 Scope | Named or indexed list |
-| ▶️ Entry | [8 presets](Recalls) |
-| ⚙️ Separate Process | false |
-| 📦 Requires | See the implementation table below for each QLab version. |
+Activate a cue list by name or by its position in the workspace.
 
 ## 🚀 Quick start
 
-1. Choose **Switch List Cue 1** for the first list or configure a destination by name.
-2. Check the active list and playback position before pressing GO.
+**Selection** — A workspace with multiple lists. No cue selection is required.
 
-> ⚠️ Reordering lists changes indexed destinations. Prefer names for a stable show layout.
+> [!WARNING]
+> Reordering lists changes indexed destinations. Prefer names for a stable show layout.
 
+1. Note the first two list names.
+2. Trigger **Switch List Cue 2**.
+3. Confirm the highlighted list and playhead before GO.
+
+**Expected result**
+
+The second list becomes current if it exists.
+
+## How it works
+
+A nonempty list name takes precedence over the one-based index. Numbered Recalls clear the name. Reordering lists changes their destinations.
+
+## 🧪 Examples and configuration
+
+### Keep the destination stable after reordering
+
+In a rehearsal workspace, [duplicate the Recall](/Qlab-Scripts/docs/Recalls/#customize-a-preset) **Switch List Cue**. In the **Script** tab, edit these settings above the library call. Remove the leading `--` from commented assignments and compile the copy.
+
+```applescript
+set TARGET_LIST_NAME to "Act II"
+set PRESERVE_PLAYHEAD to false
+```
+
+Use **Switch List Cue** with a uniquely named **Act II** list. Move the list and test again. For index-based navigation, set `TARGET_LIST_NAME` to `""` and `USER_CUE_LIST_INDEX` to 2.
+
+## 🔗 Recall presets
+
+**Execution mode** — Workspace policy.
+
+| Recall | Action | Preset settings |
+| --- | --- | --- |
+| [Switch List Cue 1](https://github.com/antoniondc/Qlab-Scripts/blob/master/Scripts/Recall%20Script/Switch%20List%20Cue%201.applescript) | Open list 1. | `TARGET_LIST_NAME=""`<br>`USER_CUE_LIST_INDEX=1` |
+| [Switch List Cue 2](https://github.com/antoniondc/Qlab-Scripts/blob/master/Scripts/Recall%20Script/Switch%20List%20Cue%202.applescript) | Open list 2. | `TARGET_LIST_NAME=""`<br>`USER_CUE_LIST_INDEX=2` |
+| [Switch List Cue 3](https://github.com/antoniondc/Qlab-Scripts/blob/master/Scripts/Recall%20Script/Switch%20List%20Cue%203.applescript) | Open list 3. | `TARGET_LIST_NAME=""`<br>`USER_CUE_LIST_INDEX=3` |
+| [Switch List Cue 4](https://github.com/antoniondc/Qlab-Scripts/blob/master/Scripts/Recall%20Script/Switch%20List%20Cue%204.applescript) | Open list 4. | `TARGET_LIST_NAME=""`<br>`USER_CUE_LIST_INDEX=4` |
+| [Switch List Cue 5](https://github.com/antoniondc/Qlab-Scripts/blob/master/Scripts/Recall%20Script/Switch%20List%20Cue%205.applescript) | Open list 5. | `TARGET_LIST_NAME=""`<br>`USER_CUE_LIST_INDEX=5` |
+| [Switch List Cue 6](https://github.com/antoniondc/Qlab-Scripts/blob/master/Scripts/Recall%20Script/Switch%20List%20Cue%206.applescript) | Open list 6. | `TARGET_LIST_NAME=""`<br>`USER_CUE_LIST_INDEX=6` |
+| [Switch List Cue 7](https://github.com/antoniondc/Qlab-Scripts/blob/master/Scripts/Recall%20Script/Switch%20List%20Cue%207.applescript) | Open list 7. | `TARGET_LIST_NAME=""`<br>`USER_CUE_LIST_INDEX=7` |
+| [Switch List Cue](https://github.com/antoniondc/Qlab-Scripts/blob/master/Scripts/Recall%20Script/Switch%20List%20Cue.applescript) | Choose the destination by name or index. | No explicit overrides |
+
+## Troubleshooting
+
+**The wrong list opens.** Check duplicate names, the assigned index and the current list order.
+
+## 🛠️ Source files and credits
 
 <details>
-<summary><strong>🔗 Recall settings · 8</strong></summary>
+<summary><strong>View source files, credits and installation paths</strong></summary>
 
-| Source | Policy | Explicit values |
+| Source | Platform | Installed file |
 |---|---|---|
-| [Switch List Cue 1](https://github.com/antoniondc/Qlab-Scripts/blob/master/Scripts/Recall%20Script/Switch%20List%20Cue%201.applescript) | Inherited | `TARGET_LIST_NAME="", USER_CUE_LIST_INDEX=1` |
-| [Switch List Cue 2](https://github.com/antoniondc/Qlab-Scripts/blob/master/Scripts/Recall%20Script/Switch%20List%20Cue%202.applescript) | Inherited | `TARGET_LIST_NAME="", USER_CUE_LIST_INDEX=2` |
-| [Switch List Cue 3](https://github.com/antoniondc/Qlab-Scripts/blob/master/Scripts/Recall%20Script/Switch%20List%20Cue%203.applescript) | Inherited | `TARGET_LIST_NAME="", USER_CUE_LIST_INDEX=3` |
-| [Switch List Cue 4](https://github.com/antoniondc/Qlab-Scripts/blob/master/Scripts/Recall%20Script/Switch%20List%20Cue%204.applescript) | Inherited | `TARGET_LIST_NAME="", USER_CUE_LIST_INDEX=4` |
-| [Switch List Cue 5](https://github.com/antoniondc/Qlab-Scripts/blob/master/Scripts/Recall%20Script/Switch%20List%20Cue%205.applescript) | Inherited | `TARGET_LIST_NAME="", USER_CUE_LIST_INDEX=5` |
-| [Switch List Cue 6](https://github.com/antoniondc/Qlab-Scripts/blob/master/Scripts/Recall%20Script/Switch%20List%20Cue%206.applescript) | Inherited | `TARGET_LIST_NAME="", USER_CUE_LIST_INDEX=6` |
-| [Switch List Cue 7](https://github.com/antoniondc/Qlab-Scripts/blob/master/Scripts/Recall%20Script/Switch%20List%20Cue%207.applescript) | Inherited | `TARGET_LIST_NAME="", USER_CUE_LIST_INDEX=7` |
-| [Switch List Cue](https://github.com/antoniondc/Qlab-Scripts/blob/master/Scripts/Recall%20Script/Switch%20List%20Cue.applescript) | Inherited | Library or script defaults |
+| [Switch List Cue](https://github.com/antoniondc/Qlab-Scripts/blob/master/Scripts/V4/View/Switch%20List%20Cue.applescript) | QLab 4 | `View/Switch List Cue.scpt` |
+| [Switch List Cue](https://github.com/antoniondc/Qlab-Scripts/blob/master/Scripts/V5/View/Switch%20List%20Cue.applescript) | QLab 5 | `View/Switch List Cue.scpt` |
+
+Credits · Antonio Nunes
 
 </details>
 
-<details>
-<summary><strong>⚙️ Configuration</strong></summary>
+## Related scripts
 
-[Library defaults](Configuration) for shared keys. A script or Recall can override them. Check the preset above before editing.
+[Jump to End](/Qlab-Scripts/docs/Jump-to-End/) · [Navigate Cues](/Qlab-Scripts/docs/Navigate-Cues/) · [Show Mode](/Qlab-Scripts/docs/Show-Mode/) · [Undo Go](/Qlab-Scripts/docs/Undo-Go/)
 
-| Key | Library value | Purpose |
-|---|---|---|
-| `TARGET_LIST_NAME` | `""` | An empty name uses USER_CUE_LIST_INDEX. |
-| `USER_CUE_LIST_INDEX` | `1` | One-based list position |
-| `PRESERVE_PLAYHEAD` | `false` | Retain the playback position when switching |
+---
 
-</details>
-
-<details>
-<summary><strong>🛠️ Implementation and requirements</strong></summary>
-
-| Source | Version | Separate | Permissions | Dependencies |
-|---|---|---|---|---|
-| [QLab 4](https://github.com/antoniondc/Qlab-Scripts/blob/master/Scripts/V4/View/Switch%20List%20Cue.applescript) | 1.1.1 | false | Automation (QLab) | Applescript Utilities.scpt 1.11.0+ |
-| [QLab 5](https://github.com/antoniondc/Qlab-Scripts/blob/master/Scripts/V5/View/Switch%20List%20Cue.applescript) | 1.1.1 | false | Automation (QLab) | Applescript Utilities.scpt 1.11.0+ |
-
-Author credits · Antonio Nunes
-
-Installed file · `View/Switch List Cue.scpt`
-
-Initializers · `initCueConfig()`, `initCueListConfig()`
-
-</details>
-
-## 🔗 Related
-
-[Jump to End](Jump-to-End) · [Navigate Cues](Navigate-Cues) · [Show Mode](Show-Mode) · [Undo Go](Undo-Go)
-
-[Running scripts](Running-Scripts) · [Configuration](Configuration) · [Troubleshooting](Troubleshooting) · [Contribute](Contributing)
+[Script reference](/Qlab-Scripts/docs/Scripts/) · [Customize a preset](/Qlab-Scripts/docs/Recalls/#customize-a-preset) · [Troubleshooting](/Qlab-Scripts/docs/Recovery/) · [Compatibility](/Qlab-Scripts/docs/Compatibility/)

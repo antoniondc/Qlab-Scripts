@@ -18,7 +18,7 @@ Procurar cues por tipo, estado, cor, saída ou alvo compartilhado.
 
 A navegação identifica uma correspondência sem reproduzir a cue. Um playhead vinculado pode seguir a seleção.
 
-![Moving between cues with Navigate Cues](/Qlab-Scripts/wiki/Imagens/QLab%20GIFs/Navigate%20Cue.gif)
+![Moving between cues with Navigate Cues](/Qlab-Scripts/images/navigate-cues.gif)
 
 ## Como funciona
 

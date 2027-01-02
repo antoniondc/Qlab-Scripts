@@ -1,64 +1,77 @@
-[Home](Home)  ›  [Scripts](Scripts)
+---
+title: "Set Color"
+type: script
+category: Cue
+status: in-review
+tags: [qlab, script, cue]
+---
+
+[Home](/Qlab-Scripts/docs/Home/) › [Scripts](/Qlab-Scripts/docs/Scripts/) › [Cue](/Qlab-Scripts/docs/Scripts/#cue)
 
 # 🎬 Set Color
 
-Applies a selected color to cues or cue lists.
-
-`QLab 4` `QLab 5` · `v2.1.1` · [Unclassified](Compatibility)
-
-| Before you run | Setup |
-|---|---|
-| 🎯 Scope | Cues or a cue list |
-| ▶️ Entry | [Set color](Recalls) |
-| ⚙️ Separate Process | false |
-| 📦 Requires | See the implementation table below for each QLab version. |
+Choose a color for several cues or the current cue list.
 
 ## 🚀 Quick start
 
-1. Select the cues to label and run the color picker.
-2. Choose a color and verify the result in the list.
+**Selection** — Select cues to color them. With an empty selection the current list is the target.
 
-> ⚠️ Use `EXTENDED_COLORS` for the expanded palette. Check available colors on each QLab version.
+> [!WARNING]
+> Use `EXTENDED_COLORS` for the expanded palette. Check available colors on each QLab version.
 
+1. Select two rehearsal cues.
+2. Trigger **Set color**, choose a color and compare their labels.
+
+**Expected result**
+
+The selected cues share the chosen color. Other cues keep their labels.
+
+![Set Color in use](/Qlab-Scripts/images/set-color.png)
+
+## How it works
+
+The picker uses the palette supported by the current version. The empty-selection fallback can affect the list itself.
+
+## 🧪 Examples and configuration
+
+### Use the standard palette
+
+In a rehearsal workspace, [duplicate the Recall](/Qlab-Scripts/docs/Recalls/#customize-a-preset) **Set color**. In the **Script** tab, edit these settings above the library call. Remove the leading `--` from commented assignments and compile the copy.
+
+```applescript
+set EXTENDED_COLORS to false
+```
+
+Run the copy and choose a basic color. To test the expanded palette, set `EXTENDED_COLORS` to `true` and compare the choices on the playback Mac.
+
+## 🔗 Recall
+
+**Execution mode** — Edit Mode only.
+
+Recall source · [Set color](https://github.com/antoniondc/Qlab-Scripts/blob/master/Scripts/Recall%20Script/Set%20color.applescript)
+
+## Troubleshooting
+
+**The list changed color.** Check that the cues are selected when the Recall runs. Restore the list color with an empty selection.
+
+## 🛠️ Source files and credits
 
 <details>
-<summary><strong>🔗 Recall settings · 1</strong></summary>
+<summary><strong>View source files, credits and installation paths</strong></summary>
 
-| Source | Policy | Explicit values |
+| Source | Platform | Installed file |
 |---|---|---|
-| [Set color](https://github.com/antoniondc/Qlab-Scripts/blob/master/Scripts/Recall%20Script/Set%20color.applescript) | Inherited | Library or script defaults |
+| [Set Color](https://github.com/antoniondc/Qlab-Scripts/blob/master/Scripts/V4/Cue/Inspector/Basics/Set%20Color.applescript) | QLab 4 | `Cue/Inspector/Basics/Set Color.scpt` |
+| [Set Color](https://github.com/antoniondc/Qlab-Scripts/blob/master/Scripts/V5/Cue/Inspector/Basics/Set%20Color.applescript) | QLab 5 | `Cue/Inspector/Basics/Set Color.scpt` |
+
+Credits · Antonio Nunes
 
 </details>
 
-<details>
-<summary><strong>⚙️ Configuration</strong></summary>
+## Related scripts
 
-[Library defaults](Configuration) for shared keys. A script or Recall can override them. Check the preset above before editing.
+[QLab Multi Toggle](/Qlab-Scripts/docs/QLab-Multi-Toggle/) · [Re-Target Files](/Qlab-Scripts/docs/Re-Target-Files/) · [Reveal target audio file in finder](/Qlab-Scripts/docs/Reveal-target-audio-file-in-finder/) · [Skip Disarmed Cues](/Qlab-Scripts/docs/Skip-Disarmed-Cues/)
 
-| Key | Library value | Purpose |
-|---|---|---|
-| `EXTENDED_COLORS` | `true` | Include the extended palette |
+---
 
-</details>
-
-<details>
-<summary><strong>🛠️ Implementation and requirements</strong></summary>
-
-| Source | Version | Separate | Permissions | Dependencies |
-|---|---|---|---|---|
-| [QLab 4](https://github.com/antoniondc/Qlab-Scripts/blob/master/Scripts/V4/Cue/Inspector/Basics/Set%20Color.applescript) | 2.1.1 | false | Automation (QLab) | Applescript Utilities.scpt 1.11.0+ |
-| [QLab 5](https://github.com/antoniondc/Qlab-Scripts/blob/master/Scripts/V5/Cue/Inspector/Basics/Set%20Color.applescript) | 2.1.1 | false | Automation (QLab) | Applescript Utilities.scpt 1.11.0+ |
-
-Author credits · Antonio Nunes
-
-Installed file · `Cue/Inspector/Basics/Set Color.scpt`
-
-Initializers · `initColorConfig()`
-
-</details>
-
-## 🔗 Related
-
-[QLab Multi Toggle](QLab-Multi-Toggle) · [Re-Target Files](Re-Target-Files) · [Reveal target audio file in finder](Reveal-target-audio-file-in-finder) · [Skip Disarmed Cues](Skip-Disarmed-Cues)
-
-[Running scripts](Running-Scripts) · [Configuration](Configuration) · [Troubleshooting](Troubleshooting) · [Contribute](Contributing)
+[Script reference](/Qlab-Scripts/docs/Scripts/) · [Customize a preset](/Qlab-Scripts/docs/Recalls/#customize-a-preset) · [Troubleshooting](/Qlab-Scripts/docs/Recovery/) · [Compatibility](/Qlab-Scripts/docs/Compatibility/)

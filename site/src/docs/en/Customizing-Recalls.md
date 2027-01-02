@@ -14,7 +14,7 @@ set FADE_DURATION to 10
 3. Compile. Assign a unique [shortcut](Shortcuts), select a rehearsal Audio cue and trigger the copy. Inspect the resulting ten-second Fade.
 4. Keep the source in your fork or a separate backup. [Protect](Updates) the corresponding installed Recall before bulk replacement where appropriate.
 
-![QLab Script Inspector with a ten-second Fade preset compiled successfully](/Imagens/Screenshots/recall.svg)
+![QLab Script Inspector with a ten-second Fade preset compiled successfully](/Qlab-Scripts/images/recall-settings.svg)
 
 *This is a custom example. Compiling checks syntax. Test the result separately in a rehearsal workspace.*
 

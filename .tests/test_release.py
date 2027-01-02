@@ -1,16 +1,25 @@
+import sys
+from pathlib import Path
 import json
 import plistlib
 import os
-from pathlib import Path
 import tempfile
 import unittest
 from unittest.mock import patch
 import zipfile
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / '.github/scripts'))
 import release as r
 
 
 class ReleaseTests(unittest.TestCase):
+    def test_incremental_selection(self):
+        self.assertEqual(r.selection([".tests/apps/remote/test_engine.py"]), ([], ["remote"], False))
+        self.assertEqual(r.selection([".tests/applescript/Compare/test_compare.py"]), ([], ["compare"], False))
+        self.assertEqual(r.selection([".tests/test_release.py"]), ([], [], False))
+        self.assertEqual(r.selection(["Tools/QLabLogger/Engine/logger.py"]), (["logger"], ["logger"], False))
+        self.assertEqual(r.selection(["Scripts/V5/example.applescript"]), ([], ["utilities", "compare"], True))
+
     def test_versions(self):
         for messages, expected in [
             (["docs: help", "ci: checks"], None),

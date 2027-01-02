@@ -1,66 +1,83 @@
-[Home](Home)  ›  [Scripts](Scripts)
+---
+title: "Level Normalize"
+type: script
+category: Cue
+status: in-review
+tags: [qlab, script, cue]
+---
+
+[Home](/Qlab-Scripts/docs/Home/) › [Scripts](/Qlab-Scripts/docs/Scripts/) › [Cue](/Qlab-Scripts/docs/Scripts/#cue)
 
 # 🎬 Level Normalize
 
-Measures loudness and adjusts selected audio cues to a reference LUFS level.
-
-`QLab 4.7+` `QLab 5` · `v2024.8.0` · [Unclassified](Compatibility)
-
-| Before you run | Setup |
-|---|---|
-| 🎯 Scope | Audio cues with measurable media |
-| ▶️ Entry | [Level normalization](Recalls) · Edit only |
-| ⚙️ Separate Process | false |
-| 📦 Requires | See the implementation table below for each QLab version. |
-
-## Analysis files
-
-The cue keeps its original file target. When audio requires decoding, enable `AUTO_CONVERT_AUDIO` to retain a WAV in the project audio folder for analysis. The measured gain is applied to the original cue. The measurement line in Notes uses `LUFS:: -20,0 / Adjust:: -4,0`. Decimal formatting follows the Mac locale.
+Measure loudness and apply a gain adjustment to selected matrix positions.
 
 ## 🚀 Quick start
 
-1. Choose a reference in `REFERENCE_LEVEL` and select one cue with known loudness.
-2. Inspect the LUFS and adjustment in Notes, then verify the master level before playback.
+**Selection** — Audio cues in QLab 4. QLab 5 also supports Video cues with measurable audio.
 
-> ⚠️ The script calls `/usr/local/bin/r128x-cli`. Manager currently copies the tool inside the library. Check availability separately. Preserve existing Notes before measuring.
+> [!WARNING]
+> Mute outputs before applying gain. Check headroom and the selected matrix positions before listening.
 
+1. Mute outputs.
+2. Select a short test cue and trigger **Level normalization** with the settings below.
+3. Inspect Notes and the audio matrix.
+
+**Expected result**
+
+The measurement and gain correction appear in Notes for a successfully analyzed cue.
+
+![Level Normalize in use](/Qlab-Scripts/images/level-normalize.gif)
+
+## How it works
+
+Audio measurement calls `/usr/local/bin/r128x-cli`. Check that exact path. QLab 5 uses FFmpeg for video analysis. Analysis may require a decoded WAV. The implementation reads `AUTO_CONVERT_AUDIO` for conversion. The supplied Recall exposes the reference level and matrix positions. Check the original target and leave headroom for peaks.
+
+## 🧪 Examples and configuration
+
+### Normalize a stereo cue to −24 LUFS
+
+In a rehearsal workspace, [duplicate the Recall](/Qlab-Scripts/docs/Recalls/#customize-a-preset) **Level normalization**. In the **Script** tab, edit these settings above the library call. Remove the leading `--` from commented assignments and compile the copy.
+
+```applescript
+set REFERENCE_LEVEL to -24
+set LEVEL_MATRIX_LIST to {{1, 0}, {2, 0}}
+```
+
+For a measurement of −20 LUFS the correction is −4 dB. Inspect input rows 1 and 2 and compare the `LUFS::` and `Adjust::` entries. Decimal separators follow the Mac locale. In QLab 5, use `{{0, 0}}` to address the master instead. QLab 4 delegates gain changes to Set Level. Check the affected cells before a batch run.
+
+## 🔗 Recall
+
+**Execution mode** — Edit Mode only.
+
+Recall source · [Level normalization](https://github.com/antoniondc/Qlab-Scripts/blob/master/Scripts/Recall%20Script/Level%20normalization.applescript)
+
+Preset settings
+
+- `LEVEL_MATRIX_LIST` = `{{1, 0}, {2, 0}}`
+
+## Troubleshooting
+
+**No measurement appears.** Check the analysis executable, file access, audio stream and available signal. Silent material may have no usable measurement.
+
+## 🛠️ Source files and credits
 
 <details>
-<summary><strong>🔗 Recall settings · 1</strong></summary>
+<summary><strong>View source files, credits and installation paths</strong></summary>
 
-| Source | Policy | Explicit values |
+| Source | Platform | Installed file |
 |---|---|---|
-| [Level normalization](https://github.com/antoniondc/Qlab-Scripts/blob/master/Scripts/Recall%20Script/Level%20normalization.applescript) | Edit only | `LEVEL_MATRIX_LIST={{1, 0}, {2, 0}}` |
+| [Level Normalize](https://github.com/antoniondc/Qlab-Scripts/blob/master/Scripts/V4/Cue/Inspector/Audio%20Level/Level%20Normalize/Level%20Normalize.applescript) | QLab 4.7+ | `Cue/Inspector/Audio Level/Level Normalize/Level Normalize.scpt` |
+| [Level Normalize](https://github.com/antoniondc/Qlab-Scripts/blob/master/Scripts/V5/Cue/Inspector/Audio%20Level/Level%20Normalize/Level%20Normalize.applescript) | QLab 5 | `Cue/Inspector/Audio Level/Level Normalize/Level Normalize.scpt` |
+
+Credits · Mic Pool (refactored by Antonio)
 
 </details>
 
-<details>
-<summary><strong>⚙️ Configuration</strong></summary>
+## Related scripts
 
-[Library defaults](Configuration) for shared keys. A script or Recall can override them. Check the preset above before editing.
+[Set Level](/Qlab-Scripts/docs/Set-Level/) · [Media Convert](/Qlab-Scripts/docs/Media-Convert/)
 
-| Key | Library value | Purpose |
-|---|---|---|
-| `REFERENCE_LEVEL` | `-24` | Loudness target in LUFS |
-| `LEVEL_MATRIX_LIST` | `{{0, 0}}` | Matrix positions. {{0, 0}} addresses the master |
-| `AUTO_CONVERT_AUDIO` | `true` | Permit conversion of unsupported media |
+---
 
-</details>
-
-<details>
-<summary><strong>🛠️ Implementation and requirements</strong></summary>
-
-| Source | Version | Separate | Permissions | Dependencies |
-|---|---|---|---|---|
-| [QLab 4.7+](https://github.com/antoniondc/Qlab-Scripts/blob/master/Scripts/V4/Cue/Inspector/Audio%20Level/Level%20Normalize/Level%20Normalize.applescript) | 2024.8.0 | false | Automation (QLab) | Applescript Utilities.scpt 1.16.0+, Set Level.scpt, r128x-cli, MediaTools.py, Python 3 |
-| [QLab 5](https://github.com/antoniondc/Qlab-Scripts/blob/master/Scripts/V5/Cue/Inspector/Audio%20Level/Level%20Normalize/Level%20Normalize.applescript) | 2024.8.0 | false | Automation (QLab) | Applescript Utilities.scpt 1.16.0+, r128x-cli, FFmpeg (video), MediaTools.py, Python 3 |
-
-Author credits · Mic pool + Refatorado por Antonio
-
-Installed file · `Cue/Inspector/Audio Level/Level Normalize/Level Normalize.scpt`
-
-Initializers · `initAudioConfig()`, `initLevelConfig()`
-
-</details>
-
-[Running scripts](Running-Scripts) · [Configuration](Configuration) · [Troubleshooting](Troubleshooting) · [Contribute](Contributing)
+[Script reference](/Qlab-Scripts/docs/Scripts/) · [Customize a preset](/Qlab-Scripts/docs/Recalls/#customize-a-preset) · [Troubleshooting](/Qlab-Scripts/docs/Recovery/) · [Compatibility](/Qlab-Scripts/docs/Compatibility/)

@@ -1,51 +1,70 @@
-[Home](Home)  ›  [Scripts](Scripts)
+---
+title: "Save New Version"
+type: script
+category: Files
+status: in-review
+tags: [qlab, script, files]
+---
+
+[Home](/Qlab-Scripts/docs/Home/) › [Scripts](/Qlab-Scripts/docs/Scripts/) › [Files](/Qlab-Scripts/docs/Scripts/#files)
 
 # 📁 Save New Version
 
-Saves a new workspace version with an incremented version number.
-
-`QLab 4` `QLab 5` · `v3.0.1` · [Unclassified](Compatibility)
-
-| Before you run | Setup |
-|---|---|
-| 🎯 Scope | Saved workspace |
-| ▶️ Entry | [Save New Version](Recalls) · Edit only |
-| ⚙️ Separate Process | true |
-| 📦 Requires | See the implementation table below for each QLab version. |
+Save the workspace under a new versioned name.
 
 ## 🚀 Quick start
 
-1. Start with a versioned name such as `Show v1.0` and save pending edits.
-2. Choose the increment and enter a version note when prompted. Check the active document path.
+**Selection** — A saved workspace with a name such as **Show v1.0**. No cue selection is needed.
 
-> ⚠️ Confirm that the original version remains available before continuing edits.
+> [!WARNING]
+> Confirm that the original version remains available before continuing edits.
 
+1. Use a disposable copy.
+2. Save pending edits, run **Save New Version** and choose the minor increment.
+3. Enter **Dress** as the note.
+
+**Expected result**
+
+Look for **Show v1.1 - Dress** in the original folder. Verify which document is active before editing.
+
+## How it works
+
+The script separates the project name at a space followed by v, reads the major and minor numbers and adds the optional note after a spaced hyphen.
+
+## 🧪 Examples and configuration
+
+### Start a major revision
+
+From a fresh **Show v1.0** copy, choose the proposed major version and inspect the new filename in Finder. Keep the old version until the new workspace reopens successfully.
+
+## 🔗 Recall
+
+**Execution mode** — Edit Mode only.
+
+Recall source · [Save New Version](https://github.com/antoniondc/Qlab-Scripts/blob/master/Scripts/Recall%20Script/Save%20New%20Version.applescript)
+
+## Troubleshooting
+
+**The new version does not reopen.** Check Finder before retrying. The QLab 5 implementation explicitly appends `.qlab4` when reopening. Verify the saved file’s actual extension and open the correct copy manually.
+
+## 🛠️ Source files and credits
 
 <details>
-<summary><strong>🔗 Recall settings · 1</strong></summary>
+<summary><strong>View source files, credits and installation paths</strong></summary>
 
-| Source | Policy | Explicit values |
+| Source | Platform | Installed file |
 |---|---|---|
-| [Save New Version](https://github.com/antoniondc/Qlab-Scripts/blob/master/Scripts/Recall%20Script/Save%20New%20Version.applescript) | Edit only | Library or script defaults |
+| [Save New Version](https://github.com/antoniondc/Qlab-Scripts/blob/master/Scripts/V4/Files/Save%20New%20Version.applescript) | QLab 4 | `Files/Save New Version.scpt` |
+| [Save New Version](https://github.com/antoniondc/Qlab-Scripts/blob/master/Scripts/V5/Files/Save%20New%20Version.applescript) | QLab 5 | `Files/Save New Version.scpt` |
+
+Credits · Ben Smith
 
 </details>
 
-<details>
-<summary><strong>🛠️ Implementation and requirements</strong></summary>
+## Related scripts
 
-| Source | Version | Separate | Permissions | Dependencies |
-|---|---|---|---|---|
-| [QLab 4](https://github.com/antoniondc/Qlab-Scripts/blob/master/Scripts/V4/Files/Save%20New%20Version.applescript) | 3.0.1 | true | Automation (QLab), Automation (Finder), Read/write access to project files | Applescript Utilities.scpt 1.11.0+ |
-| [QLab 5](https://github.com/antoniondc/Qlab-Scripts/blob/master/Scripts/V5/Files/Save%20New%20Version.applescript) | 3.0.1 | true | Automation (QLab), Automation (Finder), Read/write access to project files | Applescript Utilities.scpt 1.11.0+ |
+[Bundle organize](/Qlab-Scripts/docs/Bundle-organize/) · [Import and export csv](/Qlab-Scripts/docs/Import-and-export-csv/) · [Label files in use](/Qlab-Scripts/docs/Label-files-in-use/)
 
-Author credits · Ben Smith
+---
 
-Installed file · `Files/Save New Version.scpt`
-
-</details>
-
-## 🔗 Related
-
-[Bundle & organize](Bundle-organize) · [Import and export csv](Import-and-export-csv) · [Label files in use](Label-files-in-use)
-
-[Running scripts](Running-Scripts) · [Configuration](Configuration) · [Troubleshooting](Troubleshooting) · [Contribute](Contributing)
+[Script reference](/Qlab-Scripts/docs/Scripts/) · [Customize a preset](/Qlab-Scripts/docs/Recalls/#customize-a-preset) · [Troubleshooting](/Qlab-Scripts/docs/Recovery/) · [Compatibility](/Qlab-Scripts/docs/Compatibility/)

@@ -19,7 +19,7 @@ Para o [Início rápido](/Qlab-Scripts/pt/docs/Quick-Start/), escolha **Default 
 2. Salve- o com um novo nome. Mantenha as saídas mudas enquanto verifica o patches, os alvos de mídia, os tipos de cue disponíveis e as ações workspace- open.
 3. Procurar **Add Cue - Fade Out** e verifique o gatilho antes de atribuir outro. Teste [routing templates](/Qlab-Scripts/pt/docs/Apply-Cue-Template/) separadamente.
 
-![Cue lists and Recall Script Cues in a QLab template](/Qlab-Scripts/wiki/Imagens/Guia%20Recall/EN/01-cue-lists.png)
+![Cue lists and Recall Script Cues in a QLab template](/Qlab-Scripts/images/recall-cue-lists.png)
 
 <details>
 <summary>Onde o Manager encontra e instala modelos</summary>
@@ -32,7 +32,7 @@ O destino é `~/Library/Application Support/QLab/Templates/`. QLab 4 arquivos re
 
 ## Atalhos de teclado e gatilhos
 
-![Add Cue - Fade Out with Control + Option + F assigned in Triggers](/Qlab-Scripts/wiki/Imagens/DEMO/06-hotkey.png)
+![Add Cue - Fade Out with Control + Option + F assigned in Triggers](/Qlab-Scripts/images/quick-start-hotkey.png)
 
 1. Selecione **Add Cue - Fade Out**. Abra **Triggers** no Inspector. Se um hotkey já estiver atribuído, note- o. Caso contrário, ative **Hotkey Trigger** e gravar uma combinação não utilizada.
 2. Selecione um teste cue de áudio como **DEMO**. Em Edit Mode, pressione o atalho uma vez e aceite seis segundos. Verifique se exatamente um Fade aparece e alvos **DEMO**.

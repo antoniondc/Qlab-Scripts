@@ -1,15 +1,73 @@
-[Home](Home)  ›  [Guide index](Contents)
+---
+title: "Quick Start"
+type: guide
+status: in-review
+---
+[Home](/Qlab-Scripts/docs/Home/) › [All guides](/Qlab-Scripts/docs/Contents/)
 
-# 🚀 Your first Fade
+# 🚀 Quick Start
 
-**Goal** · Create a Fade without starting the audio. Use a saved rehearsal workspace and an Audio cue with a file target.
+Create a six-second Fade Out without starting playback.
 
-1. Check that the **Add Cue - Fade Out** Script Cue has a [keyboard shortcut](Shortcuts). If you haven’t imported it yet, return to the [import step](Import).
-2. In Edit Mode, select the **Audio** cue. Trigger the shortcut while the audio remains selected.
-3. Inspect the new Fade. Its target should be the selected audio. Check six seconds, absolute mode, master −120 dB and **Stop target when done**.
+You’ll need the [installed library](/Qlab-Scripts/docs/Installation/) and a [keyboard shortcut](/Qlab-Scripts/docs/Templates/#keyboard-shortcuts-and-triggers) for **Add Cue - Fade Out**. If the Recall is missing, [import it first](/Qlab-Scripts/docs/Installation/#embedded-recalls-in-qlab).
 
-![QLab Curve tab with six seconds and Stop target when done enabled](/Imagens/Screenshots/curve.svg)
+## 1. Select an Audio cue
 
-*This six-second example was configured manually. The test audio is unassigned. Check the master value separately in Levels.*
+In a rehearsal workspace, switch to **Edit Mode**. Select one Audio cue with a file attached. We’ll call it **DEMO**. You can keep your own cue name.
 
-If the Fade points elsewhere, check the selection and [target resolution](Add-Cue). If no cue appears, check [Edit Mode](Execution-Modes) and the installed library.
+![DEMO selected in Time & Loops with the Recall above it](/Qlab-Scripts/images/quick-start-demo.png)
+
+## 2. Trigger the Recall
+
+Keep **DEMO** selected. Press your **Add Cue - Fade Out** shortcut and accept **6 seconds** in the dialog.
+
+You should see one new Fade cue. The audio stays stopped.
+
+## 3. Check the result
+
+Select the new Fade. In the Inspector, confirm that it targets **DEMO** before you try playback.
+
+| Setting | What to check |
+|---|---|
+| **Basics** | Target **DEMO** · Duration **6 seconds** |
+| **Fade mode and levels** | Choose **Absolute** for a fixed destination of **−120 dB** on the master. |
+| **Curve** | **Stop target when done** is enabled. |
+
+![Inspecting a manually configured Fade in Basics, Levels and Curve](/Qlab-Scripts/images/quick-start-check-fade.gif)
+
+[Basics](/Qlab-Scripts/images/quick-start-target.png) · [Levels](/Qlab-Scripts/images/quick-start-levels.png) · [Curve](/Qlab-Scripts/images/quick-start-fade-curve.png)
+
+*This reference Fade was set up manually. The Levels screenshot shows the fader at its minimum (−INF). The Recall requests −120 dB.*
+
+<details>
+<summary>Watch Add Cue create several cue types</summary>
+
+The recording uses an Audio cue called **Demo**. Look for **FadeOut and Stop**. The other cues come from separate presets.
+
+![Add Cue presets creating several cues from Demo, including FadeOut and Stop](/Qlab-Scripts/images/add-cue.gif)
+
+</details>
+
+## 🧪 Make it your own
+
+Want a slower fade? Duplicate the Recall and open the copy’s **Script** tab. Replace the six-second setting with this line.
+
+```applescript
+set FADE_DURATION to 10
+```
+
+![Changing FADE_DURATION from 6 to 10 in the Script tab](/Qlab-Scripts/images/quick-start-change-duration.gif)
+
+Compile the copy, give it a different shortcut and try it on **DEMO**. The new shortcut should suggest **10 seconds**.
+
+[Learn how to customize a preset →](/Qlab-Scripts/docs/Recalls/#customize-a-preset)
+
+## Where to go next
+
+| I want to… | Explore |
+|---|---|
+| Create other cue types | [Add Cue](/Qlab-Scripts/docs/Add-Cue/) |
+| Adjust audio levels | [Set Level](/Qlab-Scripts/docs/Set-Level/) |
+| Organize a scene | [Add Section Heading](/Qlab-Scripts/docs/Add-Section-Heading/) |
+| Work faster | [Keyboard shortcuts](/Qlab-Scripts/docs/Templates/#keyboard-shortcuts-and-triggers) |
+| Find another task | [Browse all scripts](/Qlab-Scripts/docs/Scripts/) |

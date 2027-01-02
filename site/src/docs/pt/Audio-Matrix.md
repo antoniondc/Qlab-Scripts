@@ -4,7 +4,7 @@
 
 Para ajustar um nível, informe uma posição e um valor. Os presets padrão de Fade usam `{{0, 0}}` para o ganho do master. Uma lista de pares permite alterar várias posições. Confira o patch e as dimensões da matriz antes de aplicar as mudanças.
 
-![Aba Audio Levels com o master e os faders de entrada numerados](/Imagens/Screenshots/levels.svg)
+![Aba Audio Levels com o master e os faders de entrada numerados](/Qlab-Scripts/images/audio-levels.svg)
 
 *A cue de teste está sem mídia e serve apenas para ilustrar os controles. Confira o número real de canais depois de vincular o arquivo.*
 

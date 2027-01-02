@@ -19,7 +19,7 @@ Alterar braços, bandeira ou estados de carga automática em uma seleção ou re
 
 Ambos as cues estão marcados na primeira passagem e liberados na segunda.
 
-![Running Multi Toggle on a cue list](/Qlab-Scripts/wiki/Imagens/QLab%20GIFs/QLab%20Multi%20Toggle.gif)
+![Running Multi Toggle on a cue list](/Qlab-Scripts/images/qlab-multi-toggle.gif)
 
 ## Como funciona
 

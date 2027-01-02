@@ -8,10 +8,10 @@ O nome do diretório Manager termina com um espaço. Mantenha- o dentro das aspa
 
 ```sh
 cd "Tools/QLab Advanced Scripts Manager /Source"
-bash Tests/settings-and-git.sh
-bash Tests/source-and-templates.sh
-bash Tests/partial-compilation.sh
-bash Tests/workspace-versions.sh
+bash ../../../.tests/apps/manager/settings-and-git.sh
+bash ../../../.tests/apps/manager/source-and-templates.sh
+bash ../../../.tests/apps/manager/partial-compilation.sh
+bash ../../../.tests/apps/manager/workspace-versions.sh
 bash Build.sh "$(mktemp -d)/QLab Advanced Scripts Manager.app"
 ```
 

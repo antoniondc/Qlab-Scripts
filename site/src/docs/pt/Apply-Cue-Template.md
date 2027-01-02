@@ -19,7 +19,7 @@ Copie um modelo de roteamento para vários cues enquanto controla quais níveis 
 
 A matriz de destino reflete o modo de roteamento selecionado. Verifique as atribuições master e saída antes da reprodução.
 
-![Applying a template to a selected cue](/Qlab-Scripts/wiki/Imagens/QLab%20GIFs/Apply%20template.gif)
+![Applying a template to a selected cue](/Qlab-Scripts/images/apply-cue-template.gif)
 
 ## Como funciona
 

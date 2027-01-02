@@ -1,65 +1,79 @@
-[Home](Home)  ›  [Scripts](Scripts)
+---
+title: "QLab Time & Loops Multi Toggle"
+type: script
+category: Cue
+status: in-review
+tags: [qlab, script, cue]
+---
+
+[Home](/Qlab-Scripts/docs/Home/) › [Scripts](/Qlab-Scripts/docs/Scripts/) › [Cue](/Qlab-Scripts/docs/Scripts/#cue)
 
 # 🎬 QLab Time & Loops Multi Toggle
 
-Adjusts timing, loops, playback rate and pitch for selected cues.
-
-`QLab 4` `QLab 5` · `v1.4.1` · [Unclassified](Compatibility)
-
-| Before you run | Setup |
-|---|---|
-| 🎯 Scope | Time-capable cues |
-| ▶️ Entry | [QLab Time & Loops Multi Toggle](Recalls) |
-| ⚙️ Separate Process | false |
-| 📦 Requires | See the implementation table below for each QLab version. |
+Change loop, rate or pitch settings across multiple cues.
 
 ## 🚀 Quick start
 
-1. Select two short audio cues. Choose one timing or loop property.
-2. Inspect the Time & Loops tab for both cues before testing playback.
+**Selection** — Select cues that expose the requested property, such as two short Audio cues.
 
-> ⚠️ Check infinite loops, rate and pitch preservation independently. Have a stop action ready.
+> [!WARNING]
+> Check infinite loops, rate and pitch preservation independently. Have a stop action ready.
 
+1. Use the two-play setup below.
+2. Trigger **QLab Time & Loops Multi Toggle**.
+3. Inspect both cues in Time & Loops.
+
+**Expected result**
+
+Both cues have infinite looping disabled and a play count of two.
+
+## How it works
+
+Absolute mode writes the requested value. Relative mode toggles infinite looping for the loop action. For rate it multiplies the current rate by 1.25 and rounds to two decimal places.
+
+## 🧪 Examples and configuration
+
+### Set a finite play count
+
+In a rehearsal workspace, [duplicate the Recall](/Qlab-Scripts/docs/Recalls/#customize-a-preset) **QLab Time & Loops Multi Toggle**. In the **Script** tab, edit these settings above the library call. Remove the leading `--` from commented assignments and compile the copy.
+
+```applescript
+set CUE_PROPERTY to "loop"
+set RELATIVE_MODE to false
+set LOOP_INFINITE to false
+set PLAY_COUNT to 2
+```
+
+For a rate test, change `CUE_PROPERTY` to `"rate"`, keep relative mode off and set `RATE_VALUE` to `1.0`. Check pitch preservation separately before auditioning.
+
+## 🔗 Recall
+
+**Execution mode** — Workspace policy.
+
+Recall source · [QLab Time & Loops Multi Toggle](https://github.com/antoniondc/Qlab-Scripts/blob/master/Scripts/Recall%20Script/QLab%20Time%20%26%20Loops%20Multi%20Toggle.applescript)
+
+## Troubleshooting
+
+**The loop state flips each time.** Verify that `RELATIVE_MODE` is explicitly false. Keep a stop action ready for loop tests.
+
+## 🛠️ Source files and credits
 
 <details>
-<summary><strong>🔗 Recall settings · 1</strong></summary>
+<summary><strong>View source files, credits and installation paths</strong></summary>
 
-| Source | Policy | Explicit values |
+| Source | Platform | Installed file |
 |---|---|---|
-| [QLab Time & Loops Multi Toggle](https://github.com/antoniondc/Qlab-Scripts/blob/master/Scripts/Recall%20Script/QLab%20Time%20%26%20Loops%20Multi%20Toggle.applescript) | Inherited | Library or script defaults |
+| [QLab Time & Loops Multi Toggle](https://github.com/antoniondc/Qlab-Scripts/blob/master/Scripts/V4/Cue/Inspector/Time%20%26%20Loops/QLab%20Time%20%26%20Loops%20Multi%20Toggle.applescript) | QLab 4 | `Cue/Inspector/Time & Loops/QLab Time & Loops Multi Toggle.scpt` |
+| [QLab Time & Loops Multi Toggle](https://github.com/antoniondc/Qlab-Scripts/blob/master/Scripts/V5/Cue/Inspector/Time%20%26%20Loops/QLab%20Time%20%26%20Loops%20Multi%20Toggle.applescript) | QLab 5 | `Cue/Inspector/Time & Loops/QLab Time & Loops Multi Toggle.scpt` |
+
+Credits · Antonio Nunes
 
 </details>
 
-<details>
-<summary><strong>⚙️ Configuration</strong></summary>
+## Related scripts
 
-[Library defaults](Configuration) for shared keys. A script or Recall can override them. Check the preset above before editing.
+[SPLIT selected Audio Cue at waveform cursor](/Qlab-Scripts/docs/SPLIT-selected-Audio-Cue-at-waveform-cursor/) · [Trim Audio Silence](/Qlab-Scripts/docs/Trim-Audio-Silence/) · [U load nest of cues to waveform CURSOR](/Qlab-Scripts/docs/U-load-nest-of-cues-to-waveform-CURSOR/)
 
-| Key | Library value | Purpose |
-|---|---|---|
-| `RELATIVE_MODE` | `false` | Apply a change relative to existing values |
-| `CUE_PROPERTY` | `"armed"` | Select armed, flagged or autoload |
+---
 
-</details>
-
-<details>
-<summary><strong>🛠️ Implementation and requirements</strong></summary>
-
-| Source | Version | Separate | Permissions | Dependencies |
-|---|---|---|---|---|
-| [QLab 4](https://github.com/antoniondc/Qlab-Scripts/blob/master/Scripts/V4/Cue/Inspector/Time%20%26%20Loops/QLab%20Time%20%26%20Loops%20Multi%20Toggle.applescript) | 1.4.1 | false | Automation (QLab) | Applescript Utilities.scpt 1.11.0+ |
-| [QLab 5](https://github.com/antoniondc/Qlab-Scripts/blob/master/Scripts/V5/Cue/Inspector/Time%20%26%20Loops/QLab%20Time%20%26%20Loops%20Multi%20Toggle.applescript) | 1.4.1 | false | Automation (QLab) | Applescript Utilities.scpt 1.11.0+ |
-
-Author credits · Antonio Nunes
-
-Installed file · `Cue/Inspector/Time & Loops/QLab Time & Loops Multi Toggle.scpt`
-
-Initializers · `initLevelConfig()`, `initToggleConfig()`
-
-</details>
-
-## 🔗 Related
-
-[SPLIT selected Audio Cue at waveform cursor](SPLIT-selected-Audio-Cue-at-waveform-cursor) · [Trim Audio Silence](Trim-Audio-Silence) · [U- load nest of cues to waveform CURSOR](U-load-nest-of-cues-to-waveform-CURSOR)
-
-[Running scripts](Running-Scripts) · [Configuration](Configuration) · [Troubleshooting](Troubleshooting) · [Contribute](Contributing)
+[Script reference](/Qlab-Scripts/docs/Scripts/) · [Customize a preset](/Qlab-Scripts/docs/Recalls/#customize-a-preset) · [Troubleshooting](/Qlab-Scripts/docs/Recovery/) · [Compatibility](/Qlab-Scripts/docs/Compatibility/)

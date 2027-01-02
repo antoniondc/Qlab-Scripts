@@ -1,67 +1,79 @@
-[Home](Home)  ›  [Scripts](Scripts)
+---
+title: "Sanitize Q Name"
+type: script
+category: Tools
+status: in-review
+tags: [qlab, script, tools]
+---
+
+[Home](/Qlab-Scripts/docs/Home/) › [Scripts](/Qlab-Scripts/docs/Scripts/) › [Tools](/Qlab-Scripts/docs/Scripts/#tools)
 
 # 🛠️ Sanitize Q Name
 
-Removes unwanted file extensions from cue names and optionally renumbers cues.
-
-`QLab 4` `QLab 5` · `v2.4.1` · [Unclassified](Compatibility)
-
-| Before you run | Setup |
-|---|---|
-| 🎯 Scope | File-derived cue names |
-| ▶️ Entry | [Sanitize Q Name](Recalls) · Edit only |
-| ⚙️ Separate Process | true |
-| 📦 Requires | See the implementation table below for each QLab version. |
+Turn file-derived cue labels into readable names.
 
 ## 🚀 Quick start
 
-1. Select a sample such as `01_Rain.wav`. Check the extension list and normalization switches.
-2. Run the cleanup and compare spacing, case and numbering with the original.
+**Selection** — Cues with a display name. Start with a copy named **01_RAIN__LOOP.wav**.
 
-> ⚠️ Leave optional renumbering off when another system depends on cue numbers.
+> [!WARNING]
+> Leave optional renumbering off when another system depends on cue numbers.
 
+1. Apply the settings below and run **Sanitize Q Name**.
+2. Check the resulting name and number.
+
+**Expected result**
+
+The example becomes **Rain Loop** and retains its cue number.
+
+## How it works
+
+The script removes recognized trailing extensions and replaces underscores with spaces. The optional formatting pass capitalizes each word. A separate renumbering step can add prefixes and suffixes.
+
+## 🧪 Examples and configuration
+
+### Clean names without renumbering
+
+In a rehearsal workspace, [duplicate the Recall](/Qlab-Scripts/docs/Recalls/#customize-a-preset) **Sanitize Q Name**. In the **Script** tab, edit these settings above the library call. Remove the leading `--` from commented assignments and compile the copy.
+
+```applescript
+set FORBIDDEN_EXTENSIONS to {".wav", ".mp3", ".mp4"}
+set REMOVE_DOUBLE_SPACES to true
+set REMOVE_LEADING_NUMBERS to true
+set NORMALIZE_TO_LOWER to true
+set ADD_PREFIX_SUFFIX to false
+```
+
+To preserve capitalization such as **DJ**, set `NORMALIZE_TO_LOWER` to `false`. Keep `ADD_PREFIX_SUFFIX` off to skip the renumbering step. If enabled, `APPLY_TO` chooses `"q name"` or `"q number"`.
+
+## 🔗 Recall
+
+**Execution mode** — Edit Mode only.
+
+Recall source · [Sanitize Q Name](https://github.com/antoniondc/Qlab-Scripts/blob/master/Scripts/Recall%20Script/Sanitize%20Q%20Name.applescript)
+
+## Troubleshooting
+
+**An extension remains.** Check that the suffix includes its leading dot and occurs at the end of the display name.
+
+## 🛠️ Source files and credits
 
 <details>
-<summary><strong>🔗 Recall settings · 1</strong></summary>
+<summary><strong>View source files, credits and installation paths</strong></summary>
 
-| Source | Policy | Explicit values |
+| Source | Platform | Installed file |
 |---|---|---|
-| [Sanitize Q Name](https://github.com/antoniondc/Qlab-Scripts/blob/master/Scripts/Recall%20Script/Sanitize%20Q%20Name.applescript) | Edit only | Library or script defaults |
+| [Sanitize Q Name](https://github.com/antoniondc/Qlab-Scripts/blob/master/Scripts/V4/Tools/Sanitize%20Q%20Name.applescript) | QLab 4 | `Tools/Sanitize Q Name.scpt` |
+| [Sanitize Q Name](https://github.com/antoniondc/Qlab-Scripts/blob/master/Scripts/V5/Tools/Sanitize%20Q%20Name.applescript) | QLab 5 | `Tools/Sanitize Q Name.scpt` |
+
+Credits · Antonio Nunes / Based on Sam Schloegel's work
 
 </details>
 
-<details>
-<summary><strong>⚙️ Configuration</strong></summary>
+## Related scripts
 
-[Library defaults](Configuration) for shared keys. A script or Recall can override them. Check the preset above before editing.
+[Add Section Heading](/Qlab-Scripts/docs/Add-Section-Heading/) · [Clean or Reset Cue Name](/Qlab-Scripts/docs/Clean-or-Reset-Cue-Name/) · [Create Line Check Cues](/Qlab-Scripts/docs/Create-Line-Check-Cues/) · [Move to Cut List](/Qlab-Scripts/docs/Move-to-Cut-List/) · [Renumber select cues](/Qlab-Scripts/docs/Renumber-select-cues/) · [SET COLOR BY TYPE](/Qlab-Scripts/docs/SET-COLOR-BY-TYPE/) · [Show Selection](/Qlab-Scripts/docs/Show-Selection/) · [Speaker Polarity Check](/Qlab-Scripts/docs/Speaker-Polarity-Check/)
 
-| Key | Library value | Purpose |
-|---|---|---|
-| `FORBIDDEN_EXTENSIONS` | `{".aaf", ".mp4", ".mov"}` | Filename suffixes to strip |
-| `NORMALIZE_TO_LOWER` | `true` | Convert names to lowercase |
-| `REMOVE_DOUBLE_SPACES` | `true` | Collapse repeated spaces |
-| `REMOVE_LEADING_NUMBERS` | `true` | Strip numeric prefixes |
-| `ADD_PREFIX_SUFFIX` | `false` | Apply additional naming text |
-| `APPLY_TO` | `"q number"` | Cue field to modify |
+---
 
-</details>
-
-<details>
-<summary><strong>🛠️ Implementation and requirements</strong></summary>
-
-| Source | Version | Separate | Permissions | Dependencies |
-|---|---|---|---|---|
-| [QLab 4](https://github.com/antoniondc/Qlab-Scripts/blob/master/Scripts/V4/Tools/Sanitize%20Q%20Name.applescript) | 2.4.1 | true | Automation (QLab) | Applescript Utilities.scpt 1.11.0+, Renumber select cues.scpt (optional) |
-| [QLab 5](https://github.com/antoniondc/Qlab-Scripts/blob/master/Scripts/V5/Tools/Sanitize%20Q%20Name.applescript) | 2.4.1 | true | Automation (QLab) | Applescript Utilities.scpt 1.11.0+, Renumber select cues.scpt (optional) |
-
-Author credits · Antonio Nunes / Based on Sam Schloegel's work
-
-Installed file · `Tools/Sanitize Q Name.scpt`
-
-</details>
-
-## 🔗 Related
-
-[Add Section Heading](Add-Section-Heading) · [Clean or Reset Cue Name](Clean-or-Reset-Cue-Name) · [Create Line Check Cues](Create-Line-Check-Cues) · [Move to Cut List](Move-to-Cut-List) · [Renumber select cues](Renumber-select-cues) · [SET COLOR BY TYPE](SET-COLOR-BY-TYPE) · [Show Selection](Show-Selection) · [Speaker Polarity Check](Speaker-Polarity-Check)
-
-[Running scripts](Running-Scripts) · [Configuration](Configuration) · [Troubleshooting](Troubleshooting) · [Contribute](Contributing)
+[Script reference](/Qlab-Scripts/docs/Scripts/) · [Customize a preset](/Qlab-Scripts/docs/Recalls/#customize-a-preset) · [Troubleshooting](/Qlab-Scripts/docs/Recovery/) · [Compatibility](/Qlab-Scripts/docs/Compatibility/)

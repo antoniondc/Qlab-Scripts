@@ -51,7 +51,7 @@ O banco e os relatórios podem conter nomes, caminhos e notas. O operador gerenc
 
 ## Testes
 
-Execute `PYTHONPATH=Engine python3 -m unittest discover -s Tests` nesta pasta para simular eventos sem abrir o QLab. Para um teste de leitura de cinco segundos, use `python3 Engine/logger.py --seconds 5`. Referência técnica no [dicionário OSC do QLab 5](https://qlab.app/docs/v5/scripting/osc-dictionary-v5/).
+Execute `PYTHONPATH=Engine python3 -m unittest discover -s ../../.tests/apps/logger` nesta pasta para simular eventos sem abrir o QLab. Para um teste de leitura de cinco segundos, use `python3 Engine/logger.py --seconds 5`. Referência técnica no [dicionário OSC do QLab 5](https://qlab.app/docs/v5/scripting/osc-dictionary-v5/).
 
 ## Recalls e Workspace Open Cue no QLab 5
 

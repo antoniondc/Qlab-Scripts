@@ -16,10 +16,10 @@ jobs:
       - name: Inspect QLab templates for local references
         run: bash .githooks/pre-commit
       - name: Validate Utilities versions, script IDs and compatibility
-        run: python3 .tests/catalog.py inventory.json
+        run: python3 .github/scripts/catalog.py inventory.json
       - name: Check Recall targets and metadata
         run: |
-          cd Tools/Tests
+          cd .tests/applescript
           python3 -m unittest -v test_source_catalog.SourceCatalog.test_recall_identity_and_targets test_source_catalog.RecallHelp
       - uses: actions/upload-artifact@v6
         with:

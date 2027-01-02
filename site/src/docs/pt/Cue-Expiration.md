@@ -20,7 +20,7 @@ Monitor marcadas cues e teste avanço automático playhead em um workspace de en
 
 Os índices de atualização marcados cues em **EXP.CONFIG**. O modo diagnóstico observa a atividade sem mover o playhead. Verifique o status novamente após Stop.
 
-![Using Cue Expiration in a rehearsal workspace](/Qlab-Scripts/wiki/Imagens/QLab%20GIFs/Cue%20Expiration.gif)
+![Using Cue Expiration in a rehearsal workspace](/Qlab-Scripts/images/cue-expiration.gif)
 
 ## Como funciona
 
