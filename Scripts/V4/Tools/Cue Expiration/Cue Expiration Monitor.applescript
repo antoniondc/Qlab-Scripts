@@ -1,6 +1,7 @@
 use framework "Foundation"
 use scripting additions
 property SCRIPT_VERSION : "0.2.1"
+property SCRIPT_DESCRIPTION : "Tracks the playback position and detects when the target of a cue marked for expiration stops."
 on run argv
 	if (count argv) is not 4 then return "Use Update Cue Expiration."
 	set {wsKey, baseDir, token, engineMode} to argv

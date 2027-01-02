@@ -174,11 +174,6 @@
     "guide": "Reveal-target-audio-file-in-finder",
     "pt": "Mostre o arquivo da cue no Finder, seguindo um alvo intermediário se necessário."
   },
-  "Route cues to template": {
-    "group": "Cue",
-    "guide": "Route-cues-to-template",
-    "pt": "Nome antigo de Apply Cue Template. Prefira o script atual."
-  },
   "Sanitize Q Name": {
     "group": "Tools",
     "guide": "Sanitize-Q-Name",
