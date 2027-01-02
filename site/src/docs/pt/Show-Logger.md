@@ -5,7 +5,7 @@ Use o Show Logger para revisar ensaios, comparar a duração das cenas ou invest
 ## Gravar uma primeira sessão
 
 1. Salve o workspace no QLab 5. Ative o acesso OSC View no Mac local. O gravador se conecta a `127.0.0.1` pela porta TCP `53000`. Verifique se o Python 3.9 ou posterior está disponível.
-2. Na pasta `Tools/Show Logger` da cópia local do projeto, execute `Instalar.command`. Mantenha a pasta Scripts no lugar. Com o workspace em primeiro plano, execute `Configurar Workspace.command` uma vez. O instalador cria uma lista de cues **Show Logger** ou preserva a lista existente com esse nome.
+2. Na pasta `Tools/QLabLogger` da cópia local do projeto, execute `Instalar.command`. Mantenha a pasta Scripts no lugar. Com o workspace em primeiro plano, execute `Configurar Workspace.command` uma vez. O instalador cria uma lista de cues **Show Logger** ou preserva a lista existente com esse nome.
 3. Execute **Show Logger - Start**. Durante o ensaio, dispare uma cue conhecida e execute **Report**. Confira o GO e a atividade esperada da cue. Uma conexão ativa confirma apenas a comunicação.
 4. Execute **Marker** na mudança de cena. Use **Status** para atualizar o resumo da sessão. Execute **Stop** e aguarde os arquivos HTML e CSV de tempos na pasta **Show Logs** ao lado do projeto salvo.
 5. Abra o HTML. Replay começa em pausa. Pressione **K** para reproduzir e clique em **Sequence** para abrir **Timeline** e examinar os eventos.

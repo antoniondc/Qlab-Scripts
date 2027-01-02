@@ -20,8 +20,8 @@ nav,.github,.theme,.languages,.tabs,p,ol,ul,footer,small{color:var(--muted)}
 .prefs{margin-left:auto;gap:15px}
 .github{gap:4px;margin-left:16px}
 .languages{gap:0}
-.languages button,.theme{padding:7px 9px;border-radius:7px;font-size:13px}
-.languages [aria-pressed=true],.tabs [aria-pressed=true]{background:var(--active);color:var(--accent)}
+.languages a,.theme{padding:7px 9px;border-radius:7px;font-size:13px}
+.languages [aria-current=page],.tabs [aria-pressed=true]{background:var(--active);color:var(--accent)}
 .theme:hover,.tabs button:hover,.badge:hover,#more:hover{background:var(--surface);color:var(--accent)}
 .theme svg:first-child,[data-theme=dark] .theme svg:last-child,[hidden],html[lang=en] .doc[lang=pt],html[lang=pt-BR] .doc[lang=en]{display:none!important}
 [data-theme=dark] .theme svg:first-child{display:block!important}

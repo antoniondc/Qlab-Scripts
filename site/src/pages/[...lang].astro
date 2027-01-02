@@ -10,10 +10,17 @@ import '../style.css'
 
 import {groups,repo,scripts} from '../catalog'
 import {ArrowUpRight,Search,ChevronDown,Monitor,Radio,ClipboardList,RefreshCw} from 'lucide-astro'
-import appsCopy from '../apps.json'
-import home from '../home.json'
+import appsEN from '../apps.json'
+import homeEN from '../home.json'
 import settings from '../settings.json'
-const docs=import.meta.env.BASE_URL+"docs/"
+import Languages from '../Languages.astro'
+import {homePT,appsPT} from '../portuguese'
+export function getStaticPaths(){return [{params:{lang:undefined}},{params:{lang:'pt'}}]}
+const pt=Astro.params.lang==='pt'
+const home=pt?homePT:homeEN
+const appsCopy=pt?appsPT:appsEN
+const base=import.meta.env.BASE_URL+(pt?'pt/':'')
+const docs=base+'docs/'
 const apps=[
  [Monitor,'Scripts Manager','Manager'],
  [Radio,'QLab Remote','Remote'],
@@ -21,39 +28,39 @@ const apps=[
  [RefreshCw,'QLab Exchange','Exchange']]
 ---
 <!doctype html>
-<html lang="en"><head><Appearance/><meta charset="utf-8"/><meta name="viewport" content="width=device-width"/><title>{home.title}</title></head>
+<html lang={pt?'pt-BR':'en'}><head><Appearance/><meta charset="utf-8"/><meta name="viewport" content="width=device-width"/><title>{home.title}</title></head>
 <body id="inicio">
-<Contents/>
+<Contents {pt}/>
 <header><div class="wrap bar">
-<Logo/>
-<nav><a href={docs+"Contents/"}>Guides</a><a href="#start">Get started</a><a href={docs+"Scripts/"}>Scripts</a><a href="#apps">Apps</a><a href="#guia">Installation</a></nav>
-<div class="prefs"><Theme/></div>
+<Logo {base}/>
+<nav><a href="#guides">{pt?'Guias':'Guides'}</a><a href={docs+'Scripts/'}>Scripts</a></nav>
+<div class="prefs"><Languages {pt} /><Theme {pt}/></div>
 <a class="github" href={repo}>GitHub <ArrowUpRight size={17}/></a>
 </div></header>
 <main>
-<Start/>
+<Start {pt} {base}/>
 <section class="wrap section" id="scripts">
-<div class="heading"><h2>Script library <small id="count">{scripts.length}</small></h2>
-<div class="filters"><label><Search size={18}/><input type="search" placeholder="Search scripts..." aria-label="Search scripts"/></label>
-<select aria-label="QLab version"><option value="">All versions</option><option value="5">QLab 5</option><option value="4">QLab 4</option></select></div></div>
-<div class="tabs"><button data-group="" aria-pressed="true">All</button>
+<div class="heading"><h2>{pt?'Biblioteca de scripts':'Script library'} <small id="count">{scripts.length}</small></h2>
+<div class="filters"><label><Search size={18}/><input type="search" placeholder={pt?'Buscar scripts...':'Search scripts...'} aria-label={pt?'Buscar scripts':'Search scripts'}/></label>
+<select aria-label={pt?'Versão do QLab':'QLab version'}><option value="">{pt?'Todas as versões':'All versions'}</option><option value="5">QLab 5</option><option value="4">QLab 4</option></select></div></div>
+<div class="tabs"><button data-group="" aria-pressed="true">{pt?'Todos':'All'}</button>
 {Object.keys(groups).map((group)=><button data-group={group} aria-pressed="false">{group} <sup>{scripts.filter(s=>s.category===group).length}</sup></button>)}</div>
 <div class="grid">{scripts.map(({title,category,links,slug},i)=>{
  return <article hidden={i>=6} data-cat={category} data-versions={links.map(l=>l.version).join('')}>
  <div class="line"><a class="category" href={'?category='+encodeURIComponent(category)+'#scripts'}>{category}</a>{links.map(l=><a class="badge" href={'?qlab='+l.version+'#scripts'}>QLab {l.version}</a>)}</div>
- <h3><a href={docs+slug+"/"}>{title} <span aria-hidden="true">→</span></a></h3><p>{links[0].desc}</p>
+ <h3><a href={docs+slug+"/"}>{title} <span aria-hidden="true">→</span></a></h3><p>{pt?scripts[i].pt||links[0].desc:links[0].desc}</p>
  </article>
 })}</div>
-<p id="empty" hidden>No scripts found. Try a different search or filter.</p>
-<button id="more">Show more scripts <ChevronDown size={17}/></button>
+<p id="empty" hidden>{pt?'Nenhum script encontrado. Tente outra busca ou filtro.':'No scripts found. Try a different search or filter.'}</p>
+<button id="more">{pt?'Mostrar mais scripts':'Show more scripts'} <ChevronDown size={17}/></button>
 </section>
 <section class="wrap section" id="apps"><h2>Apps</h2><div class="grid">{apps.map(([Icon,title,path])=><a href={docs+path+'/'}><Icon/><h3>{title} →</h3><p>{appsCopy[path==='Show-Logger'?'Logger':path]}</p></a>)}</div></section>
-<section class="wrap section" id="guia"><h2>How to install</h2><ol>
-<li><a href={repo+'/archive/refs/heads/master.zip'}>Download the full repository (.zip)</a> and unzip it on your Mac. Keep Scripts and Tools together.</li>
-<li>Open QLab Advanced Scripts Manager in Tools and select the root of the extracted repository.</li>
-<li>Choose QLab 4 or 5, select <strong>Install / Update</strong> and review the plan before applying it. Repeat for the other version if needed.</li>
-</ol><a href={docs+'Installation/'}>Check requirements and dependencies ↗</a></section>
-</main><footer class="wrap">{settings.footer} <a href={repo+'/blob/master/CHANGELOG.md'}>Changelog</a><a href="#inicio">Back to top ↑</a></footer>
+<section class="wrap section" id="guia"><h2>{pt?'Como instalar':'How to install'}</h2><ol>
+<li><a href={repo+'/archive/refs/heads/master.zip'}>{pt?'Baixe o repositório completo (.zip)':'Download the full repository (.zip)'}</a>{pt?' e descompacte no Mac. Mantenha Scripts e Tools juntos.':' and unzip it on your Mac. Keep Scripts and Tools together.'}</li>
+<li>{pt?'Abra o QLab Advanced Scripts Manager em Tools e selecione a raiz do repositório extraído.':'Open QLab Advanced Scripts Manager in Tools and select the root of the extracted repository.'}</li>
+<li>{pt?'Escolha QLab 4 ou 5, selecione ':'Choose QLab 4 or 5, select '}<strong>Install / Update</strong>{pt?' e revise o plano antes de aplicar. Repita para a outra versão, se necessário.':' and review the plan before applying it. Repeat for the other version if needed.'}</li>
+</ol><a href={docs+'Installation/'}>{pt?'Ver requisitos e dependências':'Check requirements and dependencies'} ↗</a></section>
+</main><footer class="wrap">{pt?'QLab Advanced Scripts · Projeto independente':settings.footer} <a href={repo+'/blob/master/CHANGELOG.md'}>Changelog</a><a href="#inicio">{pt?'Voltar ao topo':'Back to top'} ↑</a></footer>
 <script>
 const cards=Array.from(document.querySelectorAll('article'))
 const tabs=document.querySelectorAll<HTMLButtonElement>('.tabs button')

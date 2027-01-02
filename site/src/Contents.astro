@@ -1,36 +1,39 @@
 ---
 import {PanelLeft, X} from 'lucide-astro'
-import source from './wiki/Contents.md?raw'
+import en from './wiki/Contents.md?raw'
+import portuguese from './docs/pt/Contents.md?raw'
+const {title,pt=false}=Astro.props
+const base=import.meta.env.BASE_URL+(pt?'pt/':'')
+const label=pt?'Sumário':'Contents'
+const source=pt?portuguese.replace(/\]\(([\w-]+)\)/g,']('+base+'docs/$1/)'):en
 const sections = source.split(/^\*\*(.+?)\*\*\s*$/gm)
 const groups = []
 for(let i=1;i<sections.length;i+=2){
  const links = [...sections[i+1].matchAll(/^- \[([^\]]+)\]\(([^)]+)\)/gm)]
  groups.push({name:sections[i].replace(/^[^A-Za-z]+/,''),links})
 }
-const base=import.meta.env.BASE_URL
-const {title}=Astro.props
 const path=Astro.url.pathname.replace(/\/?$/, '/')
 const scriptsLink=base+'docs/Scripts/'
 const featured=[...sections.at(-1).matchAll(/(?<!- )\[([^\]]+)\]\(([^)]+)\)/g)]
 const listed=[...groups.flatMap(group=>group.links),...featured].some(([, ,href])=>href===path)
-const extra=title&&!listed&&path!==base+'docs/Contents/'
+const extra=title&&!listed
 ---
 <button id="contents-toggle" aria-controls="contents-panel" aria-expanded="false">
- <PanelLeft size={18}/> Contents
+ <PanelLeft size={18}/> {label}
 </button>
-<dialog id="contents-panel" aria-label="Contents" data-base={base}>
+<dialog id="contents-panel" aria-label={label} data-base={base}>
  <div class="panel-head">
-  <a href={base+'docs/Contents/'}><PanelLeft size={18}/> Contents</a>
-  <button aria-label="Close contents"><X size={18}/></button>
+  <a href={base}><PanelLeft size={18}/> {label}</a>
+  <button aria-label={pt?'Fechar sumário':'Close contents'}><X size={18}/></button>
  </div>
- <div class="panel-links" role="navigation" aria-label="Documentation">
+ <div class="panel-links" role="navigation" aria-label={pt?'Documentação':'Documentation'}>
  {groups.map(({name,links})=><section>
   <h2>{name}</h2>
   {links.map(([,label,href])=><Fragment><a href={href}>{label.replace(/^\d+\. /,'' )}</a>
    {extra&&href===scriptsLink&&<a class="current-script" href={path}>{title}</a>}
   </Fragment>)}
  </section>)}
- <section><h2>Featured scripts</h2>
+ <section><h2>{pt?'Scripts em destaque':'Featured scripts'}</h2>
  {featured.map(([,label,href])=><a href={href}>{label}</a>)}
  </section>
  </div>

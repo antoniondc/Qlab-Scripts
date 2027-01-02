@@ -5,7 +5,23 @@ for(const file of readdirSync('dist',{recursive:true}).filter(p=>p.endsWith('ind
  pages.set('/Qlab-Scripts/'+file.slice(0,-10),html)
 }
 const errors=new Set()
+const base='/Qlab-Scripts/'
+const oldIndex=base+'docs/Contents/'
+if(!pages.get(oldIndex)?.includes('content="0;url='+base+'"'))errors.add('Missing Contents redirect')
 for(const [page,html] of pages){
+ if(page===oldIndex)continue
+ const pt=page.startsWith(base+'pt/')
+ const home=base+(pt?'pt/':'')
+ const suffix=page.slice(home.length)
+ for(const lang of ['en','pt']){
+  const href=base+(lang==='pt'?'pt/':'')+suffix
+  if(!html.includes(`href="${href}" hreflang="${lang}"`))errors.add(page+' missing '+lang+' alternative')
+ }
+ if(!suffix){
+  const nav=html.match(/<nav>(.*?)<\/nav>/s)?.[1]||''
+  if(!nav||/href="#(start|apps|guia)"/.test(nav))errors.add(page+' home navigation')
+ }
+ if(html.includes('href="'+oldIndex+'"'))errors.add(page+' links to obsolete index')
  for(const [,ref] of html.matchAll(/(?:href|src)="([^"]+)"/g)){
   const url=new URL(ref,'https://local'+page)
   if(url.origin!=='https://local')continue

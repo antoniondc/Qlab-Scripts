@@ -25,5 +25,5 @@ const media=['gif','webp','png','jpg','mp4'].map(ext=>script.slug+'.'+ext).filte
 <summary>{pt?'Atalhos no template Default':'Default template shortcuts'} ({shortcuts.length})</summary>
 {shortcuts.map(({name,key,versions})=><div class="binding"><span>{name}</span><small>QLab {versions.join(' / ')}</small><kbd>{key}</kbd></div>)}
 </details>:<p>{pt?'Nenhum atalho confirmado no template Default.':'No confirmed shortcut in the Default template.'}</p>}
-<a href={base+'docs/Templates/#keyboard-shortcuts-and-triggers'}>{pt?'Conferir ou configurar atalhos no workspace':'Check or assign workspace shortcuts'} →</a>
+<a href={base+(pt?'pt/docs/Shortcuts/':'docs/Templates/#keyboard-shortcuts-and-triggers')}>{pt?'Conferir ou configurar atalhos no workspace':'Check or assign workspace shortcuts'} →</a>
 </section>

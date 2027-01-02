@@ -2,7 +2,7 @@
 
 # 📥 Instalar a suíte
 
-Abra `Tools/QLab Advanced Scripts Manager 0.1.25.app` ou [compile o Manager](Building). Selecione a versão principal do QLab em que os scripts serão executados. As duas versões compartilham a pasta de instalação.
+Abra o [QLab Advanced Scripts Manager](https://github.com/antoniondc/Qlab-Scripts/releases) ou [compile o Manager](Building). Selecione a versão principal do QLab em que os scripts serão executados. As duas versões compartilham a pasta de instalação.
 
 ![Settings do Manager com QLab 5 detectado e fontes dos Recalls ativadas](/Imagens/Screenshots/settings.svg)
 

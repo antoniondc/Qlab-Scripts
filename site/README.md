@@ -13,7 +13,7 @@ Open [the local site](http://127.0.0.1:4321/Qlab-Scripts/). Run `pnpm build` to 
 
 Open [Pages CMS](https://app.pagescms.org/github/antoniondc/Qlab-Scripts/master) with GitHub access to this repository. The Free plan is sufficient. The root .pages.yml maps the editable files. Saving to master under site/ triggers deployment. The changelog link opens CHANGELOG.md on GitHub directly. Keep CHANGELOG.txt as the historical record.
 
-Edit existing guides in src/wiki using Markdown. Preserve links, anchors and code fences. Add images under public/wiki/Imagens and use /Qlab-Scripts/wiki/Imagens/ in links. Use simple filenames. Keep script names exact in descriptions.json. Empty descriptions use the AppleScript metadata. The page layout and scripts remain in source control.
+Edit English guides in src/wiki and Portuguese guides in src/docs/pt using matching Markdown filenames. Supplementary English guides live in src/docs/en. Contents.md feeds the side panel. The old English index URL redirects to the home page. Preserve links, anchors and code fences. Add images under public/wiki/Imagens and use /Qlab-Scripts/wiki/Imagens/ in links. Use simple filenames. Keep script names exact in descriptions.json. Empty descriptions use the AppleScript metadata. The page layout and scripts remain in source control.
 
 ## Comparing upstream wiki edits
 

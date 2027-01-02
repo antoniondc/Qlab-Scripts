@@ -1,0 +1,8 @@
+---
+const {pt=false,slug=''}=Astro.props
+const base=import.meta.env.BASE_URL
+const suffix=slug?'docs/'+slug+'/':''
+---
+<div class="languages" role="group" aria-label={pt?'Idioma':'Language'}>
+ {['en','pt'].map(code=><a href={base+(code==='pt'?'pt/':'')+suffix} hreflang={code} lang={code} aria-current={pt===(code==='pt')?'page':undefined} title={code==='pt'?'Português':'English'}>{code.toUpperCase()}</a>)}
+</div>
