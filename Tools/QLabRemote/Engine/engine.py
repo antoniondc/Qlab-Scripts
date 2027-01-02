@@ -62,10 +62,11 @@ def refresh_host(c):
         save(target,dict(preset,host=c['host']))
 
 def settings():
-    defaults=dict(host='127.0.0.1',backup='',workspace='',port=8795,backup_port=8795)
     saved=json.loads(config.read_text()) if config.exists() else {}
-    defaults['auto_ip']=saved.get('host')!='127.0.0.1'
-    return {k:saved.get(k,v) for k,v in defaults.items()}
+    return dict(host=saved.get('host','127.0.0.1'),
+                backup=saved.get('backup',''), workspace=saved.get('workspace',''),
+                port=saved.get('port',8795), backup_port=saved.get('backup_port',8795),
+                auto_ip=saved.get('auto_ip',saved.get('host')!='127.0.0.1'))
 
 def legacy():
     def out(*args):
@@ -127,10 +128,10 @@ def launch(args):
             c['port']=input(f"HTTP port [{c['port']}]: ").strip() or c['port']
             c['workspace']=''
         refresh_host(c)
-        validate(c)
-        with socket.socket() as s:
+        listener=validate(c)
+        with socket.socket(socket.AF_INET,socket.SOCK_STREAM) as s:
             s.setsockopt(socket.SOL_SOCKET,socket.SO_REUSEADDR,1)
-            try:s.bind((private_address(c['host']),c['port']))
+            try:s.bind(listener)
             except OSError:sys.exit(f"Address {c['host']}:{c['port']} unavailable. Check the IP and port.")
         from consulta import ask
         items=ask('/workspaces')['data']
@@ -166,18 +167,22 @@ def private_address(value):
     ip=ipaddress.IPv4Address(value)
     if ip.is_unspecified or ip.is_reserved or not ip.is_private:
         raise ValueError('Use a private IPv4 address.')
-    return str(ip)
+    # Build the socket address from the validated four octets only.
+    return socket.inet_ntop(socket.AF_INET,ip.packed)
 
 def validate(c):
-    for k in ('host','backup'):
-        if k=='backup' and not c[k]:continue
-        c[k]=private_address(c[k])
-        if k=='backup' and (ipaddress.IPv4Address(c[k]).is_loopback or c[k]==c['host']):
+    host=private_address(c['host'])
+    if c['backup']:
+        backup=private_address(c['backup'])
+        if ipaddress.IPv4Address(backup).is_loopback or backup==host:
             raise ValueError('Check the private IP addresses of A and B')
+        c['backup']=backup
+    c['host']=host
     for k in ('port','backup_port'):
         if not str(c[k]).isascii() or not str(c[k]).isdigit() or not 1024<=int(c[k])<=65535:
             raise ValueError('Choose a port from 1024 to 65535.')
         c[k]=int(c[k])
+    return host,c['port']
 
 def main():
     p=argparse.ArgumentParser()

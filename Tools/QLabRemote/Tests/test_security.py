@@ -44,3 +44,32 @@ for host in ('0.0.0.0', '', '::', '0', 0, '8.8.8.8', 'localhost'):
         continue
     raise AssertionError(host)
 """], env=dict(os.environ, HOME=folder), check=True)
+
+    def test_launch_binds_only_validated_host(self):
+        with tempfile.TemporaryDirectory() as folder:
+            subprocess.run([sys.executable, '-B', '-c', """
+from unittest.mock import Mock, patch
+import engine
+
+defaults = engine.settings()
+assert defaults['backup'] == defaults['workspace'] == ''
+assert defaults['auto_ip'] is True
+for host, backup, allowed in [
+    ('127.0.0.1', '', True), ('192.168.1.4', '192.168.1.5', True),
+    ('', '', False), ('0.0.0.0', '', False), ('', '192.168.1.5', False),
+    ('192.168.1.4', '192.168.1.4', False), ('192.168.1.4', '127.0.0.1', False),
+]:
+    config = dict(defaults, host=host, backup=backup, port='8795', auto_ip=False)
+    engine.save(engine.config, config)
+    with patch.multiple(engine, active=lambda: False, legacy=lambda: None), patch.object(engine.socket, 'socket') as sock:
+        bind = sock.return_value.__enter__.return_value.bind
+        bind.side_effect = StopIteration
+        try:
+            engine.launch(Mock(action='start'))
+        except (ValueError, StopIteration):
+            pass
+        if allowed:
+            bind.assert_called_once_with((host, 8795))
+        else:
+            sock.assert_not_called()
+"""], env=dict(os.environ, HOME=folder), check=True)
