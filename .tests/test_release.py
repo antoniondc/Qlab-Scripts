@@ -22,6 +22,29 @@ class ReleaseTests(unittest.TestCase):
             self.assertEqual(r.notes((2, 2, 1), [("a", s, "") for s in messages])[0], expected)
         self.assertEqual(r.notes((2, 2, 1), [("a", "fix: api", "BREAKING CHANGE: x")])[0], "v3.0.0")
 
+    def test_published_prerelease_and_docs_only_push(self):
+        published = dict(id=2, tag_name="v2.2.1", prerelease=True, draft=False)
+        stable = dict(id=1, tag_name="v2.2.0", prerelease=False, draft=False)
+        with patch.object(r.subprocess, "check_output", return_value=json.dumps([[stable, published]])):
+            version, last, draft = r.releases()
+        self.assertEqual(version, (2, 2, 1))
+        self.assertEqual(last, published)
+        self.assertIsNone(draft)
+        self.assertEqual(r.notes(version, [("a", "fix: update", "")])[0], "v2.2.2")
+        os.chdir(self.folder)
+        def git(command, *args):
+            if command == "log":
+                self.assertIn("v2.2.1..HEAD", args)
+                return "abc\0docs: add descriptions\0\0\nScripts/V5/Monitor.applescript"
+            return {"diff": "Scripts/V5/Monitor.applescript", "merge-base": "", "rev-parse": "a" * 40}[command]
+        with patch.dict(os.environ, GITHUB_EVENT_NAME="push", GITHUB_OUTPUT="outputs"), \
+                patch.object(r, "releases", return_value=(version, last, draft)), \
+                patch.object(r, "git", git), patch.object(r, "fingerprint", return_value="verified"):
+            r.plan()
+        self.assertIsNone(json.loads(Path("plan.json").read_text())["tag"])
+        self.assertIn("build=[]", Path("outputs").read_text())
+        self.assertIn("release=false", Path("outputs").read_text())
+
     def test_inputs(self):
         self.assertEqual(len({r.fingerprint(k) for k in r.INPUTS}), 4)
 
@@ -71,7 +94,7 @@ class ReleaseTests(unittest.TestCase):
         os.chdir(self.folder)
         def git(command, *args):
             return {"log": "abc\0fix: script\0\0", "diff": "Scripts/V5/Files/test.applescript",
-                    "merge-base": "", "rev-parse": "b" * 40}[command]
+                    "tag": "", "merge-base": "", "rev-parse": "b" * 40}[command]
         last = {"id": 1, "tag_name": "v2.2.1"}
         with patch.dict(os.environ, GITHUB_EVENT_NAME="push", GITHUB_OUTPUT="outputs"), \
                 patch.object(r, "git", git), patch.object(r, "fingerprint", return_value="verified"), \

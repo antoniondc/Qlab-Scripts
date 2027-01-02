@@ -56,14 +56,15 @@ def releases():
     drafts = [r for r in items if r["draft"] and MARK in (r["body"] or "")]
     if len(drafts) > 1:
         raise ValueError("Multiple managed drafts")
+    # A published pre-release also reserves its exact vX.Y.Z tag.
     published = [(tuple(map(int, r["tag_name"][1:].split("."))), r) for r in items
-                 if not r["draft"] and not r["prerelease"]
+                 if not r["draft"]
                  and re.fullmatch(r"v\d+\.\d+\.\d+", r["tag_name"])]
     version, last = max(published, default=((2, 2, 0), None))
     return version, last, drafts[0] if drafts else None
 
 
-def notes(version, commits, bootstrap=False):
+def notes(version, commits):
     groups = {name: [] for name in ("Breaking changes", "Features", "Fixes", "Performance",
               "QLab 5 scripts", "QLab 4 scripts", "QLab 3 scripts", "Tools", "Updates", "Documentation")}
     for sha, subject, body, *changed in commits:
@@ -95,7 +96,7 @@ def notes(version, commits, bootstrap=False):
         new = (major + 1, 0, 0)
     elif groups["Features"]:
         new = (major, minor + 1, 0)
-    elif bootstrap or any(lines for key, lines in groups.items() if key != "Documentation"):
+    elif any(lines for key, lines in groups.items() if key != "Documentation"):
         new = (major, minor, patch + 1)
     else:
         return None, ""
@@ -191,7 +192,7 @@ def plan():
             if record.strip():
                 sha, subject, message, paths = record.split("\0", 3)
                 commits.append((sha.strip(), subject, message, paths.strip().splitlines()))
-        tag, body = notes(version, commits, not last)
+        tag, body = notes(version, commits)
     before = (draft or {}).get("target_commitish") or os.getenv("BEFORE")
     if push and not draft and last:
         before = git("rev-parse", last["tag_name"] + "^{commit}")
@@ -214,6 +215,8 @@ def plan():
     missing = reuse(wanted, [draft, last]) if tag else [k for k in INPUTS if k in suites]
     if draft and not tag:
         raise ValueError("Managed draft has no qualifying changes. Review before publishing.")
+    if tag and git("tag", "--list", tag):
+        raise ValueError("Reserved tag before build: " + tag)
     if tag and not draft and not last:
         scripts = True
         suites = list(INPUTS) + ["utilities", "compare"]
